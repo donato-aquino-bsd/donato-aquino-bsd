@@ -14,6 +14,8 @@ La presentación común está en [presentacion-profesional.json](../presentacion
 | Get on Board | https://www.getonbrd.com/ | Perfil bilingüe verificado, foto y dos CV actuales; diez habilidades por límite del portal |
 | Workana | https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef | Perfil configurado con foto, CV, biografía y experiencia; pendiente de moderación externa |
 
+| Computrabajo | https://candidato.mx.computrabajo.com/ | Cuenta existente localizada; pendiente de acceso del titular para actualizar el perfil |
+
 ## Después de cada actualización autorizada
 
 1. Comparar el estado local y remoto antes de editar. Crear las carpetas de esta raíz si faltan, conservando archivos únicos.
