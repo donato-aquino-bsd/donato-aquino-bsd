@@ -336,22 +336,8 @@ const mediaAssets: Record<string, MediaAsset> = {
       <div class="dialog-backdrop assistant-backdrop" (click)="closeDemo()">
         <section class="demo-dialog assistant-dialog" role="dialog" aria-modal="true" aria-labelledby="demo-title" (click)="$event.stopPropagation()" (keydown)="dialogKeydown($event)">
           <header><div class="assistant-identity"><span class="ai-avatar" aria-hidden="true">⌘</span><div><span class="tiny-label">DONATO AQUINO BARRIOS</span><h2 id="demo-title">Donato <span class="ai-label">Asistente de IA</span></h2></div></div><button class="close" (click)="closeDemo()" aria-label="Cerrar asistente">×</button></header>
-          <div class="demo-content">
+          <div class="assistant-scroll" aria-label="Conversación con Donato">
             <div class="ai-context-strip"><span class="context-dot" aria-hidden="true"></span><span>CONTEXTO PROFESIONAL</span><code aria-hidden="true">pregunta → contexto → respuesta</code></div>
-            <p class="demo-notice">Soy un asistente de inteligencia artificial; mi voz también es generada por IA. Respondo sobre el CV, la experiencia y los servicios de Donato Aquino Barrios.</p>
-            <div class="voice-controls">
-              <button type="button" (click)="toggleVoice()" [attr.aria-pressed]="voiceEnabled()">{{ voiceEnabled() ? 'Voz activada' : 'Voz desactivada' }}</button>
-              <button type="button" (click)="stopAudio()">Detener audio</button>
-              @if (speechBusy()) { <span role="status">Preparando voz…</span> }
-            </div>
-            @if (audioUrl()) { <div class="ai-audio-card"><span class="audio-emblem" aria-hidden="true">◈</span><div><span class="audio-caption">VOZ GENERADA CON IA</span><audio id="assistant-audio" [src]="audioUrl()" preload="metadata" (loadedmetadata)="updateAudioState($event)" (timeupdate)="updateAudioState($event)" (play)="updateAudioState($event)" (pause)="updateAudioState($event)" (ended)="updateAudioState($event)"></audio>
-                <div class="blue-audio-player" role="group" aria-label="Reproductor de voz de Donato">
-                  <button type="button" class="audio-play" (click)="togglePlayback()" [attr.aria-label]="audioPlaying() ? 'Pausar voz' : 'Reproducir voz'">{{ audioPlaying() ? 'Ⅱ' : '▶' }}</button>
-                  <span class="audio-time">{{ audioTime(audioCurrent()) }} / {{ audioTime(audioDuration()) }}</span>
-                  <input type="range" class="audio-seek" min="0" [max]="audioDuration() || 0" step="0.1" [value]="audioCurrent()" (input)="seekAudio($event)" aria-label="Avance de la voz" [attr.aria-valuetext]="audioTime(audioCurrent()) + ' de ' + audioTime(audioDuration())" />
-                  <button type="button" class="audio-mute" (click)="toggleMute()" [attr.aria-pressed]="audioMuted()" [attr.aria-label]="audioMuted() ? 'Activar sonido' : 'Silenciar voz'">{{ audioMuted() ? '◌' : '♫' }}</button>
-                </div></div></div> }
-            @if (audioNotice()) { <p class="source-line" role="status">{{ audioNotice() }}</p> }
             <div class="chat-history" aria-live="polite">
               @for (message of conversation(); track $index) {
                 <div class="chat-message" [class.from-user]="message.role === 'user'">
@@ -361,11 +347,45 @@ const mediaAssets: Record<string, MediaAsset> = {
                 </div>
               }
             </div>
+          </div>
+          <div class="assistant-footer">
+            @if (assistantPanel() === 'settings') {
+              <section id="assistant-settings" class="assistant-options" aria-label="Preferencias del asistente">
+                <div class="options-title"><strong>Preferencias</strong><button type="button" (click)="assistantPanel.set(null)" aria-label="Cerrar preferencias">×</button></div>
+                <label>Idioma de respuesta y voz<select [ngModel]="locale()" (ngModelChange)="setLocale($event)"><option value="es-MX">Español · México</option><option value="en-US">English · United States</option></select></label>
+                <label>Voz<select [ngModel]="voice()" (ngModelChange)="setVoice($event)"><option value="cedar">Cedar · Predeterminada</option><option value="coral">Coral</option></select></label>
+                <label>Velocidad<select [ngModel]="speechRate()" (ngModelChange)="setSpeechRate($event)"><option [ngValue]="0.75">Pausada · 0.75×</option><option [ngValue]="1">Normal · 1×</option><option [ngValue]="1.25">Ágil · 1.25×</option></select></label>
+                <button type="button" class="reset-preferences" (click)="resetPreferences()">Restablecer valores iniciales</button>
+              </section>
+            }
+            @if (assistantPanel() === 'terms') {
+              <section id="assistant-terms" class="assistant-options" aria-label="Uso y privacidad del asistente">
+                <div class="options-title"><strong>Uso y privacidad</strong><button type="button" (click)="assistantPanel.set(null)" aria-label="Cerrar condiciones">×</button></div>
+                <p>Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.</p>
+                <p>Las consultas y el contexto reciente se procesan mediante OpenAI. No escribas datos sensibles. Las respuestas pueden contener errores; confirma con Donato cualquier dato relevante.</p>
+                <p>No acepta contratos, envía mensajes ni realiza gestiones. Usa los perfiles profesionales para contactar a Donato.</p>
+                <p>Sólo se recuerdan en este navegador tus preferencias de idioma, voz, velocidad y lectura. La conversación no se guarda de forma persistente en el portafolio. El audio reciente y las respuestas se conservan temporalmente en memoria para reproducirlos.</p>
+              </section>
+            }
+            @if (audioUrl()) { <div class="ai-audio-card"><span class="audio-emblem" aria-hidden="true">◈</span><div><span class="audio-caption">VOZ GENERADA CON IA</span><audio id="assistant-audio" [src]="audioUrl()" preload="metadata" [muted]="audioMuted()" (loadedmetadata)="updateAudioState($event)" (timeupdate)="updateAudioState($event)" (play)="updateAudioState($event)" (pause)="updateAudioState($event)" (ended)="updateAudioState($event)"></audio>
+                <div class="blue-audio-player" role="group" aria-label="Reproductor de voz de Donato">
+                  <button type="button" class="audio-play" (click)="togglePlayback()" [attr.aria-label]="audioPlaying() ? 'Pausar voz' : 'Reproducir voz'">{{ audioPlaying() ? 'Ⅱ' : '▶' }}</button>
+                  <span class="audio-time">{{ audioTime(audioCurrent()) }} / {{ audioTime(audioDuration()) }}</span>
+                  <input type="range" class="audio-seek" min="0" [max]="audioDuration() || 0" step="0.1" [value]="audioCurrent()" (input)="seekAudio($event)" aria-label="Avance de la voz" [attr.aria-valuetext]="audioTime(audioCurrent()) + ' de ' + audioTime(audioDuration())" />
+                  <button type="button" class="audio-mute" (click)="toggleMute()" [attr.aria-pressed]="audioMuted()" [attr.aria-label]="audioMuted() ? 'Activar sonido' : 'Silenciar voz'">{{ audioMuted() ? '◌' : '♫' }}</button>
+                </div></div></div> }
+            @if (audioNotice()) { <p class="source-line" role="status">{{ audioNotice() }}</p> }
             <form class="assistant-form" (ngSubmit)="askAssistant()">
               <label for="question">¿Qué te gustaría conocer sobre mi experiencia?</label>
               <div><input id="question" name="question" maxlength="500" [(ngModel)]="question" placeholder="Escribe tu pregunta sobre mi experiencia…" required /><button class="button primary" type="submit" [disabled]="busy()">{{ busy() ? 'Consultando…' : 'Enviar ↗' }}</button></div>
             </form>
-            <p class="source-line">Tu consulta y el contexto reciente se procesan mediante OpenAI. No escribas datos sensibles. El asistente no acepta contratos ni realiza acciones por Donato.</p>
+            <nav class="assistant-bottom-controls" aria-label="Herramientas del asistente">
+              <button type="button" (click)="toggleVoice()" [attr.aria-pressed]="voiceEnabled()">{{ voiceEnabled() ? '◉ Voz activada' : '◌ Voz desactivada' }}</button>
+              <button type="button" (click)="stopAudio()" aria-label="Detener audio">■ Detener</button>
+              <button type="button" (click)="togglePanel('settings')" [attr.aria-expanded]="assistantPanel() === 'settings'" aria-controls="assistant-settings">⚙ Preferencias</button>
+              <button type="button" (click)="togglePanel('terms')" [attr.aria-expanded]="assistantPanel() === 'terms'" aria-controls="assistant-terms">Condiciones</button>
+              @if (speechBusy()) { <span class="speech-status" role="status">Preparando voz…</span> }
+            </nav>
           </div>
         </section>
       </div>
@@ -380,6 +400,11 @@ class App {
   readonly topic = signal<Topic>("Todos");
   readonly demo = signal<string | null>(null);
   readonly voiceEnabled = signal(true);
+  readonly assistantPanel = signal<'settings' | 'terms' | null>(null);
+  readonly locale = signal('es-MX');
+  readonly voice = signal('cedar');
+  readonly speechRate = signal(1);
+  private readonly syncViewport = () => document.documentElement.style.setProperty('--assistant-vh', (window.visualViewport?.height ?? window.innerHeight) + 'px');
   readonly speechBusy = signal(false);
   readonly audioUrl = signal('');
   readonly audioNotice = signal('');
@@ -435,6 +460,36 @@ class App {
       text: "Slack · Linear · Visual Studio / VS Code · documentación · Excel · respaldos y recuperación",
     },
   ];
+  constructor() {
+    try {
+      const prefs = JSON.parse(localStorage.getItem('donato-assistant-preferences') || '{}');
+      if (['es-MX','en-US'].includes(prefs.locale)) this.locale.set(prefs.locale);
+      if (['cedar','coral'].includes(prefs.voice)) this.voice.set(prefs.voice);
+      if ([0.75,1,1.25].includes(prefs.rate)) this.speechRate.set(prefs.rate);
+      if (typeof prefs.voiceEnabled === 'boolean') this.voiceEnabled.set(prefs.voiceEnabled);
+      this.updateGreeting();
+    } catch { /* A disabled store never prevents the conversation. */ }
+    this.syncViewport();
+    window.visualViewport?.addEventListener('resize',this.syncViewport);
+    window.addEventListener('resize',this.syncViewport);
+  }
+  private savePreferences() {
+    try { localStorage.setItem('donato-assistant-preferences',JSON.stringify({locale:this.locale(),voice:this.voice(),rate:this.speechRate(),voiceEnabled:this.voiceEnabled()})); } catch { /* Preferences remain usable for this visit. */ }
+  }
+  private updateGreeting() {
+    const greeting = this.locale() === 'en-US'
+      ? 'Hello, I am Donato, the AI assistant for Donato Aquino Barrios’s portfolio. My voice is generated by artificial intelligence. I can tell you about his experience, skills and professional services. How can I help you?'
+      : 'Hola, soy Donato, el asistente de IA del portafolio de Donato Aquino Barrios. Mi voz es generada por inteligencia artificial. Puedo contarte sobre su experiencia, habilidades y servicios. ¿En qué puedo ayudarte?';
+    this.conversation.update(rows => rows.map(row => row.answerId === 'portfolio-greeting' ? {...row,text:greeting} : row));
+  }
+  private resetPlayerForPreference() { this.stopAudio(); this.audioUrl.set(''); this.savePreferences(); }
+  setLocale(value: string) { if (['es-MX','en-US'].includes(value)) { this.locale.set(value); this.updateGreeting(); this.resetPlayerForPreference(); } }
+  setVoice(value: string) { if (['cedar','coral'].includes(value)) { this.voice.set(value); this.resetPlayerForPreference(); } }
+  setSpeechRate(value: number) { if ([0.75,1,1.25].includes(value)) { this.speechRate.set(value); this.resetPlayerForPreference(); } }
+  resetPreferences() { this.locale.set('es-MX'); this.voice.set('cedar'); this.speechRate.set(1); this.voiceEnabled.set(true); this.audioMuted.set(false); this.updateGreeting(); this.resetPlayerForPreference(); }
+  togglePanel(panel: 'settings' | 'terms') { this.assistantPanel.update(current => current === panel ? null : panel); }
+  private scrollConversation() { setTimeout(() => { const scroll = document.querySelector('.assistant-scroll'); if (scroll) scroll.scrollTop = scroll.scrollHeight; }); }
+  ngOnDestroy() { this.stopAudio(); this.chatRequest?.abort(); window.visualViewport?.removeEventListener('resize',this.syncViewport); window.removeEventListener('resize',this.syncViewport); for (const url of this.audioCache.values()) URL.revokeObjectURL(url); }
   // Guarda el disparador del modal para devolver el foco y mantiene las demostraciones separadas de los datos personales.
   openMedia(id: string, event?: Event) {
     if (!Object.hasOwn(mediaAssets, id)) return;
@@ -464,6 +519,7 @@ class App {
   }
   openDemo(name: string) {
     this.lastTrigger = document.activeElement as HTMLElement;
+    this.assistantPanel.set(null);
     this.demo.set(name);
     if (name === "assistant" && this.voiceEnabled()) void this.playSpeech("portfolio-greeting");
     document.body.style.overflow = "hidden";
@@ -473,6 +529,7 @@ class App {
   }
   closeDemo() {
     this.stopAudio();
+    this.assistantPanel.set(null);
     this.chatRequest?.abort();
     this.demo.set(null);
     document.body.style.overflow = "";
@@ -485,6 +542,7 @@ class App {
   dialogKeydown(event: KeyboardEvent) {
     if (event.key === "Escape") {
       event.preventDefault();
+      if (this.assistantPanel()) { this.assistantPanel.set(null); return; }
       if (this.media()) this.closeMedia();
       else this.closeDemo();
       return;
@@ -532,6 +590,7 @@ class App {
   }
   toggleVoice() {
     this.voiceEnabled.update(value => !value);
+    this.savePreferences();
     if (!this.voiceEnabled()) this.stopAudio();
   }
   stopAudio() {
@@ -548,9 +607,10 @@ class App {
     this.speechRequest = controller;
     this.speechBusy.set(true);
     try {
-      let url = this.audioCache.get(answerId);
+      const cacheKey = [answerId,this.locale(),this.voice(),this.speechRate()].join('|');
+      let url = this.audioCache.get(cacheKey);
       if (!url) {
-        const response = await fetch('/api/assistant/speech', {method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify({answerId}),signal:controller.signal});
+        const response = await fetch('/api/assistant/speech', {method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify({answerId,locale:this.locale(),voice:this.voice(),rate:this.speechRate()}),signal:controller.signal});
         if (!response.ok) {
           const error = await response.json().catch(() => null);
           throw new Error(error?.error || 'La voz no está disponible por ahora. Puedes leer la respuesta.');
@@ -563,7 +623,7 @@ class App {
           URL.revokeObjectURL(this.audioCache.get(oldest)!);
           this.audioCache.delete(oldest);
         }
-        this.audioCache.set(answerId,url);
+        this.audioCache.set(cacheKey,url);
       }
       if (controller.signal.aborted || !this.demo()) return;
       this.audioUrl.set(url);
@@ -585,11 +645,13 @@ class App {
     const controller = new AbortController();
     this.chatRequest = controller;
     this.conversation.update(rows => [...rows.slice(-11),{role:'user',text}]);
+    this.scrollConversation();
     try {
-      const response = await fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,history}),signal:controller.signal});
+      const response = await fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,history,locale:this.locale()}),signal:controller.signal});
       const answer = await response.json().catch(() => null);
       if (!response.ok) throw new Error(answer?.error || 'Se alcanzó el límite de consultas. Puedes seguir revisando el CV.');
       this.conversation.update(rows => [...rows,{role:'assistant',text:answer.answer,source:answer.source,answerId:answer.answerId}]);
+      this.scrollConversation();
       if (this.voiceEnabled() && this.demo()) void this.playSpeech(answer.answerId);
     } catch (error) {
       if (!controller.signal.aborted) this.conversation.update(rows => [...rows,{role:'assistant',text:error instanceof Error ? error.message : 'No se pudo completar la consulta. Puedes consultar el CV y los perfiles.'}]);

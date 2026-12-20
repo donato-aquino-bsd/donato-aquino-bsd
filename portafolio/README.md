@@ -38,3 +38,11 @@ El registro mediaAssets sólo admite recursos locales revisados; no incorpora UR
 ## Publicación pendiente
 
 No colocar localhost en los perfiles externos. Elegir alojamiento/dominio, comprobar capacidad y costos, configurar HTTPS, reverse proxy, secreto del servidor y AllowedHosts con el dominio real. La web conserva noindex hasta autorización de publicación. Añadir medidas contra abuso y cuotas duraderas si se expone públicamente o se ejecutan varias réplicas. No copiar DNS/configuraciones productivas de otras aplicaciones. Una web sin API puede mostrar información profesional y los documentos, pero el asistente necesita la API y su clave. Validar voz vigente, cuotas y navegador móvil antes de publicar.
+
+## Conversación y preferencias
+
+La conversación es la única zona desplazable. Pregunta, campo, Enviar y controles inferiores permanecen visibles; la altura sigue al viewport visual cuando cambia. El reproductor es compacto y azul. Condiciones de uso y privacidad se consultan desde un panel desplegable, sin un bloque permanente bajo el campo.
+
+Preferencias disponibles en esta revisión: respuesta y voz español-México/English-US, Cedar/Coral y velocidad0.75/1/1.25. Valores iniciales: español, Cedar, velocidad normal, voz activada. Se recuerdan sólo estas preferencias en localStorage del mismo navegador, nunca las conversaciones o credenciales. Restablecer vuelve a los valores iniciales. Los idiomas y velocidades se validan en el servidor; el caché de voz distingue idioma, voz y velocidad.
+
+Los botones principales del sitio usan azul verdoso y el borde cian del robot. Enviar mantiene el azul aprobado.
