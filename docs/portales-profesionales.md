@@ -2,7 +2,7 @@
 
 Fuente local fija: `C:/Users/admin/Documents/Proyectos2026/perfil-profesional`.
 
-La presentación común está en [presentacion-profesional.json](../presentacion-profesional.json). El titular es «Desarrollador Full Stack | Angular, .NET / MVC y SQL». Los campos cortos usan la biografía breve; los extensos comienzan con la biografía base y conservan el detalle técnico en secciones adicionales. Los CV se identifican como CV 2027, Español y English.
+La presentación común está en [presentacion-profesional.json](../presentacion-profesional.json). El titular es «Desarrollador Full Stack | Angular, .NET / MVC y SQL». Los campos cortos usan la biografía breve; los campos de biografía extensos usan exactamente el mismo texto completo del JSON. La experiencia, las herramientas y la formación van en sus secciones propias o en el CV, sin añadir bloques diferentes a la biografía de un portal. Los CV se identifican como CV 2027, Español y English.
 
 | Portal | Acceso oficial | Uso |
 | --- | --- | --- |
@@ -25,3 +25,7 @@ La presentación común está en [presentacion-profesional.json](../presentacion
 7. Un enlace de red social no acredita inicio de sesión vinculado. Revisar las opciones del portal dentro de la cuenta existente; no crear perfiles duplicados ni cambiar credenciales. Solicitar confirmación de los permisos nuevos cuando el proveedor la requiera.
 
 Los correos, métodos concretos de acceso y estados de vinculación se consultan en el README privado de Drive. No se almacenan contraseñas, códigos, cookies, tokens ni enlaces temporales de autenticación.
+
+## Criterio de uniformidad
+
+Biografía en tres párrafos: desarrollo y datos; experiencia de IA e idiomas; modalidad remota. LinkedIn, OCC, Indeed y Get on Board usan el mismo contenido en español; la versión inglesa es su traducción. GitHub tiene una biografía lateral de hasta 160 caracteres y muestra el texto completo en el README. Hireline no mostró un campo de biografía independiente: se conserva el resumen en los CV adjuntos. No cambiar cargos reales para hacerlos coincidir con el titular general.
