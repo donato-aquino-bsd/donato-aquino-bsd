@@ -11,8 +11,8 @@ La presentación común está en [presentacion-profesional.json](../presentacion
 | Hireline | https://hireline.io/mx | Perfil de tecnología y CV bilingües |
 | OCC | https://candidato.occ.com.mx/ | Currículo y preferencias de trabajo |
 | Indeed | https://profile.indeed.com/ | Perfil, CV y preferencias |
-| Get on Board | https://www.getonbrd.com/ | Perfil bilingüe y CV Español / English |
-| Workana | https://www.workana.com/ | Registro y configuración pendientes |
+| Get on Board | https://www.getonbrd.com/ | Perfil bilingüe verificado, foto y dos CV actuales; diez habilidades por límite del portal |
+| Workana | https://www.workana.com/ | Formulario de registro preparado; creación de cuenta y configuración pendientes |
 
 ## Después de cada actualización autorizada
 
