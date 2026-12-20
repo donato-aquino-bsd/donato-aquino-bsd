@@ -2,7 +2,7 @@
 
 Fuente local fija: `C:/Users/admin/Documents/Proyectos2026/perfil-profesional`.
 
-La presentación común está en [presentacion-profesional.json](../presentacion-profesional.json). El titular es «Desarrollador Full Stack | Angular, .NET / MVC y SQL». Los campos cortos usan la biografía breve; los campos de biografía extensos usan exactamente el mismo texto completo del JSON. La experiencia, las herramientas y la formación van en sus secciones propias o en el CV, sin añadir bloques diferentes a la biografía de un portal. Los CV se identifican como CV 2027, Español y English.
+La presentación común está en [presentacion-profesional.json](../presentacion-profesional.json). El titular es «Desarrollador Full Stack | Angular, SQL y .NET / MVC | Teradata, Data Warehouse, Azure e IA». Los campos cortos usan la biografía breve; los campos de biografía extensos usan exactamente el mismo texto completo del JSON. La experiencia, las herramientas y la formación van en sus secciones propias o en el CV, sin añadir bloques diferentes a la biografía de un portal. Los CV se identifican como CV 2027, Español y English.
 
 | Portal | Acceso oficial | Uso |
 | --- | --- | --- |
@@ -29,3 +29,5 @@ Los correos, métodos concretos de acceso y estados de vinculación se consultan
 ## Criterio de uniformidad
 
 Biografía en tres párrafos: desarrollo y datos; experiencia de IA e idiomas; modalidad remota. LinkedIn, OCC, Indeed y Get on Board usan el mismo contenido en español; la versión inglesa es su traducción. GitHub tiene una biografía lateral de hasta 160 caracteres y muestra el texto completo en el README. Hireline no mostró un campo de biografía independiente: se conserva el resumen en los CV adjuntos. No cambiar cargos reales para hacerlos coincidir con el titular general.
+
+El titular enumera tecnologías y la biografía desarrolla la experiencia sin copiar el párrafo completo en ambos campos. Los PDF mantienen un encabezado compacto por diseño y toda esta información en el resumen y especialidades.

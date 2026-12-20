@@ -1,6 +1,6 @@
 # Donato Aquino Barrios
 
-**Desarrollador Full Stack | Angular, .NET / MVC y SQL**
+**Desarrollador Full Stack | Angular, SQL y .NET / MVC | Teradata, Data Warehouse, Azure e IA**
 
 [CV 2027 (Español, PDF)](cv/CV_2027_Donato_Aquino_Barrios.pdf) · [CV 2027 (English, PDF)](cv/CV_2027_Donato_Aquino_Barrios_EN.pdf) · [LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/)
 

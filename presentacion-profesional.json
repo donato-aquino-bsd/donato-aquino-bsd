@@ -1,14 +1,17 @@
 {
-  "headline_es": "Desarrollador Full Stack | Angular, .NET / MVC y SQL",
+  "headline_es": "Desarrollador Full Stack | Angular, SQL y .NET / MVC | Teradata, Data Warehouse, Azure e IA",
   "short_bio_es": "Desarrollador Full Stack con más de cinco años de experiencia en Angular y SQL. .NET / MVC, Teradata, Data Warehouse, Azure e integración de IA.",
   "bio_es": "Desarrollador Full Stack con más de cinco años de experiencia en Angular y SQL. .NET / MVC, Teradata, Data Warehouse, Azure e integración de IA.\n\nAproximadamente dos años de IA aplicada, a nivel intermedio. Codex e incorporación de Claude. Español nativo; inglés de lectura intermedia, sin dominio conversacional.\n\nTrabajo actualmente en remoto / home office y busco oportunidades remotas.",
-  "headline_en": "Full Stack Developer | Angular, .NET / MVC and SQL",
+  "headline_en": "Full Stack Developer | Angular, SQL and .NET / MVC | Teradata, Data Warehouse, Azure and AI",
   "bio_en": "Full Stack developer with more than five years of experience in Angular and SQL. .NET / MVC, Teradata, Data Warehouse, Azure and AI integration.\n\nApproximately two years of applied AI experience at an intermediate level. Codex; incorporating Claude. Native Spanish; intermediate English reading, without conversational proficiency.\n\nCurrently working remotely and seeking remote opportunities.",
   "rules": [
     "Usar el mismo titular en campos de presentación, sin modificar los títulos reales de cada puesto.",
     "Usar bio_es o bio_en exactamente en el campo de biografía/resumen que admita el texto completo. Conservar experiencia, herramientas y formación en sus secciones propias o en el CV adjunto; no alargar la biografía de un solo portal con esos detalles.",
     "Conservar hechos, fechas aproximadas, nivel de inglés y límites de experiencia de IA.",
     "GitHub Bio admite 160 caracteres: utilizar short_bio_es.",
-    "No incluir salarios, fecha de nacimiento, credenciales ni datos de acceso en documentación pública."
-  ]
+    "No incluir salarios, fecha de nacimiento, credenciales ni datos de acceso en documentación pública.",
+    "El titular enumera especialidad y tecnologías; la biografía desarrolla experiencia. No copiar la biografía entera como titular. Los PDF conservan el encabezado compacto y el resumen aprobado, con los mismos hechos."
+  ],
+  "headline_cv_es": "Desarrollador Full Stack | Angular, .NET / MVC y SQL",
+  "headline_cv_en": "Full Stack Developer | Angular, .NET / MVC and SQL"
 }
