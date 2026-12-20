@@ -8,8 +8,6 @@ Desarrollo soluciones que conectan interfaces, servicios y bases de datos. Mi ex
 
 Cuento con **más de cinco años de experiencia en Angular y SQL**. Mi experiencia en **IA aplicada es de aproximadamente dos años, a nivel intermedio**, con enfoque en integración de asistentes y automatización mediante API.
 
-Trabajo actualmente en modalidad **remota / home office** y tengo preferencia por nuevas oportunidades remotas.
-
 ## Especialización técnica
 
 - **Aplicaciones web e integraciones:** interfaces adaptables, paneles de administración, formularios y flujos de trabajo. Backend con ASP.NET MVC, APIs REST, lógica de negocio, autenticación y permisos.
@@ -88,3 +86,7 @@ Mi enfoque es revisar el resultado, comprobar el comportamiento y conservar camb
 Desarrollo frontend y backend, integración de APIs, creación de asistentes con IA, automatización de procesos, mantenimiento de software y organización de datos.
 
 Mi enfoque es convertir requisitos en soluciones claras, mantenibles y verificables.
+
+## Modalidad de trabajo
+
+Trabajo actualmente en modalidad **remota / home office** y tengo preferencia por nuevas oportunidades remotas.
