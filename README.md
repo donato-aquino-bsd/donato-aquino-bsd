@@ -2,6 +2,8 @@
 
 **Desarrollador de software · .NET / MVC, desarrollo web, datos e IA**
 
+[Currículum actualizado (PDF, 2 páginas)](cv/Curriculum_Donato_Aquino_Barrios.pdf) · [LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/)
+
 Trabajo en soluciones de software que conectan interfaces, servicios y bases de datos. Mi enfoque combina desarrollo frontend y backend, automatización de procesos y herramientas de inteligencia artificial para resolver necesidades concretas y mejorar sistemas existentes.
 
 ## Áreas de trabajo
@@ -21,11 +23,12 @@ Trabajo en soluciones de software que conectan interfaces, servicios y bases de 
 | Backend | C#, .NET, .NET Core, ASP.NET MVC, Entity Framework Core, Node.js y PHP |
 | Bases de datos | SQL Server, Teradata, MySQL y PostgreSQL |
 | Datos y BI | Data Warehouse, T-SQL, SSIS/DTSX, ETL, SQL Server Agent, modelado y calidad de datos |
-| Desarrollo y colaboración | Git, GitHub, GitHub Desktop y Visual Studio Code |
-| Entornos y publicación | Docker, Microsoft Azure, Windows y Linux |
+| Desarrollo y colaboración | Git, GitHub, GitHub Desktop, Visual Studio Code, Slack y Linear |
+| Entornos y publicación | Microsoft Azure, máquinas virtuales, contenedores, Azure CLI, Docker, Windows y Linux |
 | Desarrollo asistido por IA | Codex y Claude |
 | Integración de IA | OpenAI API, instrucciones, bases de conocimiento y contexto conversacional |
-| Herramientas de apoyo | PowerShell, Python, Excel y procesamiento de documentos |
+| Documentos y respaldo | PowerShell, Python, Excel, ReportLab, PyMuPDF y Google Drive |
+| Contenido digital | Generación de imágenes y videos con IA y preparación de recursos visuales |
 | Entrega y diagnóstico | Visual Studio, SSMS, Postman, Azure DevOps, pipelines CI/CD e IIS |
 
 ## Cómo trabajo con IA
@@ -44,6 +47,17 @@ Mi enfoque es revisar el resultado, comprobar el comportamiento y conservar camb
 - Procesamiento de archivos e integración de funciones de interpretación de audio e imágenes.
 - Diseño de automatizaciones con seguimiento de progreso, reintentos y prevención de duplicados.
 - Documentación de instalación, configuración y continuidad del desarrollo.
+- Implementación y despliegue de aplicaciones y APIs en Microsoft Azure; configuración de máquinas virtuales y contenedores, monitoreo de servicios y respaldos.
+
+## Experiencia profesional
+
+**BSD Enterprise · Analista SQL / Full Stack Developer · 2019–Actualidad**
+
+Desarrollo y mantenimiento de sistemas empresariales con Angular y .NET Core, APIs REST y servicios web. Procesos ETL con SSIS/DTSX, integración de datos para Data Warehouse, optimización de consultas y monitoreo con SQL Server Agent. Participación en dashboards, diagnóstico de incidencias y despliegues en entornos DEV, QA y PROD.
+
+**Desarrollo de software independiente**
+
+Plataformas de comercio electrónico con catálogos, variantes, promociones, pedidos y administración; portales con usuarios, perfiles, roles, permisos, capacitación y reportes. Integración de frontend, APIs y bases SQL, sincronización de información, servicios programados y asistentes con IA.
 
 ## Servicios
 
