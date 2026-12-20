@@ -5,3 +5,10 @@ respaldos/
 **/dist/
 **/bin/
 **/obj/
+
+# Credenciales privadas; nunca publicar archivos de entorno.
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example

@@ -1,21 +1,22 @@
-import { Component, computed, signal } from "@angular/core";
+import { Component, signal } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
+import { PdfViewer } from "./pdf-viewer";
 
-type Order = {
-  id: number;
-  client: string;
-  status: string;
-  amount: number;
-  region: string;
-};
 type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
+type MediaAsset = { title: string; url: string; kind: "pdf" | "image" | "video" };
+// Only reviewed, same-site assets belong here; never accept a URL from chat or query parameters.
+const mediaAssets: Record<string, MediaAsset> = {
+  cvEs: { title: "CV 2027 · Español", url: "/cv/CV_2027_Donato_Aquino_Barrios.pdf", kind: "pdf" },
+  cvEn: { title: "CV 2027 · English", url: "/cv/CV_2027_Donato_Aquino_Barrios_EN.pdf", kind: "pdf" },
+  portrait: { title: "Donato Aquino Barrios · Foto profesional", url: "/images/donato-aquino.jpg", kind: "image" },
+};
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, PdfViewer],
   template: `
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="topbar shell">
@@ -54,8 +55,8 @@ type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
             ><a
               class="text-link"
               href="/cv/CV_2027_Donato_Aquino_Barrios.pdf"
-              target="_blank"
-              rel="noopener"
+              (click)="openMedia('cvEs', $event)"
+              aria-haspopup="dialog"
               >Ver CV · Español ↗</a
             >
           </div>
@@ -69,13 +70,13 @@ type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
             <span class="tiny-label">PERFIL / 01</span
             ><span class="status-light">EN LÍNEA LOCAL</span>
           </div>
-          <img
+          <button class="portrait-preview" type="button" (click)="openMedia('portrait')" aria-label="Ampliar foto de Donato Aquino Barrios" aria-haspopup="dialog"><img
             class="portrait"
             src="/images/donato-aquino.jpg"
             alt="Donato Aquino Barrios"
             width="460"
             height="460"
-          />
+          /></button>
           <div class="profile-bottom">
             <div>
               <strong>Donato Aquino</strong
@@ -98,14 +99,13 @@ type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
       <section id="proyectos" class="section shell">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">01 / TRABAJO SELECCIONADO</p>
+            <p class="eyebrow">01 / ESPECIALIDADES</p>
             <h2>
-              Ideas que se pueden<br /><span class="muted">explorar.</span>
+              Experiencia que se puede<br /><span class="muted">poner en práctica.</span>
             </h2>
           </div>
           <p class="section-note">
-            Casos demostrativos inspirados en capacidades reales.<br />Datos
-            ficticios. Sin información de clientes.
+            Experiencia y herramientas documentadas en mi CV.<br />Sin divulgar información de clientes.
           </p>
         </div>
         <div class="tabs" role="group" aria-label="Filtrar proyectos">
@@ -122,112 +122,44 @@ type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
         </div>
         <div class="project-grid">
           @if (topic() === "Todos" || topic() === "Frontend") {
-            <article class="project-card dashboard-card">
+            <article class="project-card">
               <div class="project-visual">
-                <div class="mock-toolbar">
-                  <span class="mini-logo">⌘</span
-                  ><span>Control de operaciones</span
-                  ><span class="mock-chip">Angular</span>
-                </div>
-                <div class="mock-kpis">
-                  <div><small>Pedidos demo</small><strong>06</strong></div>
-                  <div><small>Flujo</small><strong>3 etapas</strong></div>
-                </div>
-                <div class="mini-chart" aria-hidden="true">
-                  @for (height of bars; track $index) {
-                    <span [style.height.%]="height"></span>
-                  }
-                </div>
-                <div class="mock-caption">
-                  <span>Filtros reactivos</span
-                  ><span>Interfaz adaptable ↗</span>
-                </div>
+                <div class="mock-toolbar"><span class="mini-logo">⌘</span><span>Desarrollo de interfaces</span><span class="mock-chip">Angular</span></div>
+                <div class="specialty-visual">Interfaces claras.<br /><strong>Experiencias conectadas.</strong></div>
+                <div class="mock-caption"><span>Angular Material · PrimeNG</span><span>Tailwind CSS</span></div>
               </div>
-              <div class="project-body">
-                <span class="project-number">01 / FRONTEND</span>
-                <h3>Una operación,<br />una vista clara.</h3>
-                <p>
-                  Panel Angular con filtros, indicadores y una tabla que
-                  responde a lo que necesitas consultar.
-                </p>
-                <div class="tags">
-                  <span>Angular</span><span>TypeScript</span
-                  ><span>Signals</span>
-                </div>
-                <button class="project-link" (click)="openDemo('dashboard')">
-                  Explorar demostración <span>↗</span>
-                </button>
+              <div class="project-body"><span class="project-number">01 / FRONTEND</span><h3>Del requerimiento<br />a la interfaz.</h3>
+                <p>Experiencia en sistemas empresariales, comercio electrónico y portales con roles, catálogos, capacitación y reportes.</p>
+                <div class="tags"><span>Angular</span><span>TypeScript</span><span>RxJS</span></div>
+                <button class="project-link" (click)="openMedia('cvEs')">Consultar experiencia <span>↗</span></button>
               </div>
             </article>
           }
           @if (topic() === "Todos" || topic() === "Backend y datos") {
             <article class="project-card">
               <div class="project-visual code-visual">
-                <div class="mock-toolbar">
-                  <span class="file-dot"></span><span>operaciones.sql</span
-                  ><span class="mock-chip">.NET + SQL</span>
-                </div>
-                <pre><span class="syntax">SELECT</span> Estado,
-       <span class="syntax">COUNT</span>(*) AS Pedidos,
-       <span class="syntax">SUM</span>(Importe) AS Total
-<span class="syntax">FROM</span> #PedidosDemo
-<span class="syntax">WHERE</span> Region = &#64;Region
-<span class="syntax">GROUP BY</span> Estado;</pre>
-                <div class="code-status">
-                  <span class="live-dot"></span> Datos acotados · consulta
-                  reproducible
-                </div>
+                <div class="mock-toolbar"><span class="file-dot"></span><span>Integración y datos</span><span class="mock-chip">.NET + SQL</span></div>
+                <div class="specialty-visual">APIs REST → ETL<br /><strong>SQL Server · Teradata</strong></div>
+                <div class="code-status">Data Warehouse · Optimización de consultas</div>
               </div>
-              <div class="project-body">
-                <span class="project-number">02 / BACKEND Y DATOS</span>
-                <h3>Información que<br />sí se conecta.</h3>
-                <p>
-                  API .NET con filtros y validación; ejemplo SQL Server para
-                  agregación y paginación de datos.
-                </p>
-                <div class="tags">
-                  <span>C# / .NET</span><span>REST</span><span>T-SQL</span>
-                </div>
-                <button class="project-link" (click)="openDemo('data')">
-                  Ver API y consulta <span>↗</span>
-                </button>
+              <div class="project-body"><span class="project-number">02 / BACKEND Y DATOS</span><h3>Información que<br />sí se conecta.</h3>
+                <p>Desarrollo de APIs .NET, procesos ETL con SSIS/DTSX y trabajo con SQL Server, Teradata y Data Warehouse.</p>
+                <div class="tags"><span>C# / .NET</span><span>T-SQL</span><span>SSIS</span></div>
+                <button class="project-link" (click)="openMedia('cvEs')">Ver trayectoria <span>↗</span></button>
               </div>
             </article>
           }
           @if (topic() === "Todos" || topic() === "IA") {
             <article class="project-card">
               <div class="project-visual assistant-visual">
-                <div class="mock-toolbar">
-                  <span class="spark">✦</span><span>Donato · Asistente de IA</span
-                  ><span class="mock-chip">Demo local</span>
-                </div>
-                <div class="bubble user">¿Cómo funciona el proceso?</div>
-                <div class="bubble bot">
-                  <span class="spark">✦</span>
-                  <div>
-                    Una respuesta sustentada.<br /><small
-                      >Conocimiento → contexto → respuesta</small
-                    >
-                  </div>
-                </div>
-                <div class="source-line">
-                  ↳ Fuente identificada · Sin inventar datos
-                </div>
+                <div class="mock-toolbar"><span class="spark">✦</span><span>Donato · Asistente de IA</span></div>
+                <div class="specialty-visual">Tu consulta.<br /><strong>Mi experiencia, explicada.</strong></div>
+                <div class="source-line">Texto y voz generados con IA · Perfil profesional</div>
               </div>
-              <div class="project-body">
-                <span class="project-number">03 / IA APLICADA</span>
-                <h3>Automatizar con<br />criterio.</h3>
-                <p>
-                  Un flujo de consulta que distingue información disponible de
-                  lo que necesita revisión humana.
-                </p>
-                <div class="tags">
-                  <span>Conocimiento</span><span>Contexto</span
-                  ><span>Trazabilidad</span>
-                </div>
-                <button class="project-link" (click)="openDemo('assistant')">
-                  Probar flujo de conocimiento <span>↗</span>
-                </button>
+              <div class="project-body"><span class="project-number">03 / IA APLICADA</span><h3>Conversemos sobre<br />lo que puedo aportar.</h3>
+                <p>Consulta mi experiencia, herramientas y servicios con el asistente del portafolio, basado en información profesional aprobada.</p>
+                <div class="tags"><span>OpenAI API</span><span>Contexto</span><span>Voz</span></div>
+                <button class="project-link" (click)="openDemo('assistant')">Hablar con Donato <span>↗</span></button>
               </div>
             </article>
           }
@@ -249,8 +181,8 @@ type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
             <a
               class="text-link"
               href="/cv/CV_2027_Donato_Aquino_Barrios_EN.pdf"
-              target="_blank"
-              rel="noopener"
+              (click)="openMedia('cvEn', $event)"
+              aria-haspopup="dialog"
               >CV · English ↗</a
             >
           </div>
@@ -360,9 +292,9 @@ type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
       ><a href="#inicio">Volver arriba ↑</a>
     </footer>
 
-    @if (!demo()) {
+    @if (!demo() && !media()) {
       <button class="assistant-fab" type="button" (click)="openDemo('assistant')"
-        aria-label="Abrir Donato, asistente de IA — demostración local" aria-haspopup="dialog">
+        aria-label="Abrir Donato, asistente de IA" aria-haspopup="dialog">
         <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
           <path d="M24 8V4M21 4h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
           <rect x="8" y="12" width="32" height="27" rx="10" fill="#142b3b" stroke="currentColor" stroke-width="2" />
@@ -371,189 +303,69 @@ type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
           <circle cx="19" cy="24" r="2.5" fill="currentColor" /><circle cx="29" cy="24" r="2.5" fill="currentColor" />
           <path d="M19 34h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
         </svg>
-        <span>Donato<small>Asistente de IA · Demo</small></span>
+        <span>Donato<small>Asistente de IA</small></span>
       </button>
     }
 
-    @if (demo()) {
-      <div class="dialog-backdrop" (click)="closeDemo()">
-        <section
-          class="demo-dialog"
-          role="dialog"
-          aria-modal="true"
-          [attr.aria-labelledby]="'demo-title'"
-          (click)="$event.stopPropagation()"
-          (keydown)="dialogKeydown($event)"
-        >
+    @if (media(); as asset) {
+      <div class="dialog-backdrop media-backdrop" (click)="closeMedia()">
+        <section class="media-dialog" role="dialog" aria-modal="true" aria-labelledby="media-title"
+          (click)="$event.stopPropagation()" (keydown)="dialogKeydown($event)">
           <header>
-            <div>
-              <span class="tiny-label">LABORATORIO / DATOS FICTICIOS</span>
-              <h2 id="demo-title">
-                {{
-                  demo() === "dashboard"
-                    ? "Control de operaciones"
-                    : demo() === "data"
-                      ? "API y consulta SQL"
-                      : "Donato · Asistente de IA"
-                }}
-              </h2>
-            </div>
-            <button
-              class="close"
-              (click)="closeDemo()"
-              aria-label="Cerrar demostración"
-            >
-              ×
-            </button>
+            <div><span class="tiny-label">DOCUMENTOS Y MATERIAL PROFESIONAL</span><h2 id="media-title">{{ asset.title }}</h2></div>
+            <button type="button" class="close" (click)="closeMedia()" aria-label="Cerrar visor">×</button>
           </header>
-          <div class="demo-content">
-            @if (demo() !== "assistant") {
-              <p class="demo-notice">
-                {{
-                  apiConnected()
-                    ? "API .NET local conectada"
-                    : "Vista de datos ficticios; API local no conectada"
-                }}
-                · Sin datos de clientes.
-              </p>
-              <div class="demo-controls">
-                <label
-                  >Estado<select
-                    [ngModel]="orderStatus()"
-                    (ngModelChange)="orderStatus.set($event)"
-                  >
-                    <option value="Todos">Todos</option>
-                    <option>Completado</option>
-                    <option>En proceso</option>
-                    <option>Pendiente</option>
-                  </select></label
-                ><label
-                  >Buscar<input
-                    type="search"
-                    placeholder="Nombre del cliente demo"
-                    [ngModel]="search()"
-                    (ngModelChange)="search.set($event)"
-                /></label>
-              </div>
-              <div class="demo-metrics">
-                <div>
-                  <small>Pedidos visibles</small
-                  ><strong>{{ visibleOrders().length }}</strong>
-                </div>
-                <div>
-                  <small>Importe ficticio</small
-                  ><strong>{{
-                    total() | currency: "MXN" : "symbol" : "1.0-0"
-                  }}</strong>
-                </div>
-                <div><small>Estados</small><strong>3</strong></div>
-              </div>
-              <div class="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Folio</th>
-                      <th>Cliente ficticio</th>
-                      <th>Región</th>
-                      <th>Estado</th>
-                      <th>Importe</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    @for (order of visibleOrders(); track order.id) {
-                      <tr>
-                        <td>#{{ order.id }}</td>
-                        <td>{{ order.client }}</td>
-                        <td>{{ order.region }}</td>
-                        <td>
-                          <span class="status-pill">{{ order.status }}</span>
-                        </td>
-                        <td>
-                          {{
-                            order.amount | currency: "MXN" : "symbol" : "1.0-0"
-                          }}
-                        </td>
-                      </tr>
-                    } @empty {
-                      <tr>
-                        <td colspan="5">
-                          No hay coincidencias con estos filtros.
-                        </td>
-                      </tr>
-                    }
-                  </tbody>
-                </table>
-              </div>
-              @if (demo() === "data") {
-                <h3>Diseño de la consulta</h3>
-                <p>
-                  El script SQL usa únicamente una tabla temporal de
-                  demostración. La API de este sitio calcula sobre fixtures en
-                  memoria; no está conectada a una base de clientes.
-                </p>
-                <pre class="sql-sample">{{ sqlSample }}</pre>
-                <a
-                  class="text-link"
-                  href="/examples/operaciones-demo.sql"
-                  download
-                  >Descargar ejemplo T-SQL ↓</a
-                >
-                <p class="source-line">
-                  API: GET /api/demo/orders?status=Completado · filtros y límite
-                  de resultados en servidor.
-                </p>
-              }
-            } @else {
-              <p class="demo-notice">
-                Demostración de recuperación de conocimiento local. No usa un
-                modelo generativo ni consume API de IA.
-              </p>
-              <div class="chat-history" aria-live="polite">
-                @for (message of conversation(); track $index) {
-                  <div
-                    class="chat-message"
-                    [class.from-user]="message.role === 'user'"
-                  >
-                    <small>{{
-                      message.role === "user"
-                        ? "TU CONSULTA"
-                        : "RESPUESTA CON FUENTE"
-                    }}</small>
-                    <p>{{ message.text }}</p>
-                    @if (message.source) {
-                      <span class="source-line"
-                        >Fuente: {{ message.source }}</span
-                      >
-                    }
-                  </div>
-                }
-              </div>
-              <form class="assistant-form" (ngSubmit)="askAssistant()">
-                <label for="question"
-                  >Consulta sobre el proceso, los datos o el alcance</label
-                >
-                <div>
-                  <input
-                    id="question"
-                    name="question"
-                    maxlength="500"
-                    [(ngModel)]="question"
-                    placeholder="¿Se utilizan datos reales?"
-                    required
-                  /><button
-                    class="button primary"
-                    type="submit"
-                    [disabled]="busy()"
-                  >
-                    {{ busy() ? "Consultando…" : "Consultar ↗" }}
-                  </button>
-                </div>
-              </form>
-              <p class="source-line">
-                Si falta evidencia, el flujo reconoce la limitación y propone
-                revisión humana.
-              </p>
+          <nav class="media-toolbar" aria-label="Controles del visor">
+            <button type="button" (click)="toggleMediaFullscreen()">Pantalla completa</button>
+            <a [href]="asset.url" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a>
+            <a [href]="asset.url" download>Descargar ↓</a>
+          </nav>
+          <div class="media-stage">
+            @switch (asset.kind) {
+              @case ('pdf') { <portfolio-pdf [url]="asset.url" /> }
+              @case ('image') { <img [src]="asset.url" [alt]="asset.title" class="media-image" /> }
+              @case ('video') { <video [src]="asset.url" controls playsinline preload="metadata" [attr.aria-label]="asset.title"></video> }
             }
+          </div>
+          <p class="media-help">{{ mediaNotice() || 'Si tu navegador no muestra el archivo, puedes abrirlo aparte o descargarlo. En documentos PDF, utiliza las flechas y el zoom; puedes desplazar la página con el dedo.' }}</p>
+        </section>
+      </div>
+    }
+
+    @if (demo()) {
+      <div class="dialog-backdrop assistant-backdrop" (click)="closeDemo()">
+        <section class="demo-dialog assistant-dialog" role="dialog" aria-modal="true" aria-labelledby="demo-title" (click)="$event.stopPropagation()" (keydown)="dialogKeydown($event)">
+          <header><div class="assistant-identity"><span class="ai-avatar" aria-hidden="true">⌘</span><div><span class="tiny-label">DONATO AQUINO BARRIOS</span><h2 id="demo-title">Donato <span class="ai-label">Asistente de IA</span></h2></div></div><button class="close" (click)="closeDemo()" aria-label="Cerrar asistente">×</button></header>
+          <div class="demo-content">
+            <div class="ai-context-strip"><span class="context-dot" aria-hidden="true"></span><span>CONTEXTO PROFESIONAL</span><code aria-hidden="true">pregunta → contexto → respuesta</code></div>
+            <p class="demo-notice">Soy un asistente de inteligencia artificial; mi voz también es generada por IA. Respondo sobre el CV, la experiencia y los servicios de Donato Aquino Barrios.</p>
+            <div class="voice-controls">
+              <button type="button" (click)="toggleVoice()" [attr.aria-pressed]="voiceEnabled()">{{ voiceEnabled() ? 'Voz activada' : 'Voz desactivada' }}</button>
+              <button type="button" (click)="stopAudio()">Detener audio</button>
+              @if (speechBusy()) { <span role="status">Preparando voz…</span> }
+            </div>
+            @if (audioUrl()) { <div class="ai-audio-card"><span class="audio-emblem" aria-hidden="true">◈</span><div><span class="audio-caption">VOZ GENERADA CON IA</span><audio id="assistant-audio" [src]="audioUrl()" preload="metadata" (loadedmetadata)="updateAudioState($event)" (timeupdate)="updateAudioState($event)" (play)="updateAudioState($event)" (pause)="updateAudioState($event)" (ended)="updateAudioState($event)"></audio>
+                <div class="blue-audio-player" role="group" aria-label="Reproductor de voz de Donato">
+                  <button type="button" class="audio-play" (click)="togglePlayback()" [attr.aria-label]="audioPlaying() ? 'Pausar voz' : 'Reproducir voz'">{{ audioPlaying() ? 'Ⅱ' : '▶' }}</button>
+                  <span class="audio-time">{{ audioTime(audioCurrent()) }} / {{ audioTime(audioDuration()) }}</span>
+                  <input type="range" class="audio-seek" min="0" [max]="audioDuration() || 0" step="0.1" [value]="audioCurrent()" (input)="seekAudio($event)" aria-label="Avance de la voz" [attr.aria-valuetext]="audioTime(audioCurrent()) + ' de ' + audioTime(audioDuration())" />
+                  <button type="button" class="audio-mute" (click)="toggleMute()" [attr.aria-pressed]="audioMuted()" [attr.aria-label]="audioMuted() ? 'Activar sonido' : 'Silenciar voz'">{{ audioMuted() ? '◌' : '♫' }}</button>
+                </div></div></div> }
+            @if (audioNotice()) { <p class="source-line" role="status">{{ audioNotice() }}</p> }
+            <div class="chat-history" aria-live="polite">
+              @for (message of conversation(); track $index) {
+                <div class="chat-message" [class.from-user]="message.role === 'user'">
+                  <small>{{ message.role === 'user' ? 'TU CONSULTA' : 'DONATO · ASISTENTE DE IA' }}</small><p>{{ message.text }}</p>
+                  @if (message.source) { <span class="source-line">Fuente: {{ message.source }}</span> }
+                  @if (message.answerId) { <button type="button" class="listen-answer" (click)="playSpeech(message.answerId)">Escuchar respuesta</button> }
+                </div>
+              }
+            </div>
+            <form class="assistant-form" (ngSubmit)="askAssistant()">
+              <label for="question">¿Qué te gustaría conocer sobre mi experiencia?</label>
+              <div><input id="question" name="question" maxlength="500" [(ngModel)]="question" placeholder="Escribe tu pregunta sobre mi experiencia…" required /><button class="button primary" type="submit" [disabled]="busy()">{{ busy() ? 'Consultando…' : 'Enviar ↗' }}</button></div>
+            </form>
+            <p class="source-line">Tu consulta y el contexto reciente se procesan mediante OpenAI. No escribas datos sensibles. El asistente no acepta contratos ni realiza acciones por Donato.</p>
           </div>
         </section>
       </div>
@@ -561,84 +373,36 @@ type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
   `,
 })
 class App {
+  readonly media = signal<MediaAsset | null>(null);
+  readonly mediaNotice = signal("");
   readonly year = new Date().getFullYear();
   readonly topics: Topic[] = ["Todos", "Frontend", "Backend y datos", "IA"];
   readonly topic = signal<Topic>("Todos");
-  readonly bars = [24, 40, 33, 52, 45, 68, 60, 76, 69, 84, 78, 96];
   readonly demo = signal<string | null>(null);
-  readonly apiConnected = signal(false);
-  readonly orderStatus = signal("Todos");
-  readonly search = signal("");
-  readonly orders = signal<Order[]>([
-    {
-      id: 1001,
-      client: "Estudio Norte",
-      region: "Norte",
-      status: "Completado",
-      amount: 12400,
-    },
-    {
-      id: 1002,
-      client: "Proyecto Sur",
-      region: "Sur",
-      status: "En proceso",
-      amount: 8600,
-    },
-    {
-      id: 1003,
-      client: "Taller Centro",
-      region: "Centro",
-      status: "Pendiente",
-      amount: 5400,
-    },
-    {
-      id: 1004,
-      client: "Estudio Costa",
-      region: "Sur",
-      status: "Completado",
-      amount: 15200,
-    },
-    {
-      id: 1005,
-      client: "Proyecto Uno",
-      region: "Norte",
-      status: "En proceso",
-      amount: 9200,
-    },
-    {
-      id: 1006,
-      client: "Taller Nuevo",
-      region: "Centro",
-      status: "Completado",
-      amount: 7800,
-    },
-  ]);
-  readonly visibleOrders = computed(() =>
-    this.orders().filter(
-      (o) =>
-        (this.orderStatus() === "Todos" || o.status === this.orderStatus()) &&
-        o.client
-          .toLocaleLowerCase("es")
-          .includes(this.search().toLocaleLowerCase("es")),
-    ),
-  );
-  readonly total = computed(() =>
-    this.visibleOrders().reduce((sum, o) => sum + o.amount, 0),
-  );
+  readonly voiceEnabled = signal(true);
+  readonly speechBusy = signal(false);
+  readonly audioUrl = signal('');
+  readonly audioNotice = signal('');
+  readonly audioPlaying = signal(false);
+  readonly audioCurrent = signal(0);
+  readonly audioDuration = signal(0);
+  readonly audioMuted = signal(false);
+  private speechRequest?: AbortController;
+  private chatRequest?: AbortController;
+  private readonly audioCache = new Map<string, string>();
   readonly busy = signal(false);
   question = "";
   readonly conversation = signal<
-    { role: string; text: string; source?: string }[]
+    { role: string; text: string; source?: string; answerId?: string }[]
   >([
     {
       role: "assistant",
-      text: "Consulta cómo se revisa un requerimiento, qué datos utiliza esta demo o qué incluye su alcance.",
-      source: "Base de demostración local",
+      text: "Hola, soy Donato, el asistente de IA del portafolio de Donato Aquino Barrios. Mi voz es generada por inteligencia artificial. Puedo contarte sobre su experiencia, habilidades y servicios. ¿En qué puedo ayudarte?",
+      source: "Perfil profesional aprobado",
+      answerId: "portfolio-greeting",
     },
   ]);
   private lastTrigger: HTMLElement | null = null;
-  readonly sqlSample =
-    "SELECT Estado, COUNT(*) AS Pedidos, SUM(Importe) AS Total\nFROM #PedidosDemo\nWHERE (@Region IS NULL OR Region = @Region)\nGROUP BY Estado;";
   readonly skillGroups = [
     {
       name: "Frontend",
@@ -671,34 +435,64 @@ class App {
       text: "Slack · Linear · Visual Studio / VS Code · documentación · Excel · respaldos y recuperación",
     },
   ];
-  constructor() {
-    void this.loadOrders();
-  }
   // Guarda el disparador del modal para devolver el foco y mantiene las demostraciones separadas de los datos personales.
+  openMedia(id: string, event?: Event) {
+    if (!Object.hasOwn(mediaAssets, id)) return;
+    event?.preventDefault();
+    this.lastTrigger = (event?.currentTarget ?? document.activeElement) as HTMLElement;
+    this.mediaNotice.set("");
+    this.media.set(mediaAssets[id]);
+    document.body.style.overflow = "hidden";
+    setTimeout(() => document.querySelector<HTMLButtonElement>('.media-dialog .close')?.focus());
+  }
+  closeMedia() {
+    this.media.set(null);
+    document.body.style.overflow = "";
+    if (document.fullscreenElement?.classList.contains("media-dialog")) void document.exitFullscreen().catch(() => {});
+    setTimeout(() => {
+      if (this.lastTrigger?.isConnected) this.lastTrigger.focus();
+      else document.querySelector<HTMLButtonElement>('.assistant-fab')?.focus();
+    });
+  }
+  async toggleMediaFullscreen() {
+    const dialog = document.querySelector<HTMLElement>(".media-dialog");
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (dialog?.requestFullscreen) await dialog.requestFullscreen();
+      else this.mediaNotice.set("Tu navegador no ofrece pantalla completa aquí. Puedes usar Abrir aparte.");
+    } catch { this.mediaNotice.set("No se pudo ampliar a pantalla completa. El visor sigue disponible aquí o en Abrir aparte."); }
+  }
   openDemo(name: string) {
     this.lastTrigger = document.activeElement as HTMLElement;
     this.demo.set(name);
+    if (name === "assistant" && this.voiceEnabled()) void this.playSpeech("portfolio-greeting");
     document.body.style.overflow = "hidden";
     setTimeout(() =>
       document.querySelector<HTMLButtonElement>(".demo-dialog .close")?.focus(),
     );
   }
   closeDemo() {
+    this.stopAudio();
+    this.chatRequest?.abort();
     this.demo.set(null);
     document.body.style.overflow = "";
-    this.lastTrigger?.focus();
+    setTimeout(() => {
+      if (this.lastTrigger?.isConnected) this.lastTrigger.focus();
+      else document.querySelector<HTMLButtonElement>('.assistant-fab')?.focus();
+    });
   }
   // Mantiene la navegación de teclado dentro del diálogo y permite cerrarlo sin desplazar el foco al fondo.
   dialogKeydown(event: KeyboardEvent) {
     if (event.key === "Escape") {
       event.preventDefault();
-      this.closeDemo();
+      if (this.media()) this.closeMedia();
+      else this.closeDemo();
       return;
     }
     if (event.key !== "Tab") return;
     const controls = Array.from(
       (event.currentTarget as HTMLElement).querySelectorAll<HTMLElement>(
-        "button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled)",
+        "button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),audio[controls]",
       ),
     );
     const first = controls[0],
@@ -711,52 +505,95 @@ class App {
       first?.focus();
     }
   }
-  // Consulta únicamente el endpoint de demostración; el fallback visual se identifica como desconectado.
-  async loadOrders() {
-    try {
-      const response = await fetch("/api/demo/orders");
-      if (!response.ok) return;
-      const data = await response.json();
-      if (!Array.isArray(data.items)) return;
-      this.orders.set(data.items);
-      this.apiConnected.set(true);
-    } catch {
-      this.apiConnected.set(false);
-    }
+  updateAudioState(event: Event) {
+    const audio = event.target as HTMLAudioElement;
+    this.audioPlaying.set(!audio.paused && !audio.ended);
+    this.audioCurrent.set(audio.currentTime || 0);
+    this.audioDuration.set(Number.isFinite(audio.duration) ? audio.duration : 0);
   }
-  // Conserva un hilo acotado de la demo y muestra expresamente cuando el backend local no está disponible.
+  audioTime(value: number) {
+    const seconds = Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
+    return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  }
+  togglePlayback() {
+    const audio = document.querySelector<HTMLAudioElement>('#assistant-audio');
+    if (!audio) return;
+    if (audio.paused) void audio.play().catch(() => this.audioNotice.set('No se pudo reproducir el audio. Prueba Escuchar respuesta.'));
+    else audio.pause();
+  }
+  seekAudio(event: Event) {
+    const audio = document.querySelector<HTMLAudioElement>('#assistant-audio');
+    const value = Number((event.target as HTMLInputElement).value);
+    if (audio && Number.isFinite(audio.duration) && Number.isFinite(value)) audio.currentTime = Math.max(0, Math.min(value, audio.duration));
+  }
+  toggleMute() {
+    const audio = document.querySelector<HTMLAudioElement>('#assistant-audio');
+    if (audio) { audio.muted = !audio.muted; this.audioMuted.set(audio.muted); }
+  }
+  toggleVoice() {
+    this.voiceEnabled.update(value => !value);
+    if (!this.voiceEnabled()) this.stopAudio();
+  }
+  stopAudio() {
+    this.speechRequest?.abort();
+    document.querySelector<HTMLAudioElement>('#assistant-audio')?.pause();
+    this.speechBusy.set(false);
+  }
+  async playSpeech(answerId: string) {
+    this.stopAudio();
+    this.audioNotice.set('');
+    this.audioCurrent.set(0);
+    this.audioDuration.set(0);
+    const controller = new AbortController();
+    this.speechRequest = controller;
+    this.speechBusy.set(true);
+    try {
+      let url = this.audioCache.get(answerId);
+      if (!url) {
+        const response = await fetch('/api/assistant/speech', {method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify({answerId}),signal:controller.signal});
+        if (!response.ok) {
+          const error = await response.json().catch(() => null);
+          throw new Error(error?.error || 'La voz no está disponible por ahora. Puedes leer la respuesta.');
+        }
+        const blob = await response.blob();
+        if (!blob.type.startsWith('audio/') || !blob.size) throw new Error('No se recibió un audio válido.');
+        url = URL.createObjectURL(blob);
+        if (this.audioCache.size >= 4) {
+          const oldest = this.audioCache.keys().next().value!;
+          URL.revokeObjectURL(this.audioCache.get(oldest)!);
+          this.audioCache.delete(oldest);
+        }
+        this.audioCache.set(answerId,url);
+      }
+      if (controller.signal.aborted || !this.demo()) return;
+      this.audioUrl.set(url);
+      setTimeout(() => {
+        if (controller.signal.aborted || !this.demo()) return;
+        const audio = document.querySelector<HTMLAudioElement>('#assistant-audio');
+        if (audio) { audio.currentTime = 0; void audio.play().catch(() => this.audioNotice.set('Pulsa reproducir en el audio para escuchar.')); }
+      });
+    } catch (error) {
+      if (!controller.signal.aborted) this.audioNotice.set(error instanceof Error ? error.message : 'La voz no está disponible. La respuesta escrita sigue aquí.');
+    } finally { if (this.speechRequest === controller) this.speechBusy.set(false); }
+  }
   async askAssistant() {
     const text = this.question.trim();
     if (!text || this.busy()) return;
-    this.question = "";
+    const history = this.conversation().filter(row => row.answerId !== 'portfolio-greeting').slice(-6).map(({role,text}) => ({role,text}));
+    this.question = '';
     this.busy.set(true);
-    this.conversation.update((rows) => [
-      ...rows.slice(-7),
-      { role: "user", text },
-    ]);
+    const controller = new AbortController();
+    this.chatRequest = controller;
+    this.conversation.update(rows => [...rows.slice(-11),{role:'user',text}]);
     try {
-      const response = await fetch("/api/demo/assistant", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: text }),
-      });
-      if (!response.ok) throw new Error("api-unavailable");
-      const answer = await response.json();
-      this.conversation.update((rows) => [
-        ...rows,
-        { role: "assistant", text: answer.answer, source: answer.source },
-      ]);
-    } catch {
-      this.conversation.update((rows) => [
-        ...rows,
-        {
-          role: "assistant",
-          text: "La API local no está disponible. Inicia la tarea de .NET para probar la consulta; no se ha generado una respuesta de IA.",
-        },
-      ]);
-    } finally {
-      this.busy.set(false);
-    }
+      const response = await fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,history}),signal:controller.signal});
+      const answer = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(answer?.error || 'Se alcanzó el límite de consultas. Puedes seguir revisando el CV.');
+      this.conversation.update(rows => [...rows,{role:'assistant',text:answer.answer,source:answer.source,answerId:answer.answerId}]);
+      if (this.voiceEnabled() && this.demo()) void this.playSpeech(answer.answerId);
+    } catch (error) {
+      if (!controller.signal.aborted) this.conversation.update(rows => [...rows,{role:'assistant',text:error instanceof Error ? error.message : 'No se pudo completar la consulta. Puedes consultar el CV y los perfiles.'}]);
+    } finally { if (this.chatRequest === controller) this.busy.set(false); }
   }
 }
 bootstrapApplication(App).catch((error) => console.error(error));

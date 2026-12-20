@@ -1,30 +1,40 @@
 # Portafolio de Donato Aquino Barrios
 
-Candidato local. Angular y API .NET de demostración. No se ha publicado sitio, contratado dominio, cambiado DNS ni reutilizado producción. Usa datos ficticios; no incluye las aplicaciones privadas ni sus nombres. La foto profesional es la autorizada por el titular. El fondo abstracto se generó con IA para esta entrega.
+Candidato local en Angular y .NET. Información profesional real y autorizada del CV; sin clientes, pedidos, importes o estadísticas ficticias. Foto profesional autorizada y fondo abstracto generado con IA. No se publicaron dominio, DNS ni servicios de producción.
 
-## Ejecutar
+## Ejecución y recuperación
 
-Requiere Node 22.22.3 y .NET 10. Desde `portafolio`, ejecutar `npm ci`. En terminales separadas:
+Raíz obligatoria: C:/Users/admin/Documents/Proyectos2026/perfil-profesional. Desde portafolio: npm ci y, en terminales separadas:
 
-```powershell
+~~~powershell
 dotnet run --project api --urls http://127.0.0.1:5095
 npm start
-```
+~~~
 
-Abrir <http://127.0.0.1:4286>. La API escucha solo en loopback con ese comando; no tiene credenciales ni datos reales. El proxy Angular reenvía `/api` al puerto5095. No crea ni modifica bases persistentes. Los PDF y la foto se copian desde los originales autorizados al preparar los recursos.
+Abrir http://127.0.0.1:4286. La API escucha únicamente en loopback con ese comando. VS Code tiene las dos tareas en portafolio/.vscode/tasks.json. Requiere Node22.22.3 y .NET10. Las dependencias de esta máquina pueden estar enlazadas a un árbol ya instalado; para restaurar otro equipo usar npm ci con el lockfile. Build: npm run build y dotnet build api. Salida web dist/portafolio/browser; la API requiere proceso separado.
 
-Compilar con `npm run build` y `dotnet build api`. `dist/portafolio/browser` es la salida estática; la API requiere un proceso aparte. En esta máquina puede reutilizarse una unión de dependencias Angular existente, sin modificarla; para restaurar otro equipo usar el lockfile y `npm ci`.
+La clave propia se lee desde OPENAI_API_KEY en el archivo .env.local de la raíz profesional (dos niveles por encima de api) o desde la configuración del entorno del servidor. No se copia al frontend, ni a Git, ni al ZIP de Drive. Al recuperar en otro equipo, aprovisionar el secreto por un canal seguro; el respaldo deliberadamente no lo contiene. No imprimirlo en consola ni guardarlo en documentación.
 
-## Demostraciones y límites
+## Donato · Asistente de IA
 
-- Angular: filtros reactivos, tarjetas, modales, tabla e indicadores sobre fixtures.
-- .NET: consultas acotadas, validación de estado/límite, conocimiento con fuente y manejo de consulta desconocida.
-- SQL Server: `public/examples/operaciones-demo.sql` crea únicamente una tabla temporal y la elimina en la misma sesión. La API usa fixtures en memoria; no afirmar que esta demo tiene una base SQL persistente.
-- IA: el flujo de conocimiento local es determinista, expresamente identificado. No realiza ASR/OCR ni llamadas a un modelo. La experiencia real de integración de IA se describe por separado; no atribuir al demostrador capacidades que no ejecuta.
-- CVs en ambos idiomas sin salarios. La información de búsqueda de empleo y borradores se guarda sólo en `.privado`.
+Botón flotante con cara de robot, diálogo tecnológico azul/violeta/cian, consulta abierta sobre experiencia y reproductor azul semitransparente. Al abrir, intenta reproducir un saludo que identifica al asistente y la voz como IA. Si el navegador exige interacción adicional, se muestra el botón de reproducción. Controles accesibles: reproducir/pausar, avance por teclado/táctil, tiempo, silenciar, detener, desactivar voz y escuchar cada respuesta. Cerrar detiene audio y cancela solicitudes en curso.
 
-## Preparar alojamiento compartido
+- Configuración independiente: api/appsettings.json, sección PortfolioAi. Comparte la configuración de proveedor/modelo/voz de la integración existente de Leopard sin modificar la otra aplicación ni utilizar sus datos privados.
+- Conocimiento: api/professional-knowledge.json, sólo hechos profesionales aprobados. No se lee la carpeta privada ni se envían los CV completos con datos de contacto al modelo. Actualizar ese archivo al cambiar los hechos verificados.
+- Texto: Responses API, gpt-4.1-mini, store=false, máximo400 tokens de salida. Contexto de seis mensajes del mismo panel; sin base persistente ni historial entre contactos.
+- Voz heredada de Leopard: gpt-4o-mini-tts, cedar, indicación de voz masculina cálida y español de México. Los modelos y voz se pueden cambiar en configuración del servidor.
+- Límites globales del proceso:30 consultas y40 solicitudes de voz por hora, sin cola automática. No equivalen a un límite monetario; los reinicios reinician estas ventanas. Definir un límite de gasto en el proyecto/clave de OpenAI antes de la publicación pública.
+- La API acepta sólo IDs de respuestas emitidas para generar audio, no texto arbitrario de visitantes. Caché de respuestas temporal (20min, máximo100) y saludo de voz en RAM; no guarda archivos de audio, transcripciones ni conversaciones en disco. Cada navegador conserva como máximo cuatro audios en memoria hasta cerrar/recargar.
+- Si hay errores de proveedor, permisos o límite, muestra un aviso concreto y conserva el acceso al CV. No simula respuestas ni reproduce voces locales como si fueran del proveedor.
 
-Puede evaluarse un virtual host separado en la infraestructura contratada, con dominio o subdominio propio, directorio/usuario y proceso independientes. Usar un upstream y puertos dedicados; no copiar la configuración de las otras aplicaciones ni tocar sus DNS. Verificar recursos/costos y titularidad del dominio antes de publicar. Una web estática puede mostrarse sin la API; en ese caso la demo identifica la desconexión. No hay nombre de dominio reservado ni compra autorizada por este archivo.
+ATENCIÓN antes de producción: la documentación oficial consultada el20/12/2026 anuncia la retirada de Speech API el6/01/2027. Esta adaptación reutiliza la integración existente actualmente comprobada; revisar y migrar el proveedor de voz antes de ese plazo. Fuente: https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create . La prueba local no acredita vigencia futura de ese modelo.
 
-Antes de publicar: elegir dominio y alojamiento; revisar foto, textos y casos; verificar capacidad del servidor; configurar HTTPS, cabeceras, reverse proxy y fallback SPA; retirar `noindex` solamente en la entrega pública autorizada; validar accesibilidad y funciones. Los proyectos reales sólo se enlazan cuando estén publicados y su divulgación haya sido aprobada.
+## Documentos y materiales
+
+CV Español, CV English y foto se abren dentro de la página, con cierre, pantalla completa, apertura aparte y descarga del original. Los PDF se dibujan con PDF.js (Mozilla), con paginado, zoom y ajuste fuera de la página; permiten desplazamiento táctil y conservan apertura aparte/descarga. El worker, fuentes y recursos se sirven desde el propio sitio, sin CDN externo. La biblioteca se carga sólo al abrir un PDF. La foto ampliada conserva su encuadre completo.
+
+El registro mediaAssets sólo admite recursos locales revisados; no incorpora URLs de consultas o del chat. Contempla video HTML5 con controles y sin autoplay, pero no hay un video profesional autorizado añadido: no afirmar una prueba de video real. Para incluirlo, adjuntar material propio/autorizado, registrarlo y verificarlo.
+
+## Publicación pendiente
+
+No colocar localhost en los perfiles externos. Elegir alojamiento/dominio, comprobar capacidad y costos, configurar HTTPS, reverse proxy, secreto del servidor y AllowedHosts con el dominio real. La web conserva noindex hasta autorización de publicación. Añadir medidas contra abuso y cuotas duraderas si se expone públicamente o se ejecutan varias réplicas. No copiar DNS/configuraciones productivas de otras aplicaciones. Una web sin API puede mostrar información profesional y los documentos, pero el asistente necesita la API y su clave. Validar voz vigente, cuotas y navegador móvil antes de publicar.

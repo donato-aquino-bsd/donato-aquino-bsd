@@ -91,7 +91,7 @@ Mi enfoque es convertir requisitos en soluciones claras, mantenibles y verificab
 
 ## Portafolio y presentaciones
 
-[Portafolio local en Angular y .NET](portafolio/README.md), con casos demostrativos y datos ficticios. Candidato preparado para revisión; no se ha publicado una URL ni contratado un dominio.
+[Portafolio local en Angular y .NET](portafolio/README.md), con información profesional verificada, visor de CV/foto y el asistente Donato con texto y voz generados por IA. Disponible localmente para revisión; todavía no se ha publicado una URL ni contratado un dominio.
 
 [Full Stack](presentaciones/full-stack.md) · [Angular Senior](presentaciones/angular-senior.md) · [SQL / Data Warehouse](presentaciones/sql-data-warehouse.md) · [Preparación de entrevistas](docs/preparacion-entrevistas.md).
 

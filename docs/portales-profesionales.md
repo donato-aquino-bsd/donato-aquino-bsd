@@ -47,6 +47,6 @@ El contacto del portafolio reúne GitHub, LinkedIn, Torre y Workana con sus enla
 
 El sitio sigue local en http://127.0.0.1:4286/. No guardar localhost como sitio público en los perfiles. Cuando exista una URL HTTPS pública autorizada, agregarla al campo sitio/portafolio de GitHub, LinkedIn, Torre, Workana y de los demás portales que lo admitan. Verificar cada guardado y documentar las limitaciones; mantener los hechos del CV.
 
-Nombre autorizado de la interfaz: «Donato · Asistente de IA». Se conserva el aviso de demostración determinista. IA generativa y voz pendientes de conexión y autorización segura; no anunciarlas como operativas.
+Nombre autorizado de la interfaz: «Donato · Asistente de IA». El asistente usa OpenAI para texto y voz, con información profesional aprobada, presentación explícita como IA y configuración propia en portafolio/api. Las credenciales permanecen sólo en el entorno privado. Se retiraron los datos ficticios.
 
 Acceso del asistente: botón flotante con cara de robot en escritorio y móvil, nombre accesible Donato · Asistente de IA, oculto durante los diálogos. Conserva cierre con Escape y recuperación de foco.
