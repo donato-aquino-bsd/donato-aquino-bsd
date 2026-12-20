@@ -33,3 +33,7 @@ Biografía en tres párrafos: desarrollo y datos; experiencia de IA e idiomas; m
 El titular enumera tecnologías y la biografía desarrolla la experiencia sin copiar el párrafo completo en ambos campos. Los PDF mantienen un encabezado compacto por diseño y toda esta información en el resumen y especialidades.
 
 Workana limita el rol personalizado a 50 caracteres: se usa «Desarrollador Full Stack | Angular, .NET y SQL». La biografía conserva el texto común. Sus tres habilidades destacadas son Angular, SQL Server y .NET; los rangos añadidos por importación se revisaron frente al CV. La aprobación de Workana es independiente de que los datos estén guardados; no se contrató moderación rápida.
+
+## Preferencias económicas
+
+Distinguir sueldo real del puesto, pretensión salarial para una nueva oportunidad y tarifa de servicios por hora. Actualizar sólo el concepto autorizado; no reescribir sueldos históricos para que coincidan con expectativas. Respetar campos de mínimo, rango, bruto/neto y moneda. Los importes se guardan en la ficha y guía privadas de Drive; no se incluyen en los CV, biografías ni este repositorio. Una tarifa pública de un portal freelance no se replica como salario mensual.
