@@ -12,7 +12,7 @@ La presentación común está en [presentacion-profesional.json](../presentacion
 | OCC | https://candidato.occ.com.mx/ | Currículo y preferencias de trabajo |
 | Indeed | https://profile.indeed.com/ | Perfil, CV y preferencias |
 | Get on Board | https://www.getonbrd.com/ | Perfil bilingüe verificado, foto y dos CV actuales; diez habilidades por límite del portal |
-| Workana | https://www.workana.com/ | Formulario de registro preparado; creación de cuenta y configuración pendientes |
+| Workana | https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef | Perfil configurado con foto, CV, biografía y experiencia; pendiente de moderación externa |
 
 ## Después de cada actualización autorizada
 
@@ -31,3 +31,5 @@ Los correos, métodos concretos de acceso y estados de vinculación se consultan
 Biografía en tres párrafos: desarrollo y datos; experiencia de IA e idiomas; modalidad remota. LinkedIn, OCC, Indeed y Get on Board usan el mismo contenido en español; la versión inglesa es su traducción. GitHub tiene una biografía lateral de hasta 160 caracteres y muestra el texto completo en el README. Hireline no mostró un campo de biografía independiente: se conserva el resumen en los CV adjuntos. No cambiar cargos reales para hacerlos coincidir con el titular general.
 
 El titular enumera tecnologías y la biografía desarrolla la experiencia sin copiar el párrafo completo en ambos campos. Los PDF mantienen un encabezado compacto por diseño y toda esta información en el resumen y especialidades.
+
+Workana limita el rol personalizado a 50 caracteres: se usa «Desarrollador Full Stack | Angular, .NET y SQL». La biografía conserva el texto común. Sus tres habilidades destacadas son Angular, SQL Server y .NET; los rangos añadidos por importación se revisaron frente al CV. La aprobación de Workana es independiente de que los datos estén guardados; no se contrató moderación rápida.

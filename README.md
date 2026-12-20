@@ -2,7 +2,7 @@
 
 **Desarrollador Full Stack | Angular, SQL y .NET / MVC | Teradata, Data Warehouse, Azure e IA**
 
-[CV 2027 (Español, PDF)](cv/CV_2027_Donato_Aquino_Barrios.pdf) · [CV 2027 (English, PDF)](cv/CV_2027_Donato_Aquino_Barrios_EN.pdf) · [LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/)
+[CV 2027 (Español, PDF)](cv/CV_2027_Donato_Aquino_Barrios.pdf) · [CV 2027 (English, PDF)](cv/CV_2027_Donato_Aquino_Barrios_EN.pdf) · [LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/) · [Workana](https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef)
 
 Desarrollador Full Stack con más de cinco años de experiencia en Angular y SQL. .NET / MVC, Teradata, Data Warehouse, Azure e integración de IA.
 

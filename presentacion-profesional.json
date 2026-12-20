@@ -13,5 +13,11 @@
     "El titular enumera especialidad y tecnologías; la biografía desarrolla experiencia. No copiar la biografía entera como titular. Los PDF conservan el encabezado compacto y el resumen aprobado, con los mismos hechos."
   ],
   "headline_cv_es": "Desarrollador Full Stack | Angular, .NET / MVC y SQL",
-  "headline_cv_en": "Full Stack Developer | Angular, .NET / MVC and SQL"
+  "headline_cv_en": "Full Stack Developer | Angular, .NET / MVC and SQL",
+  "platform_headlines": {
+    "workana": {
+      "max_characters": 50,
+      "headline_es": "Desarrollador Full Stack | Angular, .NET y SQL"
+    }
+  }
 }
