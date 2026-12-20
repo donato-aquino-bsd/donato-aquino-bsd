@@ -2,7 +2,7 @@
 
 **Desarrollador Full Stack · Angular y .NET / MVC · Datos, automatización e IA**
 
-[CV 2027 (PDF, 2 páginas)](cv/CV_2027_Donato_Aquino_Barrios.pdf) · [LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/)
+[CV 2027 (Español, PDF)](cv/CV_2027_Donato_Aquino_Barrios.pdf) · [CV 2027 (English, PDF)](cv/CV_2027_Donato_Aquino_Barrios_EN.pdf) · [LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/)
 
 Desarrollo soluciones que conectan interfaces, servicios y bases de datos. Mi experiencia combina desarrollo Full Stack, integración de información, automatización de procesos y mantenimiento de sistemas.
 
