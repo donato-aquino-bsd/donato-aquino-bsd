@@ -360,6 +360,21 @@ type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
       ><a href="#inicio">Volver arriba ↑</a>
     </footer>
 
+    @if (!demo()) {
+      <button class="assistant-fab" type="button" (click)="openDemo('assistant')"
+        aria-label="Abrir Donato, asistente de IA — demostración local" aria-haspopup="dialog">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+          <path d="M24 8V4M21 4h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="8" y="12" width="32" height="27" rx="10" fill="#142b3b" stroke="currentColor" stroke-width="2" />
+          <path d="M7 22H4v9h3M41 22h3v9h-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <rect x="13" y="18" width="22" height="12" rx="5" fill="#09151f" />
+          <circle cx="19" cy="24" r="2.5" fill="currentColor" /><circle cx="29" cy="24" r="2.5" fill="currentColor" />
+          <path d="M19 34h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>Donato<small>Asistente de IA · Demo</small></span>
+      </button>
+    }
+
     @if (demo()) {
       <div class="dialog-backdrop" (click)="closeDemo()">
         <section
