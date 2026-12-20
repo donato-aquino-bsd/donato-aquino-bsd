@@ -2,7 +2,7 @@
 
 **Desarrollador de software · .NET / MVC, desarrollo web, datos e IA**
 
-[Currículum actualizado (PDF, 2 páginas)](cv/Curriculum_Donato_Aquino_Barrios.pdf) · [LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/)
+[CV 2027 (PDF, 2 páginas)](cv/CV_2027_Donato_Aquino_Barrios.pdf) · [LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/)
 
 Trabajo en soluciones de software que conectan interfaces, servicios y bases de datos. Mi enfoque combina desarrollo frontend y backend, automatización de procesos y herramientas de inteligencia artificial para resolver necesidades concretas y mejorar sistemas existentes.
 
@@ -55,7 +55,7 @@ Mi enfoque es revisar el resultado, comprobar el comportamiento y conservar camb
 
 Desarrollo y mantenimiento de sistemas empresariales con Angular y .NET Core, APIs REST y servicios web. Procesos ETL con SSIS/DTSX, integración de datos para Data Warehouse, optimización de consultas y monitoreo con SQL Server Agent. Participación en dashboards, diagnóstico de incidencias y despliegues en entornos DEV, QA y PROD.
 
-**Desarrollo de software independiente**
+**Desarrollo de software independiente · Actualidad**
 
 Plataformas de comercio electrónico con catálogos, variantes, promociones, pedidos y administración; portales con usuarios, perfiles, roles, permisos, capacitación y reportes. Integración de frontend, APIs y bases SQL, sincronización de información, servicios programados y asistentes con IA.
 
