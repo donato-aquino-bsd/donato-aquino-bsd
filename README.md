@@ -28,7 +28,7 @@ Cuento con **más de cinco años de experiencia en Angular y SQL**. Mi experienc
 
 ### Desarrollo de software independiente
 
-**Actualidad**
+**2024–Actualidad (inicio aproximado)**
 
 - Plataformas de comercio electrónico: catálogos, variantes, promociones, pedidos y administración.
 - Portales con usuarios, perfiles, roles, permisos, capacitación y reportes.
