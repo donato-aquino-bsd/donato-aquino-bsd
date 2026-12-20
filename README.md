@@ -10,7 +10,7 @@ Trabajo en soluciones de software que conectan interfaces, servicios y bases de 
 - **Backend e integraciones:** APIs REST, lógica de negocio, autenticación, permisos e integración entre servicios.
 - **Datos:** consultas SQL, importación y exportación, conciliación de registros, respaldos y recuperación.
 - **Automatización:** tareas programadas, procesamiento por etapas, seguimiento de estados y recuperación ante errores.
-- **Inteligencia artificial:** integración de modelos mediante API, asistentes con contexto y procesamiento de texto, imágenes y audio.
+- **Inteligencia artificial:** diseño y creación de asistentes basados en modelos de IA, integración mediante API, bases de conocimiento, contexto conversacional y procesamiento de texto, imágenes y audio.
 - **Mantenimiento:** diagnóstico de incidencias, pruebas focalizadas, documentación técnica y control de versiones.
 
 ## Tecnologías y herramientas
@@ -22,12 +22,15 @@ Trabajo en soluciones de software que conectan interfaces, servicios y bases de 
 | Bases de datos | SQL Server, PostgreSQL y MySQL |
 | Desarrollo y colaboración | Git, GitHub, GitHub Desktop y Visual Studio Code |
 | Entornos y publicación | Docker, Microsoft Azure, Windows y Linux |
-| Desarrollo asistido por IA | ChatGPT, Codex e integración de OpenAI API |
+| Desarrollo asistido por IA | Codex y Claude |
+| Integración de IA | OpenAI API, instrucciones, bases de conocimiento y contexto conversacional |
 | Herramientas de apoyo | PowerShell, Python, Excel y procesamiento de documentos |
 
 ## Cómo trabajo con IA
 
-Utilizo IA como apoyo para analizar requisitos, desarrollar y revisar código, investigar errores, preparar pruebas y mantener documentación. También trabajo en la integración de capacidades de IA dentro del software, distinguiendo el uso de una herramienta de desarrollo de la implementación de una función para el usuario.
+Trabajo con Codex y estoy incorporando Claude a mi flujo de desarrollo para apoyar el análisis de requisitos, la implementación, la revisión de código, el diagnóstico de errores, las pruebas y la documentación.
+
+También desarrollo soluciones basadas en modelos de IA: creación y configuración de asistentes, definición de instrucciones, incorporación de conocimiento, manejo de contexto e integración de capacidades de interpretación de texto, imágenes y audio mediante API.
 
 Mi enfoque es revisar el resultado, comprobar el comportamiento y conservar cambios trazables en Git. La IA complementa el análisis y la validación técnica.
 
@@ -42,6 +45,6 @@ Mi enfoque es revisar el resultado, comprobar el comportamiento y conservar camb
 
 ## Servicios
 
-Desarrollo frontend y backend, integración de APIs e IA, automatización de procesos, mantenimiento de software y organización de datos.
+Desarrollo frontend y backend, integración de APIs, creación de asistentes con IA, automatización de procesos, mantenimiento de software y organización de datos.
 
 Me interesa convertir requisitos en soluciones claras, mantenibles y verificables.
