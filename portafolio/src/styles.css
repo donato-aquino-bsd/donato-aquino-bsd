@@ -1452,3 +1452,7 @@ footer.shell { padding-bottom: 110px; }
  .assistant-footer .ai-audio-card { margin-bottom:6px; }
  .assistant-bottom-controls { margin-top:6px; }
 }
+
+.assistant-fab { touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; }
+.assistant-fab:active { cursor:grabbing; }
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }

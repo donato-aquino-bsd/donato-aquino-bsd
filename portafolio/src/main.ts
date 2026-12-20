@@ -3,6 +3,7 @@ import { bootstrapApplication } from "@angular/platform-browser";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { PdfViewer } from "./pdf-viewer";
+import { DraggableFab } from "./draggable-fab";
 
 type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
 type MediaAsset = { title: string; url: string; kind: "pdf" | "image" | "video" };
@@ -16,7 +17,7 @@ const mediaAssets: Record<string, MediaAsset> = {
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [CommonModule, FormsModule, PdfViewer],
+  imports: [CommonModule, FormsModule, PdfViewer, DraggableFab],
   template: `
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="topbar shell">
@@ -292,9 +293,10 @@ const mediaAssets: Record<string, MediaAsset> = {
       ><a href="#inicio">Volver arriba ↑</a>
     </footer>
 
+    <span id="robot-move-help" class="visually-hidden">Arrastra el robot para moverlo. Con teclado usa las flechas; Inicio restaura su posición.</span>
     @if (!demo() && !media()) {
-      <button class="assistant-fab" type="button" (click)="openDemo('assistant')"
-        aria-label="Abrir Donato, asistente de IA" aria-haspopup="dialog">
+      <button class="assistant-fab" draggableFab type="button" (click)="openDemo('assistant')"
+        aria-label="Abrir Donato, asistente de IA" aria-haspopup="dialog" aria-describedby="robot-move-help">
         <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
           <path d="M24 8V4M21 4h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
           <rect x="8" y="12" width="32" height="27" rx="10" fill="#142b3b" stroke="currentColor" stroke-width="2" />

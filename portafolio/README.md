@@ -46,3 +46,7 @@ La conversación es la única zona desplazable. Pregunta, campo, Enviar y contro
 Preferencias disponibles en esta revisión: respuesta y voz español-México/English-US, Cedar/Coral y velocidad0.75/1/1.25. Valores iniciales: español, Cedar, velocidad normal, voz activada. Se recuerdan sólo estas preferencias en localStorage del mismo navegador, nunca las conversaciones o credenciales. Restablecer vuelve a los valores iniciales. Los idiomas y velocidades se validan en el servidor; el caché de voz distingue idioma, voz y velocidad.
 
 Los botones principales del sitio usan azul verdoso y el borde cian del robot. Enviar mantiene el azul aprobado.
+
+## Robot flotante arrastrable
+
+El botón se mueve con gestos de puntero/táctiles y mouse, sin confundir arrastre con clic. Queda contenido dentro de la pantalla, recuerda su posición proporcional en este navegador y se ajusta al cambiar tamaño. Flechas para mover con teclado; Inicio para restablecer la posición. Se guarda sólo esa preferencia de posición, sin datos de conversación.
