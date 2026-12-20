@@ -89,6 +89,14 @@ Desarrollo frontend y backend, integración de APIs, creación de asistentes con
 
 Mi enfoque es convertir requisitos en soluciones claras, mantenibles y verificables.
 
+## Portafolio y presentaciones
+
+[Portafolio local en Angular y .NET](portafolio/README.md), con casos demostrativos y datos ficticios. Candidato preparado para revisión; no se ha publicado una URL ni contratado un dominio.
+
+[Full Stack](presentaciones/full-stack.md) · [Angular Senior](presentaciones/angular-senior.md) · [SQL / Data Warehouse](presentaciones/sql-data-warehouse.md) · [Preparación de entrevistas](docs/preparacion-entrevistas.md).
+
+Los casos reales sólo se enlazarán cuando estén publicados y se autorice su divulgación. El portafolio no identifica aplicaciones privadas ni expone datos de clientes.
+
 
 ## Perfiles profesionales
 
