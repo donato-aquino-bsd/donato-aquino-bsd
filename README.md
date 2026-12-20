@@ -19,7 +19,7 @@ Trabajo en soluciones de software que conectan interfaces, servicios y bases de 
 
 | Área | Tecnologías |
 | --- | --- |
-| Frontend | Angular, TypeScript, RxJS, Angular Material, JavaScript, HTML, CSS, SCSS, Bootstrap y jQuery |
+| Frontend | Angular, TypeScript, RxJS, Angular Material, PrimeNG, Tailwind CSS, JavaScript, HTML, CSS, SCSS, Bootstrap y jQuery |
 | Backend | C#, .NET, .NET Core, ASP.NET MVC, Entity Framework Core, Node.js y PHP |
 | Bases de datos | SQL Server, Teradata, MySQL y PostgreSQL |
 | Datos y BI | Data Warehouse, T-SQL, SSIS/DTSX, ETL, SQL Server Agent, modelado y calidad de datos |
