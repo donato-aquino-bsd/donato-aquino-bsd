@@ -1,12 +1,14 @@
 # Donato Aquino Barrios
 
-**Desarrollador Full Stack · Angular y .NET / MVC · Datos, automatización e IA**
+**Desarrollador Full Stack | Angular, .NET / MVC y SQL**
 
 [CV 2027 (Español, PDF)](cv/CV_2027_Donato_Aquino_Barrios.pdf) · [CV 2027 (English, PDF)](cv/CV_2027_Donato_Aquino_Barrios_EN.pdf) · [LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/)
 
-Desarrollo soluciones que conectan interfaces, servicios y bases de datos. Mi experiencia combina desarrollo Full Stack, integración de información, automatización de procesos y mantenimiento de sistemas.
+Desarrollador Full Stack con más de cinco años de experiencia en Angular y SQL. .NET / MVC, Teradata, Data Warehouse, Azure e integración de IA.
 
-Cuento con **más de cinco años de experiencia en Angular y SQL**. Mi experiencia en **IA aplicada es de aproximadamente dos años, a nivel intermedio**, con enfoque en integración de asistentes y automatización mediante API.
+Aproximadamente dos años de IA aplicada, a nivel intermedio. Codex e incorporación de Claude. Español nativo; inglés de lectura intermedia, sin dominio conversacional.
+
+Trabajo actualmente en remoto / home office y busco oportunidades remotas.
 
 ## Especialización técnica
 
@@ -87,6 +89,7 @@ Desarrollo frontend y backend, integración de APIs, creación de asistentes con
 
 Mi enfoque es convertir requisitos en soluciones claras, mantenibles y verificables.
 
-## Modalidad de trabajo
 
-Trabajo actualmente en modalidad **remota / home office** y tengo preferencia por nuevas oportunidades remotas.
+## Perfiles profesionales
+
+[LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/) · [Guía de portales y actualización](docs/portales-profesionales.md)
