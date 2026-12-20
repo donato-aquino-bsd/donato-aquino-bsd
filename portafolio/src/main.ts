@@ -198,7 +198,7 @@ type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
             <article class="project-card">
               <div class="project-visual assistant-visual">
                 <div class="mock-toolbar">
-                  <span class="spark">✦</span><span>Asistente con contexto</span
+                  <span class="spark">✦</span><span>Donato · Asistente de IA</span
                   ><span class="mock-chip">Demo local</span>
                 </div>
                 <div class="bubble user">¿Cómo funciona el proceso?</div>
@@ -342,6 +342,12 @@ type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
             >Explorar GitHub ↗</a
           >
         </div>
+        <nav class="profile-links" aria-label="Perfiles profesionales de Donato">
+          <a href="https://github.com/donato-aquino-bsd" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>Código y documentación ↗</small></a>
+          <a href="https://www.linkedin.com/in/donato-aquino-barrios-82096a58/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>Trayectoria profesional ↗</small></a>
+          <a href="https://torre.ai/donatoaquinobarrios" target="_blank" rel="noopener noreferrer"><span>Torre</span><small>Experiencia y habilidades ↗</small></a>
+          <a href="https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef" target="_blank" rel="noopener noreferrer"><span>Workana</span><small>Servicios profesionales ↗</small></a>
+        </nav>
         <p class="language-note">
           Español nativo · Inglés de lectura intermedia, sin dominio
           conversacional.
@@ -373,7 +379,7 @@ type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
                     ? "Control de operaciones"
                     : demo() === "data"
                       ? "API y consulta SQL"
-                      : "Conocimiento con contexto"
+                      : "Donato · Asistente de IA"
                 }}
               </h2>
             </div>

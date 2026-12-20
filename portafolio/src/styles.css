@@ -1279,3 +1279,12 @@ th:last-child {
     inset: 0 -25px;
   }
 }
+
+/* Enlaces a perfiles públicos individuales. */
+.profile-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:32px 0 24px; text-align:left; }
+.profile-links a { display:flex; flex-direction:column; gap:8px; padding:20px; border:1px solid #263449; border-radius:14px; background:#101b2a; text-decoration:none; min-width:0; }
+.profile-links a:hover,.profile-links a:focus-visible { border-color:#5de4dd; }
+.profile-links span { color:#eef4ff; font-weight:650; }
+.profile-links small { color:#a7b4c8; line-height:1.5; }
+@media(max-width:900px) { .profile-links { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:400px) { .profile-links { grid-template-columns:minmax(0,1fr); } }

@@ -39,3 +39,12 @@ Workana limita el rol personalizado a 50 caracteres: se usa «Desarrollador Full
 ## Preferencias económicas
 
 Distinguir sueldo real del puesto, pretensión salarial para una nueva oportunidad y tarifa de servicios por hora. Actualizar sólo el concepto autorizado; no reescribir sueldos históricos para que coincidan con expectativas. Respetar campos de mínimo, rango, bruto/neto y moneda. Los importes se guardan en la ficha y guía privadas de Drive; no se incluyen en los CV, biografías ni este repositorio. Una tarifa pública de un portal freelance no se replica como salario mensual.
+
+
+## Enlaces del portafolio
+
+El contacto del portafolio reúne GitHub, LinkedIn, Torre y Workana con sus enlaces individuales registrados. No publicar accesos privados de edición de OCC, Indeed o Computrabajo como si fueran perfiles compartibles. Confirmar la URL pública de Hireline y Get on Board antes de incorporarla.
+
+El sitio sigue local en http://127.0.0.1:4286/. No guardar localhost como sitio público en los perfiles. Cuando exista una URL HTTPS pública autorizada, agregarla al campo sitio/portafolio de GitHub, LinkedIn, Torre, Workana y de los demás portales que lo admitan. Verificar cada guardado y documentar las limitaciones; mantener los hechos del CV.
+
+Nombre autorizado de la interfaz: «Donato · Asistente de IA». Se conserva el aviso de demostración determinista. IA generativa y voz pendientes de conexión y autorización segura; no anunciarlas como operativas.
