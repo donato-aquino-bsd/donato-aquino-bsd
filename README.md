@@ -8,6 +8,8 @@ Desarrollo soluciones que conectan interfaces, servicios y bases de datos. Mi ex
 
 Cuento con **más de cinco años de experiencia en Angular y SQL**. Mi experiencia en **IA aplicada es de aproximadamente dos años, a nivel intermedio**, con enfoque en integración de asistentes y automatización mediante API.
 
+Trabajo actualmente en modalidad **remota / home office** y tengo preferencia por nuevas oportunidades remotas.
+
 ## Especialización técnica
 
 - **Aplicaciones web e integraciones:** interfaces adaptables, paneles de administración, formularios y flujos de trabajo. Backend con ASP.NET MVC, APIs REST, lógica de negocio, autenticación y permisos.
@@ -19,7 +21,7 @@ Cuento con **más de cinco años de experiencia en Angular y SQL**. Mi experienc
 
 ### BSD Enterprise
 
-**Analista SQL / Full Stack Developer · Septiembre de 2019–Actualidad**
+**Analista SQL / Full Stack Developer · Septiembre de 2019–Actualidad · Remoto**
 
 - Desarrollo y mantenimiento de sistemas empresariales con Angular y .NET Core, APIs REST y servicios web.
 - Procesos ETL con SSIS/DTSX e integración de información para Data Warehouse.
@@ -28,7 +30,7 @@ Cuento con **más de cinco años de experiencia en Angular y SQL**. Mi experienc
 
 ### Desarrollo de software independiente
 
-**2024–Actualidad (inicio aproximado)**
+**2024–Actualidad (inicio aproximado) · Remoto**
 
 - Plataformas de comercio electrónico: catálogos, variantes, promociones, pedidos y administración.
 - Portales con usuarios, perfiles, roles, permisos, capacitación y reportes.
