@@ -19,7 +19,7 @@ Cuento con **más de cinco años de experiencia en Angular y SQL**. Mi experienc
 
 ### BSD Enterprise
 
-**Analista SQL / Full Stack Developer · 2019–Actualidad**
+**Analista SQL / Full Stack Developer · Septiembre de 2019–Actualidad**
 
 - Desarrollo y mantenimiento de sistemas empresariales con Angular y .NET Core, APIs REST y servicios web.
 - Procesos ETL con SSIS/DTSX e integración de información para Data Warehouse.
@@ -48,6 +48,13 @@ Cuento con **más de cinco años de experiencia en Angular y SQL**. Mi experienc
 | Colaboración y versiones | Git, GitHub, GitHub Desktop, Slack y Linear |
 | Integración de IA | OpenAI API, instrucciones, bases de conocimiento y contexto conversacional |
 | Desarrollo asistido por IA | Codex e incorporación de Claude |
+| Interfaces y visualización | Reactive Forms, Angular Router, Lazy Loading y Chart.js; conocimientos de React.js y Svelte |
+| Desarrollo móvil | Ionic y Cordova |
+| Automatización y utilidades | Python, PowerShell, npm y Angular CLI |
+| Documentos y respaldo | Excel, ReportLab, PyMuPDF y Google Drive |
+| Servicios complementarios | Firebase |
+
+Las herramientas de IA se utilizan para desarrollo asistido e integración de modelos mediante API. Claude se está incorporando al flujo de trabajo. React.js y Svelte se presentan como conocimientos complementarios.
 
 <details>
 <summary><strong>Herramientas complementarias y contenido digital</strong></summary>
