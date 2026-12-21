@@ -1,6 +1,6 @@
 # Portafolio de Donato Aquino Barrios
 
-Candidato local en Angular y .NET. Información profesional real y autorizada del CV; sin clientes, pedidos, importes o estadísticas ficticias. Foto profesional autorizada y fondo abstracto generado con IA. No se publicaron dominio, DNS ni servicios de producción.
+Candidato local en Angular y .NET. Información profesional real y autorizada del CV; sin clientes, pedidos, importes o estadísticas ficticias. Foto profesional autorizada y fondo tecnológico construido con código. No se publicaron dominio, DNS ni servicios de producción.
 
 ## Ejecución y recuperación
 
@@ -22,7 +22,7 @@ Botón flotante con cara de robot, diálogo tecnológico azul/violeta/cian, cons
 - Configuración independiente: api/appsettings.json, sección PortfolioAi. Comparte la configuración de proveedor/modelo/voz de la integración existente de Leopard sin modificar la otra aplicación ni utilizar sus datos privados.
 - Conocimiento: api/professional-knowledge.json, sólo hechos profesionales aprobados. No se lee la carpeta privada ni se envían los CV completos con datos de contacto al modelo. Actualizar ese archivo al cambiar los hechos verificados.
 - Texto: Responses API, gpt-4.1-mini, store=false, máximo400 tokens de salida. Contexto de seis mensajes del mismo panel; sin base persistente ni historial entre contactos.
-- Voz heredada de Leopard: gpt-4o-mini-tts, cedar, indicación de voz masculina cálida y español de México. Los modelos y voz se pueden cambiar en configuración del servidor.
+- Voz heredada de Leopard: gpt-4o-mini-tts, cedar, voz cálida y pronunciación según el idioma elegido. Los modelos y voz se pueden cambiar en configuración del servidor.
 - Límites globales del proceso:30 consultas y40 solicitudes de voz por hora, sin cola automática. No equivalen a un límite monetario; los reinicios reinician estas ventanas. Definir un límite de gasto en el proyecto/clave de OpenAI antes de la publicación pública.
 - La API acepta sólo IDs de respuestas emitidas para generar audio, no texto arbitrario de visitantes. Caché de respuestas temporal (20min, máximo100) y saludo de voz en RAM; no guarda archivos de audio, transcripciones ni conversaciones en disco. Cada navegador conserva como máximo cuatro audios en memoria hasta cerrar/recargar.
 - Si hay errores de proveedor, permisos o límite, muestra un aviso concreto y conserva el acceso al CV. No simula respuestas ni reproduce voces locales como si fueran del proveedor.
@@ -43,10 +43,18 @@ No colocar localhost en los perfiles externos. Elegir alojamiento/dominio, compr
 
 La conversación es la única zona desplazable. Pregunta, campo, Enviar y controles inferiores permanecen visibles; la altura sigue al viewport visual cuando cambia. El reproductor es compacto y azul. Condiciones de uso y privacidad se consultan desde un panel desplegable, sin un bloque permanente bajo el campo.
 
-Preferencias disponibles en esta revisión: respuesta y voz español-México/English-US, Cedar/Coral y velocidad0.75/1/1.25. Valores iniciales: español, Cedar, velocidad normal, voz activada. Se recuerdan sólo estas preferencias en localStorage del mismo navegador, nunca las conversaciones o credenciales. Restablecer vuelve a los valores iniciales. Los idiomas y velocidades se validan en el servidor; el caché de voz distingue idioma, voz y velocidad.
+Preferencias disponibles: idioma automático o español, inglés, portugués, árabe, ucraniano y ruso; voz Cedar/Coral y velocidad0.75/1/1.25. Valores iniciales: automático según idioma del dispositivo, Cedar, velocidad normal y voz activada. Se recuerdan sólo estas preferencias en localStorage del mismo navegador, nunca las conversaciones o credenciales. Restablecer vuelve a los valores iniciales. Los idiomas y velocidades se validan en el servidor; el caché de voz distingue idioma, voz y velocidad.
 
 Los botones principales del sitio usan azul verdoso y el borde cian del robot. Enviar mantiene el azul aprobado.
 
 ## Robot flotante arrastrable
 
 El botón se mueve con gestos de puntero/táctiles y mouse, sin confundir arrastre con clic. Queda contenido dentro de la pantalla, recuerda su posición proporcional en este navegador y se ajusta al cambiar tamaño. Flechas para mover con teclado; Inicio para restablecer la posición. Se guarda sólo esa preferencia de posición, sin datos de conversación.
+
+## Idiomas y presentación animada
+
+Mismos seis idiomas activos comprobados en el selector de Champions Family: Español, English, Português, العربية, Українська y Русский. Automático aparece primero y toma el primer idioma compatible de navigator.languages, sin consultar ubicación ni IP; si no hay uno compatible, usa español. La elección manual se recuerda en el navegador y se comparte entre la página y el asistente. El árabe activa dirección RTL. Los PDF conservan sus idiomas reales Español/English; no se presentan como traducciones adicionales.
+
+Los diccionarios locales public/i18n tienen231 entradas por idioma. Se cargan sin solicitar traducción de pago en cada visita. Texto/atributos, metadatos, controles, visor y mensajes fijos se localizan; las respuestas de IA se generan en el idioma elegido aunque la pregunta esté en otro. api/assistant-locales.json contiene los saludos y la configuración regional, derivados del mismo contenido aprobado. npm run verify:locales comprueba claves, política de detección y saludos. Las traducciones se generaron con IA y se revisaron por cobertura, marcas, hechos de muestra y diseño; no equivalen a una revisión lingüística humana completa.
+
+El robot conserva su SVG: parpadeo, boca e inclinación suave; el contorno tiene un aro cálido giratorio blanco/amarillo. El fondo usa una cuadrícula, código en movimiento, destellos suaves y una red decorativa de datos con ocho nodos, anillos y pulsos. Son elementos de presentación, no actividad ni métricas reales de un sistema. No usa videos de fondo, canvas de animación, datos privados ni servicios externos para dibujarlo. La foto profesional conserva su recurso original. Se respetan las preferencias de movimiento reducido, y el diseño mantiene texto estable y controles por encima de la escena.

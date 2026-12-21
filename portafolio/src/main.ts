@@ -1,9 +1,10 @@
-import { Component, signal } from "@angular/core";
+import { Component, computed, effect, inject, signal, untracked } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { PdfViewer } from "./pdf-viewer";
 import { DraggableFab } from "./draggable-fab";
+import { PortfolioI18n } from "./i18n";
 
 type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
 type MediaAsset = { title: string; url: string; kind: "pdf" | "image" | "video" };
@@ -19,69 +20,68 @@ const mediaAssets: Record<string, MediaAsset> = {
   standalone: true,
   imports: [CommonModule, FormsModule, PdfViewer, DraggableFab],
   template: `
-    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <a class="skip" href="#contenido">{{ t('Saltar al contenido') }}</a>
+    <div class="code-atmosphere" aria-hidden="true"><div class="ambient-grid"></div><svg class="data-neural" viewBox="0 0 800 800" fill="none" aria-hidden="true"><defs><linearGradient id="data-flow" x1="100" y1="100" x2="700" y2="700"><stop stop-color="#5de4dd"/><stop offset=".5" stop-color="#8e9bff"/><stop offset="1" stop-color="#cf98fc"/></linearGradient></defs><g class="neural-rings"><circle cx="400" cy="400" r="235" stroke="#7cb8e2" stroke-opacity=".2" stroke-dasharray="3 18"/><circle cx="400" cy="400" r="290" stroke="#887ed9" stroke-opacity=".16" stroke-dasharray="28 12 3 12"/><circle cx="400" cy="400" r="140" stroke="#92ede7" stroke-opacity=".2"/></g><g class="neural-connections" stroke="url(#data-flow)" stroke-width="1.5"><path d="M120 230 Q230 120 400 400 T680 570"/><path d="M180 570 Q170 360 400 400 T620 180"/><path d="M110 400 Q400 170 690 400"/><path d="M270 130 Q650 340 400 400 T530 670"/><path d="M180 230 L620 570 M180 570 L620 230"/></g><g class="neural-pulses" stroke="url(#data-flow)" stroke-width="3"><path d="M120 230 Q230 120 400 400 T680 570"/><path d="M180 570 Q170 360 400 400 T620 180"/><path d="M110 400 Q400 170 690 400"/><path d="M270 130 Q650 340 400 400 T530 670"/></g><g class="neural-nodes" fill="#b5f5ef" stroke="#e2fffa"><circle cx="120" cy="230" r="5"/><circle cx="180" cy="570" r="5"/><circle cx="620" cy="180" r="6"/><circle cx="680" cy="570" r="5"/><circle cx="270" cy="130" r="4"/><circle cx="530" cy="670" r="5"/><circle cx="110" cy="400" r="4"/><circle cx="690" cy="400" r="4"/></g><circle class="neural-core-glow" cx="400" cy="400" r="57" fill="#4dcaca20" stroke="#9af1ed" stroke-width="1.5"/><path d="M400 360 L435 380 V420 L400 440 L365 420 V380 Z" stroke="#c9c8ff" stroke-width="1.5"/><text x="400" y="408" text-anchor="middle" fill="#cbfffa" font-family="monospace" font-size="24">AI</text><text x="425" y="157" fill="#b7b3ed" font-family="monospace" font-size="12">DATA / CONTEXT</text></svg><div class="ambient-orb orb-one"></div><div class="ambient-orb orb-two"></div><code class="code-drift code-one">const language = navigator.language;</code><code class="code-drift code-two">display: grid; gap: 1rem;</code><code class="code-drift code-three">await response.json();</code><code class="code-drift code-four">context → response → voice</code></div>
     <header class="topbar shell">
-      <a class="wordmark" href="#inicio" aria-label="Donato Aquino, inicio"
-        ><span class="monogram">DA<span>↗</span></span
+      <a class="wordmark" href="#inicio" [attr.aria-label]="t('Donato Aquino, inicio')"
+        ><span class="monogram">{{ t('DA') }}<span>↗</span></span
         ><span
-          >DONATO AQUINO<span class="brand-sub">DESARROLLO & DATOS</span></span
+          >{{ t('DONATO AQUINO') }}<span class="brand-sub">{{ t('DESARROLLO & DATOS') }}</span></span
         ></a
       >
-      <nav aria-label="Navegación principal">
-        <a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a
-        ><a href="#herramientas">Stack</a
-        ><a class="nav-contact" href="#contacto">Hablemos <span>↗</span></a>
+      <nav [attr.aria-label]="t('Navegación principal')">
+        <a href="#proyectos">{{ t('Proyectos') }}</a><a href="#experiencia">{{ t('Experiencia') }}</a
+        ><a href="#herramientas">{{ t('Stack') }}</a
+        ><a class="nav-contact" href="#contacto">{{ t('Hablemos') }} <span>↗</span></a>
       </nav>
+      <label class="global-language"><span aria-hidden="true">◎ {{ i18n.language().toUpperCase() }}</span><select [value]="i18n.preference()" (change)="setLanguage($any($event.target).value)" aria-label="Idioma / Language"><option value="auto">{{ t('Automático · dispositivo') }}</option>@for (language of i18n.options; track language.code) { <option [value]="language.code">{{ language.name }}</option> }</select></label>
     </header>
     <main id="contenido">
       <section id="inicio" class="hero shell">
         <div class="hero-art" aria-hidden="true"></div>
         <div class="hero-copy">
           <div class="eyebrow">
-            <span class="live-dot"></span> DESARROLLADOR FULL STACK · MÉXICO
+            <span class="live-dot"></span> {{ t('DESARROLLADOR FULL STACK · MÉXICO') }}
           </div>
-          <h1>Del dato<br />al <span class="gradient">producto.</span></h1>
+          <h1>{{ t('Del dato') }}<br />{{ t('al') }} <span class="gradient">{{ t('producto.') }}</span></h1>
           <p class="hero-lead">
-            Interfaces claras. Sistemas conectados.<br />Datos que trabajan a tu
-            favor.
+            {{ t('Interfaces claras. Sistemas conectados.') }}<br />{{ t('Datos que trabajan a tu favor.') }}
           </p>
           <p class="hero-intro">
-            Soy <strong>Donato Aquino Barrios</strong>. Desarrollo soluciones
-            con Angular, .NET y SQL; conecto procesos, información e
-            inteligencia artificial.
+            {{ t('Soy') }} <strong>{{ t('Donato Aquino Barrios') }}</strong>{{ t('. Desarrollo soluciones con Angular, .NET y SQL; conecto procesos, información e inteligencia artificial.') }}
           </p>
           <div class="actions">
             <a class="button primary" href="#proyectos"
-              >Explorar proyectos <span>↘</span></a
+              >{{ t('Explorar proyectos') }} <span>↘</span></a
             ><a
               class="text-link"
               href="/cv/CV_2027_Donato_Aquino_Barrios.pdf"
               (click)="openMedia('cvEs', $event)"
               aria-haspopup="dialog"
-              >Ver CV · Español ↗</a
+              >{{ t('Ver CV · Español ↗') }}</a
             >
           </div>
           <div class="hero-meta">
-            <span>⌁ Angular & SQL · +5 años</span
-            ><span>◎ Remoto / home office</span>
+            <span>{{ t('⌁ Angular & SQL · +5 años') }}</span
+            ><span>{{ t('◎ Remoto / home office') }}</span>
           </div>
         </div>
         <aside class="profile-card">
           <div class="profile-top">
-            <span class="tiny-label">PERFIL / 01</span
-            ><span class="status-light">EN LÍNEA LOCAL</span>
+            <span class="tiny-label">{{ t('PERFIL / 01') }}</span
+            ><span class="status-light">{{ t('EN LÍNEA LOCAL') }}</span>
           </div>
-          <button class="portrait-preview" type="button" (click)="openMedia('portrait')" aria-label="Ampliar foto de Donato Aquino Barrios" aria-haspopup="dialog"><img
+          <button class="portrait-preview" type="button" (click)="openMedia('portrait')" [attr.aria-label]="t('Ampliar foto de Donato Aquino Barrios')" aria-haspopup="dialog"><img
             class="portrait"
             src="/images/donato-aquino.jpg"
-            alt="Donato Aquino Barrios"
+            [attr.alt]="t('Donato Aquino Barrios')"
             width="460"
             height="460"
           /></button>
           <div class="profile-bottom">
             <div>
-              <strong>Donato Aquino</strong
-              ><span>Full Stack · Datos · IA aplicada</span>
+              <strong>{{ t('Donato Aquino') }}</strong
+              ><span>{{ t('Full Stack · Datos · IA aplicada') }}</span>
             </div>
             <span class="profile-arrow">↗</span>
           </div>
@@ -92,24 +92,24 @@ const mediaAssets: Record<string, MediaAsset> = {
       </section>
       <div class="stack-strip">
         <div class="shell">
-          <span>ANGULAR</span><i>✦</i><span>.NET / MVC</span><i>✦</i
-          ><span>SQL SERVER</span><i>✦</i><span>TERADATA</span><i>✦</i
-          ><span>AZURE</span><i>✦</i><span>IA APLICADA</span>
+          <span>{{ t('ANGULAR') }}</span><i>✦</i><span>{{ t('.NET / MVC') }}</span><i>✦</i
+          ><span>{{ t('SQL SERVER') }}</span><i>✦</i><span>{{ t('TERADATA') }}</span><i>✦</i
+          ><span>{{ t('AZURE') }}</span><i>✦</i><span>{{ t('IA APLICADA') }}</span>
         </div>
       </div>
       <section id="proyectos" class="section shell">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">01 / ESPECIALIDADES</p>
+            <p class="eyebrow">{{ t('01 / ESPECIALIDADES') }}</p>
             <h2>
-              Experiencia que se puede<br /><span class="muted">poner en práctica.</span>
+              {{ t('Experiencia que se puede') }}<br /><span class="muted">{{ t('poner en práctica.') }}</span>
             </h2>
           </div>
           <p class="section-note">
-            Experiencia y herramientas documentadas en mi CV.<br />Sin divulgar información de clientes.
+            {{ t('Experiencia y herramientas documentadas en mi CV.') }}<br />{{ t('Sin divulgar información de clientes.') }}
           </p>
         </div>
-        <div class="tabs" role="group" aria-label="Filtrar proyectos">
+        <div class="tabs" role="group" [attr.aria-label]="t('Filtrar proyectos')">
           @for (tab of topics; track tab) {
             <button
               type="button"
@@ -117,7 +117,7 @@ const mediaAssets: Record<string, MediaAsset> = {
               [attr.aria-pressed]="topic() === tab"
               (click)="topic.set(tab)"
             >
-              {{ tab }}
+              {{ t(tab) }}
             </button>
           }
         </div>
@@ -125,42 +125,42 @@ const mediaAssets: Record<string, MediaAsset> = {
           @if (topic() === "Todos" || topic() === "Frontend") {
             <article class="project-card">
               <div class="project-visual">
-                <div class="mock-toolbar"><span class="mini-logo">⌘</span><span>Desarrollo de interfaces</span><span class="mock-chip">Angular</span></div>
-                <div class="specialty-visual">Interfaces claras.<br /><strong>Experiencias conectadas.</strong></div>
-                <div class="mock-caption"><span>Angular Material · PrimeNG</span><span>Tailwind CSS</span></div>
+                <div class="mock-toolbar"><span class="mini-logo">⌘</span><span>{{ t('Desarrollo de interfaces') }}</span><span class="mock-chip">{{ t('Angular') }}</span></div>
+                <div class="specialty-visual">{{ t('Interfaces claras.') }}<br /><strong>{{ t('Experiencias conectadas.') }}</strong></div>
+                <div class="mock-caption"><span>{{ t('Angular Material · PrimeNG') }}</span><span>{{ t('Tailwind CSS') }}</span></div>
               </div>
-              <div class="project-body"><span class="project-number">01 / FRONTEND</span><h3>Del requerimiento<br />a la interfaz.</h3>
-                <p>Experiencia en sistemas empresariales, comercio electrónico y portales con roles, catálogos, capacitación y reportes.</p>
-                <div class="tags"><span>Angular</span><span>TypeScript</span><span>RxJS</span></div>
-                <button class="project-link" (click)="openMedia('cvEs')">Consultar experiencia <span>↗</span></button>
+              <div class="project-body"><span class="project-number">{{ t('01 / FRONTEND') }}</span><h3>{{ t('Del requerimiento') }}<br />{{ t('a la interfaz.') }}</h3>
+                <p>{{ t('Experiencia en sistemas empresariales, comercio electrónico y portales con roles, catálogos, capacitación y reportes.') }}</p>
+                <div class="tags"><span>{{ t('Angular') }}</span><span>{{ t('TypeScript') }}</span><span>{{ t('RxJS') }}</span></div>
+                <button class="project-link" (click)="openMedia('cvEs')">{{ t('Consultar experiencia') }} <span>↗</span></button>
               </div>
             </article>
           }
           @if (topic() === "Todos" || topic() === "Backend y datos") {
             <article class="project-card">
               <div class="project-visual code-visual">
-                <div class="mock-toolbar"><span class="file-dot"></span><span>Integración y datos</span><span class="mock-chip">.NET + SQL</span></div>
-                <div class="specialty-visual">APIs REST → ETL<br /><strong>SQL Server · Teradata</strong></div>
-                <div class="code-status">Data Warehouse · Optimización de consultas</div>
+                <div class="mock-toolbar"><span class="file-dot"></span><span>{{ t('Integración y datos') }}</span><span class="mock-chip">{{ t('.NET + SQL') }}</span></div>
+                <div class="specialty-visual">{{ t('APIs REST → ETL') }}<br /><strong>{{ t('SQL Server · Teradata') }}</strong></div>
+                <div class="code-status">{{ t('Data Warehouse · Optimización de consultas') }}</div>
               </div>
-              <div class="project-body"><span class="project-number">02 / BACKEND Y DATOS</span><h3>Información que<br />sí se conecta.</h3>
-                <p>Desarrollo de APIs .NET, procesos ETL con SSIS/DTSX y trabajo con SQL Server, Teradata y Data Warehouse.</p>
-                <div class="tags"><span>C# / .NET</span><span>T-SQL</span><span>SSIS</span></div>
-                <button class="project-link" (click)="openMedia('cvEs')">Ver trayectoria <span>↗</span></button>
+              <div class="project-body"><span class="project-number">{{ t('02 / BACKEND Y DATOS') }}</span><h3>{{ t('Información que') }}<br />{{ t('sí se conecta.') }}</h3>
+                <p>{{ t('Desarrollo de APIs .NET, procesos ETL con SSIS/DTSX y trabajo con SQL Server, Teradata y Data Warehouse.') }}</p>
+                <div class="tags"><span>{{ t('C# / .NET') }}</span><span>{{ t('T-SQL') }}</span><span>{{ t('SSIS') }}</span></div>
+                <button class="project-link" (click)="openMedia('cvEs')">{{ t('Ver trayectoria') }} <span>↗</span></button>
               </div>
             </article>
           }
           @if (topic() === "Todos" || topic() === "IA") {
             <article class="project-card">
               <div class="project-visual assistant-visual">
-                <div class="mock-toolbar"><span class="spark">✦</span><span>Donato · Asistente de IA</span></div>
-                <div class="specialty-visual">Tu consulta.<br /><strong>Mi experiencia, explicada.</strong></div>
-                <div class="source-line">Texto y voz generados con IA · Perfil profesional</div>
+                <div class="mock-toolbar"><span class="spark">✦</span><span>{{ t('Donato · Asistente de IA') }}</span></div>
+                <div class="specialty-visual">{{ t('Tu consulta.') }}<br /><strong>{{ t('Mi experiencia, explicada.') }}</strong></div>
+                <div class="source-line">{{ t('Texto y voz generados con IA · Perfil profesional') }}</div>
               </div>
-              <div class="project-body"><span class="project-number">03 / IA APLICADA</span><h3>Conversemos sobre<br />lo que puedo aportar.</h3>
-                <p>Consulta mi experiencia, herramientas y servicios con el asistente del portafolio, basado en información profesional aprobada.</p>
-                <div class="tags"><span>OpenAI API</span><span>Contexto</span><span>Voz</span></div>
-                <button class="project-link" (click)="openDemo('assistant')">Hablar con Donato <span>↗</span></button>
+              <div class="project-body"><span class="project-number">{{ t('03 / IA APLICADA') }}</span><h3>{{ t('Conversemos sobre') }}<br />{{ t('lo que puedo aportar.') }}</h3>
+                <p>{{ t('Consulta mi experiencia, herramientas y servicios con el asistente del portafolio, basado en información profesional aprobada.') }}</p>
+                <div class="tags"><span>{{ t('OpenAI API') }}</span><span>{{ t('Contexto') }}</span><span>{{ t('Voz') }}</span></div>
+                <button class="project-link" (click)="openDemo('assistant')">{{ t('Hablar con Donato') }} <span>↗</span></button>
               </div>
             </article>
           }
@@ -169,53 +169,48 @@ const mediaAssets: Record<string, MediaAsset> = {
       <section id="experiencia" class="section experience-section">
         <div class="shell experience-layout">
           <div>
-            <p class="eyebrow">02 / EXPERIENCIA</p>
+            <p class="eyebrow">{{ t('02 / EXPERIENCIA') }}</p>
             <h2>
-              Desarrollar.<br />Conectar.<br /><span class="gradient"
-                >Resolver.</span
+              {{ t('Desarrollar.') }}<br />{{ t('Conectar.') }}<br /><span class="gradient"
+                >{{ t('Resolver.') }}</span
               >
             </h2>
             <p class="experience-intro">
-              Más de cinco años en Angular y SQL. Aproximadamente dos años
-              integrando IA a nivel intermedio.
+              {{ t('Más de cinco años en Angular y SQL. Aproximadamente dos años integrando IA a nivel intermedio.') }}
             </p>
             <a
               class="text-link"
               href="/cv/CV_2027_Donato_Aquino_Barrios_EN.pdf"
               (click)="openMedia('cvEn', $event)"
               aria-haspopup="dialog"
-              >CV · English ↗</a
+              >{{ t('CV · English ↗') }}</a
             >
           </div>
           <div class="timeline">
             <article>
               <span class="timeline-dot"></span>
-              <p class="tiny-label">2019 — ACTUALIDAD</p>
-              <h3>Analista SQL / Full Stack Developer</h3>
-              <h4>BSD Enterprise</h4>
+              <p class="tiny-label">{{ t('2019 — ACTUALIDAD') }}</p>
+              <h3>{{ t('Analista SQL / Full Stack Developer') }}</h3>
+              <h4>{{ t('BSD Enterprise') }}</h4>
               <p>
-                Sistemas empresariales con Angular y .NET; ETL, Data Warehouse,
-                Teradata, optimización SQL y participación en despliegues.
+                {{ t('Sistemas empresariales con Angular y .NET; ETL, Data Warehouse, Teradata, optimización SQL y participación en despliegues.') }}
               </p>
             </article>
             <article>
               <span class="timeline-dot"></span>
-              <p class="tiny-label">ACTUALIDAD</p>
-              <h3>Desarrollo independiente</h3>
+              <p class="tiny-label">{{ t('ACTUALIDAD') }}</p>
+              <h3>{{ t('Desarrollo independiente') }}</h3>
               <p>
-                Comercio electrónico, portales con roles y permisos,
-                capacitación, reportes, servicios programados e integración de
-                asistentes con IA.
+                {{ t('Comercio electrónico, portales con roles y permisos, capacitación, reportes, servicios programados e integración de asistentes con IA.') }}
               </p>
             </article>
             <article>
               <span class="timeline-dot"></span>
               <p class="tiny-label">2016 — 2019</p>
-              <h3>Desarrollo de software</h3>
-              <h4>Xalapa Systems</h4>
+              <h3>{{ t('Desarrollo de software') }}</h3>
+              <h4>{{ t('Xalapa Systems') }}</h4>
               <p>
-                Aplicaciones web y móviles híbridas, backend e integración de
-                datos.
+                {{ t('Aplicaciones web y móviles híbridas, backend e integración de datos.') }}
               </p>
             </article>
           </div>
@@ -224,10 +219,10 @@ const mediaAssets: Record<string, MediaAsset> = {
       <section id="herramientas" class="section shell">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">03 / HERRAMIENTAS</p>
+            <p class="eyebrow">{{ t('03 / HERRAMIENTAS') }}</p>
             <h2>
-              La tecnología,<br /><span class="muted"
-                >al servicio de la solución.</span
+              {{ t('La tecnología,') }}<br /><span class="muted"
+                >{{ t('al servicio de la solución.') }}</span
               >
             </h2>
           </div>
@@ -236,29 +231,23 @@ const mediaAssets: Record<string, MediaAsset> = {
           @for (group of skillGroups; track group.name) {
             <article class="skill-group">
               <span class="skill-icon">{{ group.icon }}</span>
-              <h3>{{ group.name }}</h3>
-              <p>{{ group.text }}</p>
+              <h3>{{ t(group.name) }}</h3>
+              <p>{{ t(group.text) }}</p>
             </article>
           }
         </div>
         <div class="method-note">
           <span>✦</span>
           <p>
-            <strong>IA como herramienta de desarrollo.</strong> Codex e
-            incorporación de Claude para apoyar análisis, implementación,
-            revisión y documentación. Integración de modelos mediante API; sin
-            atribuir entrenamiento de modelos fundacionales ni certificaciones
-            no documentadas.
+            <strong>{{ t('IA como herramienta de desarrollo.') }}</strong> {{ t('Codex e incorporación de Claude para apoyar análisis, implementación, revisión y documentación. Integración de modelos mediante API; sin atribuir entrenamiento de modelos fundacionales ni certificaciones no documentadas.') }}
           </p>
         </div>
       </section>
       <section id="contacto" class="section contact-section shell">
-        <p class="eyebrow">04 / SIGUIENTE CONVERSACIÓN</p>
-        <h2>¿Construimos<br /><span class="gradient">algo útil?</span></h2>
+        <p class="eyebrow">{{ t('04 / SIGUIENTE CONVERSACIÓN') }}</p>
+        <h2>{{ t('¿Construimos') }}<br /><span class="gradient">{{ t('algo útil?') }}</span></h2>
         <p>
-          Desarrollo frontend y backend, integración de APIs, datos y
-          automatización.<br />Disponible para conversar sobre oportunidades
-          remotas.
+          {{ t('Desarrollo frontend y backend, integración de APIs, datos y automatización.') }}<br />{{ t('Disponible para conversar sobre oportunidades remotas.') }}
         </p>
         <div class="actions">
           <a
@@ -266,46 +255,45 @@ const mediaAssets: Record<string, MediaAsset> = {
             href="https://www.linkedin.com/in/donato-aquino-barrios-82096a58/"
             target="_blank"
             rel="noopener noreferrer"
-            >Conectar en LinkedIn ↗</a
+            >{{ t('Conectar en LinkedIn ↗') }}</a
           ><a
             class="button secondary"
             href="https://github.com/donato-aquino-bsd"
             target="_blank"
             rel="noopener noreferrer"
-            >Explorar GitHub ↗</a
+            >{{ t('Explorar GitHub ↗') }}</a
           >
         </div>
-        <nav class="profile-links" aria-label="Perfiles profesionales de Donato">
-          <a href="https://github.com/donato-aquino-bsd" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>Código y documentación ↗</small></a>
-          <a href="https://www.linkedin.com/in/donato-aquino-barrios-82096a58/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>Trayectoria profesional ↗</small></a>
-          <a href="https://torre.ai/donatoaquinobarrios" target="_blank" rel="noopener noreferrer"><span>Torre</span><small>Experiencia y habilidades ↗</small></a>
-          <a href="https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef" target="_blank" rel="noopener noreferrer"><span>Workana</span><small>Servicios profesionales ↗</small></a>
+        <nav class="profile-links" [attr.aria-label]="t('Perfiles profesionales de Donato')">
+          <a href="https://github.com/donato-aquino-bsd" target="_blank" rel="noopener noreferrer"><span>{{ t('GitHub') }}</span><small>{{ t('Código y documentación ↗') }}</small></a>
+          <a href="https://www.linkedin.com/in/donato-aquino-barrios-82096a58/" target="_blank" rel="noopener noreferrer"><span>{{ t('LinkedIn') }}</span><small>{{ t('Trayectoria profesional ↗') }}</small></a>
+          <a href="https://torre.ai/donatoaquinobarrios" target="_blank" rel="noopener noreferrer"><span>{{ t('Torre') }}</span><small>{{ t('Experiencia y habilidades ↗') }}</small></a>
+          <a href="https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef" target="_blank" rel="noopener noreferrer"><span>{{ t('Workana') }}</span><small>{{ t('Servicios profesionales ↗') }}</small></a>
         </nav>
         <p class="language-note">
-          Español nativo · Inglés de lectura intermedia, sin dominio
-          conversacional.
+          {{ t('Español nativo · Inglés de lectura intermedia, sin dominio conversacional.') }}
         </p>
       </section>
     </main>
     <footer class="shell">
       <span>© {{ year }} Donato Aquino Barrios</span
-      ><span>Angular + .NET · Portafolio local</span
-      ><a href="#inicio">Volver arriba ↑</a>
+      ><span>{{ t('Angular + .NET · Portafolio local') }}</span
+      ><a href="#inicio">{{ t('Volver arriba ↑') }}</a>
     </footer>
 
-    <span id="robot-move-help" class="visually-hidden">Arrastra el robot para moverlo. Con teclado usa las flechas; Inicio restaura su posición.</span>
+    <span id="robot-move-help" class="visually-hidden">{{ t('Arrastra el robot para moverlo. Con teclado usa las flechas; Inicio restaura su posición.') }}</span>
     @if (!demo() && !media()) {
       <button class="assistant-fab" draggableFab type="button" (click)="openDemo('assistant')"
-        aria-label="Abrir Donato, asistente de IA" aria-haspopup="dialog" aria-describedby="robot-move-help">
+        [attr.aria-label]="t('Abrir Donato, asistente de IA')" aria-haspopup="dialog" aria-describedby="robot-move-help">
         <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
           <path d="M24 8V4M21 4h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
           <rect x="8" y="12" width="32" height="27" rx="10" fill="#142b3b" stroke="currentColor" stroke-width="2" />
           <path d="M7 22H4v9h3M41 22h3v9h-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
           <rect x="13" y="18" width="22" height="12" rx="5" fill="#09151f" />
           <circle cx="19" cy="24" r="2.5" fill="currentColor" /><circle cx="29" cy="24" r="2.5" fill="currentColor" />
-          <path d="M19 34h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <rect class="robot-mouth" x="19" y="33" width="10" height="2" rx="1" fill="currentColor" />
         </svg>
-        <span>Donato<small>Asistente de IA</small></span>
+        <span>{{ t('Donato') }}<small>{{ t('Asistente de IA') }}</small></span>
       </button>
     }
 
@@ -314,22 +302,22 @@ const mediaAssets: Record<string, MediaAsset> = {
         <section class="media-dialog" role="dialog" aria-modal="true" aria-labelledby="media-title"
           (click)="$event.stopPropagation()" (keydown)="dialogKeydown($event)">
           <header>
-            <div><span class="tiny-label">DOCUMENTOS Y MATERIAL PROFESIONAL</span><h2 id="media-title">{{ asset.title }}</h2></div>
-            <button type="button" class="close" (click)="closeMedia()" aria-label="Cerrar visor">×</button>
+            <div><span class="tiny-label">{{ t('DOCUMENTOS Y MATERIAL PROFESIONAL') }}</span><h2 id="media-title">{{ t(asset.title) }}</h2></div>
+            <button type="button" class="close" (click)="closeMedia()" [attr.aria-label]="t('Cerrar visor')">×</button>
           </header>
-          <nav class="media-toolbar" aria-label="Controles del visor">
-            <button type="button" (click)="toggleMediaFullscreen()">Pantalla completa</button>
-            <a [href]="asset.url" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a>
-            <a [href]="asset.url" download>Descargar ↓</a>
+          <nav class="media-toolbar" [attr.aria-label]="t('Controles del visor')">
+            <button type="button" (click)="toggleMediaFullscreen()">{{ t('Pantalla completa') }}</button>
+            <a [href]="asset.url" target="_blank" rel="noopener noreferrer">{{ t('Abrir aparte ↗') }}</a>
+            <a [href]="asset.url" download>{{ t('Descargar ↓') }}</a>
           </nav>
           <div class="media-stage">
             @switch (asset.kind) {
               @case ('pdf') { <portfolio-pdf [url]="asset.url" /> }
-              @case ('image') { <img [src]="asset.url" [alt]="asset.title" class="media-image" /> }
+              @case ('image') { <img [src]="asset.url" [alt]="t(asset.title)" class="media-image" /> }
               @case ('video') { <video [src]="asset.url" controls playsinline preload="metadata" [attr.aria-label]="asset.title"></video> }
             }
           </div>
-          <p class="media-help">{{ mediaNotice() || 'Si tu navegador no muestra el archivo, puedes abrirlo aparte o descargarlo. En documentos PDF, utiliza las flechas y el zoom; puedes desplazar la página con el dedo.' }}</p>
+          <p class="media-help">{{ mediaNotice() || t('Si tu navegador no muestra el archivo, puedes abrirlo aparte o descargarlo. En documentos PDF, utiliza las flechas y el zoom; puedes desplazar la página con el dedo.') }}</p>
         </section>
       </div>
     }
@@ -337,56 +325,56 @@ const mediaAssets: Record<string, MediaAsset> = {
     @if (demo()) {
       <div class="dialog-backdrop assistant-backdrop" (click)="closeDemo()">
         <section class="demo-dialog assistant-dialog" role="dialog" aria-modal="true" aria-labelledby="demo-title" (click)="$event.stopPropagation()" (keydown)="dialogKeydown($event)">
-          <header><div class="assistant-identity"><span class="ai-avatar" aria-hidden="true">⌘</span><div><span class="tiny-label">DONATO AQUINO BARRIOS</span><h2 id="demo-title">Donato <span class="ai-label">Asistente de IA</span></h2></div></div><button class="close" (click)="closeDemo()" aria-label="Cerrar asistente">×</button></header>
-          <div class="assistant-scroll" aria-label="Conversación con Donato">
-            <div class="ai-context-strip"><span class="context-dot" aria-hidden="true"></span><span>CONTEXTO PROFESIONAL</span><code aria-hidden="true">pregunta → contexto → respuesta</code></div>
+          <header><div class="assistant-identity"><span class="ai-avatar" aria-hidden="true">⌘</span><div><span class="tiny-label">{{ t('DONATO AQUINO BARRIOS') }}</span><h2 id="demo-title">{{ t('Donato') }} <span class="ai-label">{{ t('Asistente de IA') }}</span></h2></div></div><button class="close" (click)="closeDemo()" [attr.aria-label]="t('Cerrar asistente')">×</button></header>
+          <div class="assistant-scroll" [attr.aria-label]="t('Conversación con Donato')">
+            <div class="ai-context-strip"><span class="context-dot" aria-hidden="true"></span><span>{{ t('CONTEXTO PROFESIONAL') }}</span><code aria-hidden="true">pregunta → contexto → respuesta</code></div>
             <div class="chat-history" aria-live="polite">
               @for (message of conversation(); track $index) {
                 <div class="chat-message" [class.from-user]="message.role === 'user'">
-                  <small>{{ message.role === 'user' ? 'TU CONSULTA' : 'DONATO · ASISTENTE DE IA' }}</small><p>{{ message.text }}</p>
-                  @if (message.source) { <span class="source-line">Fuente: {{ message.source }}</span> }
-                  @if (message.answerId) { <button type="button" class="listen-answer" (click)="playSpeech(message.answerId)">Escuchar respuesta</button> }
+                  <small>{{ message.role === 'user' ? t('TU CONSULTA') : t('DONATO · ASISTENTE DE IA') }}</small><p>{{ message.text }}</p>
+                  @if (message.source) { <span class="source-line">{{ t('Fuente:') }} {{ t(message.source) }}</span> }
+                  @if (message.answerId) { <button type="button" class="listen-answer" (click)="playSpeech(message.answerId)">{{ t('Escuchar respuesta') }}</button> }
                 </div>
               }
             </div>
           </div>
           <div class="assistant-footer">
             @if (assistantPanel() === 'settings') {
-              <section id="assistant-settings" class="assistant-options" aria-label="Preferencias del asistente">
-                <div class="options-title"><strong>Preferencias</strong><button type="button" (click)="assistantPanel.set(null)" aria-label="Cerrar preferencias">×</button></div>
-                <label>Idioma de respuesta y voz<select [ngModel]="locale()" (ngModelChange)="setLocale($event)"><option value="es-MX">Español · México</option><option value="en-US">English · United States</option></select></label>
-                <label>Voz<select [ngModel]="voice()" (ngModelChange)="setVoice($event)"><option value="cedar">Cedar · Predeterminada</option><option value="coral">Coral</option></select></label>
-                <label>Velocidad<select [ngModel]="speechRate()" (ngModelChange)="setSpeechRate($event)"><option [ngValue]="0.75">Pausada · 0.75×</option><option [ngValue]="1">Normal · 1×</option><option [ngValue]="1.25">Ágil · 1.25×</option></select></label>
-                <button type="button" class="reset-preferences" (click)="resetPreferences()">Restablecer valores iniciales</button>
+              <section id="assistant-settings" class="assistant-options" [attr.aria-label]="t('Preferencias del asistente')">
+                <div class="options-title"><strong>{{ t('Preferencias') }}</strong><button type="button" (click)="assistantPanel.set(null)" [attr.aria-label]="t('Cerrar preferencias')">×</button></div>
+                <label>{{ t('Idioma de página y asistente') }}<select [ngModel]="i18n.preference()" (ngModelChange)="setLanguage($event)"><option value="auto">{{ t('Automático · dispositivo') }}</option>@for (language of i18n.options; track language.code) { <option [value]="language.code">{{ language.name }}</option> }</select></label>
+                <label>{{ t('Voz') }}<select [ngModel]="voice()" (ngModelChange)="setVoice($event)"><option value="cedar">{{ t('Cedar · Predeterminada') }}</option><option value="coral">{{ t('Coral') }}</option></select></label>
+                <label>{{ t('Velocidad') }}<select [ngModel]="speechRate()" (ngModelChange)="setSpeechRate($event)"><option [ngValue]="0.75">{{ t('Pausada · 0.75×') }}</option><option [ngValue]="1">{{ t('Normal · 1×') }}</option><option [ngValue]="1.25">{{ t('Ágil · 1.25×') }}</option></select></label>
+                <button type="button" class="reset-preferences" (click)="resetPreferences()">{{ t('Restablecer valores iniciales') }}</button>
               </section>
             }
             @if (assistantPanel() === 'terms') {
-              <section id="assistant-terms" class="assistant-options" aria-label="Uso y privacidad del asistente">
-                <div class="options-title"><strong>Uso y privacidad</strong><button type="button" (click)="assistantPanel.set(null)" aria-label="Cerrar condiciones">×</button></div>
-                <p>Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.</p>
-                <p>Las consultas y el contexto reciente se procesan mediante OpenAI. No escribas datos sensibles. Las respuestas pueden contener errores; confirma con Donato cualquier dato relevante.</p>
-                <p>No acepta contratos, envía mensajes ni realiza gestiones. Usa los perfiles profesionales para contactar a Donato.</p>
-                <p>Sólo se recuerdan en este navegador tus preferencias de idioma, voz, velocidad y lectura. La conversación no se guarda de forma persistente en el portafolio. El audio reciente y las respuestas se conservan temporalmente en memoria para reproducirlos.</p>
+              <section id="assistant-terms" class="assistant-options" [attr.aria-label]="t('Uso y privacidad del asistente')">
+                <div class="options-title"><strong>{{ t('Uso y privacidad') }}</strong><button type="button" (click)="assistantPanel.set(null)" [attr.aria-label]="t('Cerrar condiciones')">×</button></div>
+                <p>{{ t('Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.') }}</p>
+                <p>{{ t('Las consultas y el contexto reciente se procesan mediante OpenAI. No escribas datos sensibles. Las respuestas pueden contener errores; confirma con Donato cualquier dato relevante.') }}</p>
+                <p>{{ t('No acepta contratos, envía mensajes ni realiza gestiones. Usa los perfiles profesionales para contactar a Donato.') }}</p>
+                <p>{{ t('Sólo se recuerdan en este navegador tus preferencias de idioma, voz, velocidad y lectura. La conversación no se guarda de forma persistente en el portafolio. El audio reciente y las respuestas se conservan temporalmente en memoria para reproducirlos.') }}</p>
               </section>
             }
-            @if (audioUrl()) { <div class="ai-audio-card"><span class="audio-emblem" aria-hidden="true">◈</span><div><span class="audio-caption">VOZ GENERADA CON IA</span><audio id="assistant-audio" [src]="audioUrl()" preload="metadata" [muted]="audioMuted()" (loadedmetadata)="updateAudioState($event)" (timeupdate)="updateAudioState($event)" (play)="updateAudioState($event)" (pause)="updateAudioState($event)" (ended)="updateAudioState($event)"></audio>
-                <div class="blue-audio-player" role="group" aria-label="Reproductor de voz de Donato">
-                  <button type="button" class="audio-play" (click)="togglePlayback()" [attr.aria-label]="audioPlaying() ? 'Pausar voz' : 'Reproducir voz'">{{ audioPlaying() ? 'Ⅱ' : '▶' }}</button>
+            @if (audioUrl()) { <div class="ai-audio-card"><span class="audio-emblem" aria-hidden="true">◈</span><div><span class="audio-caption">{{ t('VOZ GENERADA CON IA') }}</span><audio id="assistant-audio" [src]="audioUrl()" preload="metadata" [muted]="audioMuted()" (loadedmetadata)="updateAudioState($event)" (timeupdate)="updateAudioState($event)" (play)="updateAudioState($event)" (pause)="updateAudioState($event)" (ended)="updateAudioState($event)"></audio>
+                <div class="blue-audio-player" role="group" [attr.aria-label]="t('Reproductor de voz de Donato')">
+                  <button type="button" class="audio-play" (click)="togglePlayback()" [attr.aria-label]="audioPlaying() ? t('Pausar voz') : t('Reproducir voz')">{{ audioPlaying() ? 'Ⅱ' : '▶' }}</button>
                   <span class="audio-time">{{ audioTime(audioCurrent()) }} / {{ audioTime(audioDuration()) }}</span>
-                  <input type="range" class="audio-seek" min="0" [max]="audioDuration() || 0" step="0.1" [value]="audioCurrent()" (input)="seekAudio($event)" aria-label="Avance de la voz" [attr.aria-valuetext]="audioTime(audioCurrent()) + ' de ' + audioTime(audioDuration())" />
-                  <button type="button" class="audio-mute" (click)="toggleMute()" [attr.aria-pressed]="audioMuted()" [attr.aria-label]="audioMuted() ? 'Activar sonido' : 'Silenciar voz'">{{ audioMuted() ? '◌' : '♫' }}</button>
+                  <input type="range" class="audio-seek" min="0" [max]="audioDuration() || 0" step="0.1" [value]="audioCurrent()" (input)="seekAudio($event)" [attr.aria-label]="t('Avance de la voz')" [attr.aria-valuetext]="audioTime(audioCurrent()) + ' ' + t('de') + ' ' + audioTime(audioDuration())" />
+                  <button type="button" class="audio-mute" (click)="toggleMute()" [attr.aria-pressed]="audioMuted()" [attr.aria-label]="audioMuted() ? t('Activar sonido') : t('Silenciar voz')">{{ audioMuted() ? '◌' : '♫' }}</button>
                 </div></div></div> }
-            @if (audioNotice()) { <p class="source-line" role="status">{{ audioNotice() }}</p> }
+            @if (audioNotice()) { <p class="source-line" role="status">{{ t(audioNotice()) }}</p> }
             <form class="assistant-form" (ngSubmit)="askAssistant()">
-              <label for="question">¿Qué te gustaría conocer sobre mi experiencia?</label>
-              <div><input id="question" name="question" maxlength="500" [(ngModel)]="question" placeholder="Escribe tu pregunta sobre mi experiencia…" required /><button class="button primary" type="submit" [disabled]="busy()">{{ busy() ? 'Consultando…' : 'Enviar ↗' }}</button></div>
+              <label for="question">{{ t('¿Qué te gustaría conocer sobre mi experiencia?') }}</label>
+              <div><input id="question" name="question" maxlength="500" [(ngModel)]="question" [placeholder]="t('Escribe tu pregunta sobre mi experiencia…')" required /><button class="button primary" type="submit" [disabled]="busy()">{{ busy() ? t('Consultando…') : t('Enviar ↗') }}</button></div>
             </form>
-            <nav class="assistant-bottom-controls" aria-label="Herramientas del asistente">
-              <button type="button" (click)="toggleVoice()" [attr.aria-pressed]="voiceEnabled()">{{ voiceEnabled() ? '◉ Voz activada' : '◌ Voz desactivada' }}</button>
-              <button type="button" (click)="stopAudio()" aria-label="Detener audio">■ Detener</button>
-              <button type="button" (click)="togglePanel('settings')" [attr.aria-expanded]="assistantPanel() === 'settings'" aria-controls="assistant-settings">⚙ Preferencias</button>
-              <button type="button" (click)="togglePanel('terms')" [attr.aria-expanded]="assistantPanel() === 'terms'" aria-controls="assistant-terms">Condiciones</button>
-              @if (speechBusy()) { <span class="speech-status" role="status">Preparando voz…</span> }
+            <nav class="assistant-bottom-controls" [attr.aria-label]="t('Herramientas del asistente')">
+              <button type="button" (click)="toggleVoice()" [attr.aria-pressed]="voiceEnabled()">{{ voiceEnabled() ? t('◉ Voz activada') : t('◌ Voz desactivada') }}</button>
+              <button type="button" (click)="stopAudio()" [attr.aria-label]="t('Detener audio')">{{ t('■ Detener') }}</button>
+              <button type="button" (click)="togglePanel('settings')" [attr.aria-expanded]="assistantPanel() === 'settings'" aria-controls="assistant-settings">{{ t('⚙ Preferencias') }}</button>
+              <button type="button" (click)="togglePanel('terms')" [attr.aria-expanded]="assistantPanel() === 'terms'" aria-controls="assistant-terms">{{ t('Condiciones') }}</button>
+              @if (speechBusy()) { <span class="speech-status" role="status">{{ t('Preparando voz…') }}</span> }
             </nav>
           </div>
         </section>
@@ -395,6 +383,8 @@ const mediaAssets: Record<string, MediaAsset> = {
   `,
 })
 class App {
+  readonly i18n = inject(PortfolioI18n);
+  t(text:string) { return this.i18n.t(text); }
   readonly media = signal<MediaAsset | null>(null);
   readonly mediaNotice = signal("");
   readonly year = new Date().getFullYear();
@@ -403,7 +393,7 @@ class App {
   readonly demo = signal<string | null>(null);
   readonly voiceEnabled = signal(true);
   readonly assistantPanel = signal<'settings' | 'terms' | null>(null);
-  readonly locale = signal('es-MX');
+  readonly locale = computed(() => this.i18n.locale());
   readonly voice = signal('cedar');
   readonly speechRate = signal(1);
   private readonly syncViewport = () => document.documentElement.style.setProperty('--assistant-vh', (window.visualViewport?.height ?? window.innerHeight) + 'px');
@@ -465,12 +455,16 @@ class App {
   constructor() {
     try {
       const prefs = JSON.parse(localStorage.getItem('donato-assistant-preferences') || '{}');
-      if (['es-MX','en-US'].includes(prefs.locale)) this.locale.set(prefs.locale);
       if (['cedar','coral'].includes(prefs.voice)) this.voice.set(prefs.voice);
       if ([0.75,1,1.25].includes(prefs.rate)) this.speechRate.set(prefs.rate);
       if (typeof prefs.voiceEnabled === 'boolean') this.voiceEnabled.set(prefs.voiceEnabled);
       this.updateGreeting();
     } catch { /* A disabled store never prevents the conversation. */ }
+    let previousLocale = this.locale();
+    effect(() => {
+      const locale=this.locale(); this.i18n.dictionary();
+      untracked(() => { this.updateGreeting(); if(locale!==previousLocale) { this.stopAudio(); this.audioUrl.set(''); this.chatRequest?.abort(); previousLocale=locale; } });
+    });
     this.syncViewport();
     window.visualViewport?.addEventListener('resize',this.syncViewport);
     window.addEventListener('resize',this.syncViewport);
@@ -479,16 +473,14 @@ class App {
     try { localStorage.setItem('donato-assistant-preferences',JSON.stringify({locale:this.locale(),voice:this.voice(),rate:this.speechRate(),voiceEnabled:this.voiceEnabled()})); } catch { /* Preferences remain usable for this visit. */ }
   }
   private updateGreeting() {
-    const greeting = this.locale() === 'en-US'
-      ? 'Hello, I am Donato, the AI assistant for Donato Aquino Barrios’s portfolio. My voice is generated by artificial intelligence. I can tell you about his experience, skills and professional services. How can I help you?'
-      : 'Hola, soy Donato, el asistente de IA del portafolio de Donato Aquino Barrios. Mi voz es generada por inteligencia artificial. Puedo contarte sobre su experiencia, habilidades y servicios. ¿En qué puedo ayudarte?';
+    const greeting = this.t('Hola, soy Donato, el asistente de IA del portafolio de Donato Aquino Barrios. Mi voz es generada por inteligencia artificial. Puedo contarte sobre su experiencia, habilidades y servicios. ¿En qué puedo ayudarte?');
     this.conversation.update(rows => rows.map(row => row.answerId === 'portfolio-greeting' ? {...row,text:greeting} : row));
   }
   private resetPlayerForPreference() { this.stopAudio(); this.audioUrl.set(''); this.savePreferences(); }
-  setLocale(value: string) { if (['es-MX','en-US'].includes(value)) { this.locale.set(value); this.updateGreeting(); this.resetPlayerForPreference(); } }
+  setLanguage(value:string) { this.i18n.set(value); }
   setVoice(value: string) { if (['cedar','coral'].includes(value)) { this.voice.set(value); this.resetPlayerForPreference(); } }
   setSpeechRate(value: number) { if ([0.75,1,1.25].includes(value)) { this.speechRate.set(value); this.resetPlayerForPreference(); } }
-  resetPreferences() { this.locale.set('es-MX'); this.voice.set('cedar'); this.speechRate.set(1); this.voiceEnabled.set(true); this.audioMuted.set(false); this.updateGreeting(); this.resetPlayerForPreference(); }
+  resetPreferences() { this.i18n.set('auto'); this.voice.set('cedar'); this.speechRate.set(1); this.voiceEnabled.set(true); this.audioMuted.set(false); this.updateGreeting(); this.resetPlayerForPreference(); }
   togglePanel(panel: 'settings' | 'terms') { this.assistantPanel.update(current => current === panel ? null : panel); }
   private scrollConversation() { setTimeout(() => { const scroll = document.querySelector('.assistant-scroll'); if (scroll) scroll.scrollTop = scroll.scrollHeight; }); }
   ngOnDestroy() { this.stopAudio(); this.chatRequest?.abort(); window.visualViewport?.removeEventListener('resize',this.syncViewport); window.removeEventListener('resize',this.syncViewport); for (const url of this.audioCache.values()) URL.revokeObjectURL(url); }
@@ -656,7 +648,7 @@ class App {
       this.scrollConversation();
       if (this.voiceEnabled() && this.demo()) void this.playSpeech(answer.answerId);
     } catch (error) {
-      if (!controller.signal.aborted) this.conversation.update(rows => [...rows,{role:'assistant',text:error instanceof Error ? error.message : 'No se pudo completar la consulta. Puedes consultar el CV y los perfiles.'}]);
+      if (!controller.signal.aborted) this.conversation.update(rows => [...rows,{role:'assistant',text:error instanceof Error ? this.t(error.message) : 'No se pudo completar la consulta. Puedes consultar el CV y los perfiles.'}]);
     } finally { if (this.chatRequest === controller) this.busy.set(false); }
   }
 }

@@ -1,24 +1,25 @@
-import { AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild, signal } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild, inject, signal } from '@angular/core';
+import { PortfolioI18n } from './i18n';
 import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from 'pdfjs-dist';
 
 @Component({
   selector: 'portfolio-pdf',
   standalone: true,
   template: `
-    <nav class="pdf-controls" aria-label="Páginas y zoom del PDF">
-      <button type="button" (click)="turn(-1)" [disabled]="busy() || page() <= 1" aria-label="Página anterior">←</button>
-      <span aria-live="polite">Página {{ page() }} de {{ total() || '…' }}</span>
-      <button type="button" (click)="turn(1)" [disabled]="busy() || page() >= total()" aria-label="Página siguiente">→</button>
+    <nav class="pdf-controls" [attr.aria-label]="t('Páginas y zoom del PDF')">
+      <button type="button" (click)="turn(-1)" [disabled]="busy() || page() <= 1" [attr.aria-label]="t('Página anterior')">←</button>
+      <span aria-live="polite">{{ t('Página') }} {{ page() }} {{ t('de') }} {{ total() || '…' }}</span>
+      <button type="button" (click)="turn(1)" [disabled]="busy() || page() >= total()" [attr.aria-label]="t('Página siguiente')">→</button>
       <span class="separator"></span>
-      <button type="button" (click)="resize(-25)" [disabled]="busy() || zoom() <= 50" aria-label="Reducir PDF">−</button>
-      <output aria-label="Zoom">{{ zoom() }} %</output>
-      <button type="button" (click)="resize(25)" [disabled]="busy() || zoom() >= 250" aria-label="Ampliar PDF">+</button>
-      <button type="button" (click)="fit()" [disabled]="busy()">Ajustar</button>
+      <button type="button" (click)="resize(-25)" [disabled]="busy() || zoom() <= 50" [attr.aria-label]="t('Reducir PDF')">−</button>
+      <output [attr.aria-label]="t('Zoom')">{{ zoom() }} %</output>
+      <button type="button" (click)="resize(25)" [disabled]="busy() || zoom() >= 250" [attr.aria-label]="t('Ampliar PDF')">+</button>
+      <button type="button" (click)="fit()" [disabled]="busy()">{{ t('Ajustar') }}</button>
     </nav>
-    @if (busy()) { <p class="pdf-status" role="status">Preparando página…</p> }
-    @if (error()) { <p class="pdf-status" role="alert">{{ error() }} Puedes usar Abrir aparte o Descargar.</p> }
-    <div #container class="pdf-scroll" tabindex="0" aria-label="Documento PDF; desplázate para recorrer la página">
-      <canvas #canvas role="img" [attr.aria-label]="'Página ' + page() + ' del currículum'"></canvas>
+    @if (busy()) { <p class="pdf-status" role="status">{{ t('Preparando página…') }}</p> }
+    @if (error()) { <p class="pdf-status" role="alert">{{ t(error()) }} Puedes usar Abrir aparte o Descargar.</p> }
+    <div #container class="pdf-scroll" tabindex="0" [attr.aria-label]="t('Documento PDF; desplázate para recorrer la página')">
+      <canvas #canvas role="img" [attr.aria-label]="t('Página') + ' ' + page() + ' · CV'"></canvas>
     </div>
     <div class="pdf-readable" aria-live="polite">{{ pageText() }}</div>
   `,
@@ -38,6 +39,8 @@ import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from 'pdfjs
   `],
 })
 export class PdfViewer implements AfterViewInit, OnDestroy {
+  private readonly i18n=inject(PortfolioI18n);
+  t(text:string) { return this.i18n.t(text); }
   @Input({required:true}) url = '';
   @ViewChild('canvas', {static:true}) canvas!: ElementRef<HTMLCanvasElement>;
   @ViewChild('container', {static:true}) container!: ElementRef<HTMLDivElement>;

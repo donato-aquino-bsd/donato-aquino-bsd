@@ -25,14 +25,14 @@ app.UseRateLimiter();
 app.MapGet("/api/health", (PortfolioAssistant assistant) => Results.Ok(new { status = "ready", aiConfigured = assistant.IsConfigured, persistentDatabase = false }));
 app.MapGet("/api/assistant/greeting", (PortfolioAssistant assistant) => Results.Ok(assistant.Greeting()));
 app.MapPost("/api/assistant/chat", async (ChatRequest input, PortfolioAssistant assistant, CancellationToken ct) => {
-    if (string.IsNullOrWhiteSpace(input.Question) || input.Question.Length > 500 || input.History?.Length > 6 || input.Locale is not ("es-MX" or "en-US")
+    if (string.IsNullOrWhiteSpace(input.Question) || input.Question.Length > 500 || input.History?.Length > 6 || !PortfolioAssistant.SupportsLocale(input.Locale)
         || input.History?.Any(x => x is null || x.Role is not ("user" or "assistant") || string.IsNullOrWhiteSpace(x.Text) || x.Text.Length > 1800) == true)
         return Results.BadRequest(new { error = "Escribe una consulta de hasta 500 caracteres y conserva un contexto breve." });
     try { return Results.Ok(await assistant.Answer(input, ct)); }
     catch (ProviderUnavailable ex) { return Results.Json(new { error = ex.Message }, statusCode: ex.Status); }
 }).RequireRateLimiting("chat");
 app.MapPost("/api/assistant/speech", async (SpeechRequest input, PortfolioAssistant assistant, CancellationToken ct) => {
-    if (string.IsNullOrWhiteSpace(input.AnswerId) || input.AnswerId.Length > 50 || input.Locale is not ("es-MX" or "en-US") || input.Voice is not (null or "cedar" or "coral") || input.Rate is not (0.75 or 1 or 1.25)) return Results.BadRequest();
+    if (string.IsNullOrWhiteSpace(input.AnswerId) || input.AnswerId.Length > 50 || !PortfolioAssistant.SupportsLocale(input.Locale) || input.Voice is not (null or "cedar" or "coral") || input.Rate is not (0.75 or 1 or 1.25)) return Results.BadRequest();
     try {
         var bytes = await assistant.Speech(input, ct);
         return bytes is null ? Results.NotFound(new { error = "El audio caducó. Vuelve a realizar la consulta." }) : Results.File(bytes, "audio/mpeg");
