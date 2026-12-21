@@ -22,7 +22,6 @@
   "Ampliar foto de Donato Aquino Barrios": "Enlarge photo of Donato Aquino Barrios",
   "Analista SQL / Full Stack Developer": "SQL Analyst / Full Stack Developer",
   "Angular": "Angular",
-  "Angular + .NET · Portafolio local": "Angular + .NET · Local portfolio",
   "Angular Material · PrimeNG": "Angular Material · PrimeNG",
   "Angular · TypeScript · RxJS · Angular Material · PrimeNG · Tailwind CSS · HTML / CSS / SCSS": "Angular · TypeScript · RxJS · Angular Material · PrimeNG · Tailwind CSS · HTML / CSS / SCSS",
   "Aplicaciones web y móviles híbridas, backend e integración de datos.": "Hybrid web and mobile applications, backend and data integration.",
@@ -88,7 +87,6 @@
   "Donato Aquino, inicio": "Donato Aquino, start",
   "Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.": "Donato is an AI assistant, not the person. His voice is AI-generated and answers based on approved professional information.",
   "Donato · Asistente de IA": "Donato · AI Assistant",
-  "EN LÍNEA LOCAL": "LOCAL ONLINE",
   "El proveedor de IA no pudo completar la solicitud. La información del CV sigue disponible.": "The AI provider could not complete the request. CV information is still available.",
   "Enviar ↗": "Send ↗",
   "Escribe tu pregunta sobre mi experiencia…": "Type your question about my experience…",
@@ -231,5 +229,7 @@
   "Fuente:": "Source:",
   "DESARROLLADOR FULL STACK · TRABAJO REMOTO": "FULL STACK DEVELOPER · REMOTE WORK",
   "Forma de onda del sonido": "Audio waveform",
-  "La visualización del sonido no está disponible. Puedes seguir escuchando el audio.": "Sound visualization is unavailable. You can continue listening to the audio."
+  "La visualización del sonido no está disponible. Puedes seguir escuchando el audio.": "Sound visualization is unavailable. You can continue listening to the audio.",
+  "DESARROLLO E INNOVACIÓN": "DEVELOPMENT & INNOVATION",
+  "Angular + .NET · Ingeniería de software": "Angular + .NET · Software engineering"
 }

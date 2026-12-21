@@ -69,7 +69,7 @@ const mediaAssets: Record<string, MediaAsset> = {
         <aside class="profile-card">
           <div class="profile-top">
             <span class="tiny-label">{{ t('PERFIL / 01') }}</span
-            ><span class="status-light">{{ t('EN LÍNEA LOCAL') }}</span>
+            ><span class="status-light">{{ t('DESARROLLO E INNOVACIÓN') }}</span>
           </div>
           <button class="portrait-preview" type="button" (click)="openMedia('portrait')" [attr.aria-label]="t('Ampliar foto de Donato Aquino Barrios')" aria-haspopup="dialog"><img
             class="portrait"
@@ -265,10 +265,10 @@ const mediaAssets: Record<string, MediaAsset> = {
           >
         </div>
         <nav class="profile-links" [attr.aria-label]="t('Perfiles profesionales de Donato')">
-          <a href="https://github.com/donato-aquino-bsd" target="_blank" rel="noopener noreferrer"><span>{{ t('GitHub') }}</span><small>{{ t('Código y documentación ↗') }}</small></a>
-          <a href="https://www.linkedin.com/in/donato-aquino-barrios-82096a58/" target="_blank" rel="noopener noreferrer"><span>{{ t('LinkedIn') }}</span><small>{{ t('Trayectoria profesional ↗') }}</small></a>
-          <a href="https://torre.ai/donatoaquinobarrios" target="_blank" rel="noopener noreferrer"><span>{{ t('Torre') }}</span><small>{{ t('Experiencia y habilidades ↗') }}</small></a>
-          <a href="https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef" target="_blank" rel="noopener noreferrer"><span>{{ t('Workana') }}</span><small>{{ t('Servicios profesionales ↗') }}</small></a>
+          <a href="https://github.com/donato-aquino-bsd" target="_blank" rel="noopener noreferrer"><i class="profile-emblem" aria-hidden="true">&lt;/&gt;</i><span>GitHub</span><b class="profile-user">&#64;donato-aquino-bsd</b><small>{{ t('Código y documentación ↗') }}</small></a>
+          <a href="https://www.linkedin.com/in/donato-aquino-barrios-82096a58/" target="_blank" rel="noopener noreferrer"><i class="profile-emblem" aria-hidden="true">in</i><span>LinkedIn</span><b class="profile-user">Donato Aquino Barrios</b><small>{{ t('Trayectoria profesional ↗') }}</small></a>
+          <a href="https://torre.ai/donatoaquinobarrios" target="_blank" rel="noopener noreferrer"><i class="profile-emblem" aria-hidden="true">AI</i><span>Torre AI</span><b class="profile-user">&#64;donatoaquinobarrios</b><small>{{ t('Experiencia y habilidades ↗') }}</small></a>
+          <a href="https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef" target="_blank" rel="noopener noreferrer"><i class="profile-emblem" aria-hidden="true">W</i><span>Workana</span><b class="profile-user">Donato Aquino Barrios</b><small>{{ t('Servicios profesionales ↗') }}</small></a>
         </nav>
         <p class="language-note">
           {{ t('Español nativo · Inglés de lectura intermedia, sin dominio conversacional.') }}
@@ -277,7 +277,7 @@ const mediaAssets: Record<string, MediaAsset> = {
     </main>
     <footer class="shell">
       <span>© {{ year }} Donato Aquino Barrios</span
-      ><span>{{ t('Angular + .NET · Portafolio local') }}</span
+      ><span>{{ t('Angular + .NET · Ingeniería de software') }}</span
       ><a href="#inicio">{{ t('Volver arriba ↑') }}</a>
     </footer>
 

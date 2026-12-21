@@ -22,7 +22,6 @@
   "Ampliar foto de Donato Aquino Barrios": "تكبير صورة Donato Aquino Barrios",
   "Analista SQL / Full Stack Developer": "محلل SQL / مطور Full Stack",
   "Angular": "Angular",
-  "Angular + .NET · Portafolio local": "Angular + .NET · محفظة محلية",
   "Angular Material · PrimeNG": "Angular Material · PrimeNG",
   "Angular · TypeScript · RxJS · Angular Material · PrimeNG · Tailwind CSS · HTML / CSS / SCSS": "Angular · TypeScript · RxJS · Angular Material · PrimeNG · Tailwind CSS · HTML / CSS / SCSS",
   "Aplicaciones web y móviles híbridas, backend e integración de datos.": "تطبيقات ويب وموبايل هجينة، الخلفية وتكامل البيانات.",
@@ -88,7 +87,6 @@
   "Donato Aquino, inicio": "Donato Aquino، البداية",
   "Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.": "Donato هو مساعد ذكاء اصطناعي، ليس شخصًا. صوته مولد بالذكاء الاصطناعي ويجيب على المعلومات المهنية المعتمدة.",
   "Donato · Asistente de IA": "Donato · مساعد الذكاء الاصطناعي",
-  "EN LÍNEA LOCAL": "عبر الإنترنت محلياً",
   "El proveedor de IA no pudo completar la solicitud. La información del CV sigue disponible.": "مزود الذكاء الاصطناعي لم يتمكن من إكمال الطلب. معلومات السيرة الذاتية ما زالت متاحة.",
   "Enviar ↗": "إرسال ↗",
   "Escribe tu pregunta sobre mi experiencia…": "اكتب سؤالك عن خبرتي…",
@@ -231,5 +229,7 @@
   "Fuente:": "المصدر:",
   "DESARROLLADOR FULL STACK · TRABAJO REMOTO": "مطور Full Stack · العمل عن بُعد",
   "Forma de onda del sonido": "موجة الصوت",
-  "La visualización del sonido no está disponible. Puedes seguir escuchando el audio.": "عرض الموجة الصوتية غير متاح. يمكنك متابعة الاستماع إلى الصوت."
+  "La visualización del sonido no está disponible. Puedes seguir escuchando el audio.": "عرض الموجة الصوتية غير متاح. يمكنك متابعة الاستماع إلى الصوت.",
+  "DESARROLLO E INNOVACIÓN": "التطوير والابتكار",
+  "Angular + .NET · Ingeniería de software": "Angular + .NET · هندسة البرمجيات"
 }

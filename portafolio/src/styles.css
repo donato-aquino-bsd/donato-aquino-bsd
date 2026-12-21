@@ -1282,8 +1282,18 @@ th:last-child {
 
 /* Enlaces a perfiles públicos individuales. */
 .profile-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:32px 0 24px; text-align:left; }
-.profile-links a { display:flex; flex-direction:column; gap:8px; padding:20px; border:1px solid #263449; border-radius:14px; background:#101b2a; text-decoration:none; min-width:0; }
-.profile-links a:hover,.profile-links a:focus-visible { border-color:#5de4dd; }
+.profile-links a { position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:20px; border:1px solid #35546b; border-radius:18px; background:linear-gradient(145deg,#14283c,#101b2a 65%); text-decoration:none; min-width:0; transition:transform .2s,border-color .2s,box-shadow .2s; }
+.profile-links a::before { content:''; position:absolute; z-index:-1; inset:0; opacity:.35; background:linear-gradient(90deg,transparent 96%,#5de4dd22 96%),linear-gradient(transparent 96%,#5de4dd22 96%); background-size:22px 22px; mask-image:linear-gradient(120deg,transparent 35%,#000); }
+.profile-links a::after { content:''; position:absolute; pointer-events:none; top:0; left:0; width:55%; height:1px; background:linear-gradient(90deg,transparent,#d5ffff,#5de4dd,transparent); box-shadow:0 0 10px #5de4dd; animation:profile-signal 6s ease-in-out infinite; }
+.profile-links a:nth-child(2)::after { animation-delay:-1.5s; }
+.profile-links a:nth-child(3)::after { animation-delay:-3s; }
+.profile-links a:nth-child(4)::after { animation-delay:-4.5s; }
+.profile-links a:hover,.profile-links a:focus-visible { border-color:#5de4dd; transform:translateY(-3px); box-shadow:0 10px 30px #0004,0 0 20px #5de4dd16; }
+.profile-links a:focus-visible { outline:2px solid #b6f9f4; outline-offset:4px; }
+.profile-emblem { display:grid; place-items:center; width:42px; height:42px; margin-bottom:5px; border:1px solid #5de4dd80; border-radius:12px; color:#8bf6ed; font:700 18px ui-monospace,monospace; background:#17506966; box-shadow:inset 0 0 14px #5de4dd15,0 0 14px #5de4dd12; }
+.profile-links .profile-user { font:400 11px/1.5 ui-monospace,monospace; color:#b8ccdf; overflow-wrap:anywhere; }
+@keyframes profile-signal { 0%,100% { transform:translateX(-100%); opacity:0; } 20%,80% { opacity:1; } 90% { transform:translateX(285%); opacity:0; } }
+@media(prefers-reduced-motion:reduce) { .profile-links a::after { animation:none; transform:translateX(80%); opacity:.7; } .profile-links a { transition:none; } .profile-links a:hover { transform:none; } }
 .profile-links span { color:#eef4ff; font-weight:650; }
 .profile-links small { color:#a7b4c8; line-height:1.5; }
 @media(max-width:900px) { .profile-links { grid-template-columns:repeat(2,minmax(0,1fr)); } }

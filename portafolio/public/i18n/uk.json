@@ -22,7 +22,6 @@
   "Ampliar foto de Donato Aquino Barrios": "Збільшити фото Donato Aquino Barrios",
   "Analista SQL / Full Stack Developer": "Аналітик SQL / Повний стек розробник",
   "Angular": "Angular",
-  "Angular + .NET · Portafolio local": "Angular + .NET · Локальне портфоліо",
   "Angular Material · PrimeNG": "Angular Material · PrimeNG",
   "Angular · TypeScript · RxJS · Angular Material · PrimeNG · Tailwind CSS · HTML / CSS / SCSS": "Angular · TypeScript · RxJS · Angular Material · PrimeNG · Tailwind CSS · HTML / CSS / SCSS",
   "Aplicaciones web y móviles híbridas, backend e integración de datos.": "Гібридні веб- та мобільні застосунки, бекенд і інтеграція даних.",
@@ -88,7 +87,6 @@
   "Donato Aquino, inicio": "Donato Aquino, початок",
   "Donato es un asistente de IA, no la persona. Su voz es generada por IA y responde sobre información profesional aprobada.": "Donato — це помічник зі штучного інтелекту, а не людина. Його голос створений ШІ і відповідає на основі затвердженої професійної інформації.",
   "Donato · Asistente de IA": "Donato · Помічник ШІ",
-  "EN LÍNEA LOCAL": "ЛОКАЛЬНО ОНЛАЙН",
   "El proveedor de IA no pudo completar la solicitud. La información del CV sigue disponible.": "Провайдер ШІ не зміг виконати запит. Інформація резюме доступна.",
   "Enviar ↗": "Відправити ↗",
   "Escribe tu pregunta sobre mi experiencia…": "Напишіть своє запитання про мій досвід…",
@@ -231,5 +229,7 @@
   "Fuente:": "Джерело:",
   "DESARROLLADOR FULL STACK · TRABAJO REMOTO": "FULL STACK РОЗРОБНИК · ДИСТАНЦІЙНА РОБОТА",
   "Forma de onda del sonido": "Звукова хвиля",
-  "La visualización del sonido no está disponible. Puedes seguir escuchando el audio.": "Візуалізація звуку недоступна. Ви можете продовжити слухати аудіо."
+  "La visualización del sonido no está disponible. Puedes seguir escuchando el audio.": "Візуалізація звуку недоступна. Ви можете продовжити слухати аудіо.",
+  "DESARROLLO E INNOVACIÓN": "РОЗРОБКА ТА ІННОВАЦІЇ",
+  "Angular + .NET · Ingeniería de software": "Angular + .NET · Програмна інженерія"
 }
