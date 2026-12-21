@@ -61,8 +61,8 @@ export class DraggableFab implements AfterViewInit, OnDestroy {
   }
   private place(left:number,top:number) {
     const el=this.element.nativeElement,rect=el.getBoundingClientRect();
-    el.style.left=Math.max(8,Math.min(left,innerWidth-rect.width-8))+'px';
-    el.style.top=Math.max(8,Math.min(top,innerHeight-rect.height-8))+'px';
+    el.style.left=Math.max(24,Math.min(left,innerWidth-rect.width-24))+'px';
+    el.style.top=Math.max(24,Math.min(top,innerHeight-rect.height-24))+'px';
     el.style.right='auto';el.style.bottom='auto';this.positioned=true;
   }
   private save() {

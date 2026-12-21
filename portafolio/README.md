@@ -58,3 +58,9 @@ Mismos seis idiomas activos comprobados en el selector de Champions Family: Espa
 Los diccionarios locales public/i18n tienen231 entradas por idioma. Se cargan sin solicitar traducción de pago en cada visita. Texto/atributos, metadatos, controles, visor y mensajes fijos se localizan; las respuestas de IA se generan en el idioma elegido aunque la pregunta esté en otro. api/assistant-locales.json contiene los saludos y la configuración regional, derivados del mismo contenido aprobado. npm run verify:locales comprueba claves, política de detección y saludos. Las traducciones se generaron con IA y se revisaron por cobertura, marcas, hechos de muestra y diseño; no equivalen a una revisión lingüística humana completa.
 
 El robot conserva su SVG: parpadeo, boca e inclinación suave; el contorno tiene un aro cálido giratorio blanco/amarillo. El fondo usa una cuadrícula, código en movimiento, destellos suaves y una red decorativa de datos con ocho nodos, anillos y pulsos. Son elementos de presentación, no actividad ni métricas reales de un sistema. No usa videos de fondo, canvas de animación, datos privados ni servicios externos para dibujarlo. La foto profesional conserva su recurso original. Se respetan las preferencias de movimiento reducido, y el diseño mantiene texto estable y controles por encima de la escena.
+
+El icono de la pestaña utiliza la misma fotografía profesional aprobada de los perfiles, referenciada directamente desde /images/donato-aquino.jpg. No se modifica la foto ni se genera una identidad alternativa.
+
+El robot tiene32px de margen derecho inicial (o el área segura mayor del dispositivo) y el arrastre conserva al menos24px hasta los bordes, para dejar espacio al halo.
+
+La etiqueta principal destaca TRABAJO REMOTO en lugar de ubicación, con su traducción en los seis idiomas. Los hechos y documentos profesionales conservan su información original.

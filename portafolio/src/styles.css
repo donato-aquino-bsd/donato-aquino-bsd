@@ -1529,3 +1529,6 @@ html:not([lang=es]):not([lang=en]) .hero h1 { font-size:clamp(42px,8vw,90px); le
 @keyframes data-core { from { fill:#4dcaca12; } to { fill:#4dcaca38; } }
 @media(max-width:600px) { .data-neural { width:650px; right:-230px; top:130px; opacity:.3; }.neural-pulses { stroke-width:2; } }
 @media(prefers-reduced-motion:reduce) { .neural-rings,.neural-pulses path,.neural-nodes circle,.neural-core-glow { animation:none !important; } }
+
+/* Margen para que el robot y su halo no queden pegados al borde. */
+.assistant-fab { right:max(32px,env(safe-area-inset-right)); }

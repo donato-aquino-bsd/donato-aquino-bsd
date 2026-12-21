@@ -41,7 +41,7 @@ const mediaAssets: Record<string, MediaAsset> = {
         <div class="hero-art" aria-hidden="true"></div>
         <div class="hero-copy">
           <div class="eyebrow">
-            <span class="live-dot"></span> {{ t('DESARROLLADOR FULL STACK · MÉXICO') }}
+            <span class="live-dot"></span> {{ t('DESARROLLADOR FULL STACK · TRABAJO REMOTO') }}
           </div>
           <h1>{{ t('Del dato') }}<br />{{ t('al') }} <span class="gradient">{{ t('producto.') }}</span></h1>
           <p class="hero-lead">
