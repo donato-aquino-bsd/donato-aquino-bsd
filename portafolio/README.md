@@ -109,4 +109,4 @@ El filtro de cada ficha es un ejemplo ejecutable de Angular Signals y `computed`
 
 La tipografía elimina el espaciado negativo fijo de títulos; las fichas permiten desplazamiento táctil y lectura RTL. Los textos nuevos se incluyen en los seis idiomas y se comprueba su cobertura y puntuación básica. Una validación automática no equivale a revisión lingüística nativa completa.
 
-El correo aquino-92@hotmail.com y WhatsApp +52 235 103 8720 son contactos profesionales públicos autorizados. Se muestran con enlaces `mailto:` / `wa.me` y el asistente puede compartirlos desde `publicContact`; esta excepción no habilita divulgar otros datos privados, salarios o secretos.
+Los datos de contacto se configuran exclusivamente en el servidor; no se incluyen en la interfaz ni en el JSON público. El asistente puede compartir los datos autorizados cuando se lo soliciten.

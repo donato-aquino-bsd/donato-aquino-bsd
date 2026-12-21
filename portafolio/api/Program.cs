@@ -2,11 +2,21 @@ using Microsoft.AspNetCore.RateLimiting;
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 65536);
 var envFile = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "..", "..", ".env.local"));
+var privateKeys = new Dictionary<string,string> {
+    ["OPENAI_API_KEY"]="PortfolioAi:ApiKey",
+    ["PORTFOLIO_CONTACT_EMAIL"]="PortfolioContact:RecipientEmail",
+    ["PORTFOLIO_CONTACT_WHATSAPP"]="PortfolioContact:WhatsApp",
+    ["PORTFOLIO_MAIL_SENDER"]="PortfolioContact:SenderEmail",
+    ["PORTFOLIO_MAIL_CLIENT_ID"]="PortfolioContact:ClientId",
+    ["PORTFOLIO_MAIL_CLIENT_SECRET"]="PortfolioContact:ClientSecret",
+    ["PORTFOLIO_MAIL_REFRESH_TOKEN"]="PortfolioContact:RefreshToken"
+};
 if (File.Exists(envFile)) foreach (var line in File.ReadLines(envFile)) {
     var entry = line.Trim();
-    if (!entry.StartsWith("OPENAI_API_KEY=", StringComparison.Ordinal)) continue;
-    var value = entry["OPENAI_API_KEY=".Length..].Trim().Trim('"', '\'');
-    if (value.StartsWith("sk-", StringComparison.Ordinal) && value.Length > 20) builder.Configuration["PortfolioAi:ApiKey"] = value;
+    var separator=entry.IndexOf('=');
+    if(separator<1 || !privateKeys.TryGetValue(entry[..separator],out var setting)) continue;
+    var value=entry[(separator+1)..].Trim().Trim('"', '\'');
+    if(value.Length>0) builder.Configuration[setting]=value;
 }
 builder.Services.AddHttpClient("openai", client => client.Timeout = TimeSpan.FromSeconds(35));
 builder.Services.AddSingleton<PortfolioAssistant>();

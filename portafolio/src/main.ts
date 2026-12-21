@@ -278,10 +278,6 @@ const mediaAssets: Record<string, MediaAsset> = {
           {{ t('Desarrollo frontend y backend, integración de APIs, datos y automatización.') }}<br />{{ t('Disponible para conversar sobre oportunidades remotas.') }}
         </p>
         <p class="compensation-note">{{ t('Compensación a conversar según las responsabilidades y el alcance del puesto.') }}</p>
-        <div class="actions professional-contact">
-          <a class="button secondary" href="mailto:aquino-92@hotmail.com">{{ t('Escribirme por correo') }} ↗</a>
-          <a class="button secondary" href="https://wa.me/522351038720" target="_blank" rel="noopener noreferrer">{{ t('WhatsApp profesional') }} ↗</a>
-        </div>
         <div class="actions">
           <a
             class="button primary"
