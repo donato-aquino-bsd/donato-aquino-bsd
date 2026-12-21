@@ -361,7 +361,7 @@ const mediaAssets: Record<string, MediaAsset> = {
                 <div class="blue-audio-player" role="group" [attr.aria-label]="t('Reproductor de voz de Donato')">
                   <button type="button" class="audio-play" (click)="togglePlayback()" [attr.aria-label]="audioPlaying() ? t('Pausar voz') : t('Reproducir voz')">{{ audioPlaying() ? 'Ⅱ' : '▶' }}</button>
                   <span class="audio-time">{{ audioTime(audioCurrent()) }} / {{ audioTime(audioDuration()) }}</span>
-                  <input type="range" class="audio-seek" min="0" [max]="audioDuration() || 0" step="0.1" [value]="audioCurrent()" (input)="seekAudio($event)" [attr.aria-label]="t('Avance de la voz')" [attr.aria-valuetext]="audioTime(audioCurrent()) + ' ' + t('de') + ' ' + audioTime(audioDuration())" />
+                  <canvas class="audio-sound-wave" role="img" [attr.aria-label]="t('Forma de onda del sonido')"></canvas>
                   <button type="button" class="audio-mute" (click)="toggleMute()" [attr.aria-pressed]="audioMuted()" [attr.aria-label]="audioMuted() ? t('Activar sonido') : t('Silenciar voz')">{{ audioMuted() ? '◌' : '♫' }}</button>
                 </div></div></div> }
             @if (audioNotice()) { <p class="source-line" role="status">{{ t(audioNotice()) }}</p> }
@@ -404,6 +404,13 @@ class App {
   readonly audioCurrent = signal(0);
   readonly audioDuration = signal(0);
   readonly audioMuted = signal(false);
+  private audioContext?: AudioContext;
+  private analyser?: AnalyserNode;
+  private audioSource?: MediaElementAudioSourceNode;
+  private graphAudio?: HTMLAudioElement;
+  private waveFrame = 0;
+  private lastWaveFrame = 0;
+  private readonly soundSamples = new Uint8Array(512);
   private speechRequest?: AbortController;
   private chatRequest?: AbortController;
   private readonly audioCache = new Map<string, string>();
@@ -476,14 +483,14 @@ class App {
     const greeting = this.t('Hola, soy Donato, el asistente de IA del portafolio de Donato Aquino Barrios. Mi voz es generada por inteligencia artificial. Puedo contarte sobre su experiencia, habilidades y servicios. ¿En qué puedo ayudarte?');
     this.conversation.update(rows => rows.map(row => row.answerId === 'portfolio-greeting' ? {...row,text:greeting} : row));
   }
-  private resetPlayerForPreference() { this.stopAudio(); this.audioUrl.set(''); this.savePreferences(); }
+  private resetPlayerForPreference() { this.stopAudio(); this.releaseAudioGraph(); this.audioUrl.set(''); this.savePreferences(); }
   setLanguage(value:string) { this.i18n.set(value); }
   setVoice(value: string) { if (['cedar','coral'].includes(value)) { this.voice.set(value); this.resetPlayerForPreference(); } }
   setSpeechRate(value: number) { if ([0.75,1,1.25].includes(value)) { this.speechRate.set(value); this.resetPlayerForPreference(); } }
   resetPreferences() { this.i18n.set('auto'); this.voice.set('cedar'); this.speechRate.set(1); this.voiceEnabled.set(true); this.audioMuted.set(false); this.updateGreeting(); this.resetPlayerForPreference(); }
   togglePanel(panel: 'settings' | 'terms') { this.assistantPanel.update(current => current === panel ? null : panel); }
   private scrollConversation() { setTimeout(() => { const scroll = document.querySelector('.assistant-scroll'); if (scroll) scroll.scrollTop = scroll.scrollHeight; }); }
-  ngOnDestroy() { this.stopAudio(); this.chatRequest?.abort(); window.visualViewport?.removeEventListener('resize',this.syncViewport); window.removeEventListener('resize',this.syncViewport); for (const url of this.audioCache.values()) URL.revokeObjectURL(url); }
+  ngOnDestroy() { this.stopAudio(); this.releaseAudioGraph(); void this.audioContext?.close().catch(() => {}); this.chatRequest?.abort(); window.visualViewport?.removeEventListener('resize',this.syncViewport); window.removeEventListener('resize',this.syncViewport); for (const url of this.audioCache.values()) URL.revokeObjectURL(url); }
   // Guarda el disparador del modal para devolver el foco y mantiene las demostraciones separadas de los datos personales.
   openMedia(id: string, event?: Event) {
     if (!Object.hasOwn(mediaAssets, id)) return;
@@ -515,6 +522,7 @@ class App {
     this.lastTrigger = document.activeElement as HTMLElement;
     this.assistantPanel.set(null);
     this.demo.set(name);
+    this.primeAudioContext();
     if (name === "assistant" && this.voiceEnabled()) void this.playSpeech("portfolio-greeting");
     document.body.style.overflow = "hidden";
     setTimeout(() =>
@@ -525,6 +533,8 @@ class App {
     this.stopAudio();
     this.assistantPanel.set(null);
     this.chatRequest?.abort();
+    this.releaseAudioGraph();
+    void this.audioContext?.suspend().catch(() => {});
     this.demo.set(null);
     document.body.style.overflow = "";
     setTimeout(() => {
@@ -557,26 +567,85 @@ class App {
       first?.focus();
     }
   }
+  private primeAudioContext() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const Constructor = window.AudioContext || (window as unknown as {webkitAudioContext?: typeof AudioContext}).webkitAudioContext;
+    if (!Constructor) return;
+    try {
+      if (!this.audioContext || this.audioContext.state === 'closed') this.audioContext = new Constructor();
+      void this.audioContext.resume().then(() => {
+        const audio = document.querySelector<HTMLAudioElement>('#assistant-audio');
+        if (audio && this.demo()) { this.connectAudioGraph(audio); if (!audio.paused) this.startSoundWave(); }
+      }).catch(() => {});
+    } catch { /* Native audio playback remains available if Web Audio is unsupported. */ }
+  }
+  private prepareAudioGraph(audio: HTMLAudioElement) {
+    this.primeAudioContext();
+    if (this.audioContext?.state === 'running') this.connectAudioGraph(audio);
+  }
+  private connectAudioGraph(audio: HTMLAudioElement) {
+    if (!this.audioContext || this.audioContext.state !== 'running' || this.graphAudio === audio) return;
+    try {
+      this.releaseAudioGraph();
+      const analyser = this.audioContext.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.75;
+      const source = this.audioContext.createMediaElementSource(audio);
+      source.connect(analyser); analyser.connect(this.audioContext.destination);
+      this.audioSource = source; this.analyser = analyser; this.graphAudio = audio;
+    } catch { this.audioNotice.set(this.t('La visualización del sonido no está disponible. Puedes seguir escuchando el audio.')); }
+  }
+  private releaseAudioGraph() {
+    this.stopSoundWave(); this.audioSource?.disconnect(); this.analyser?.disconnect();
+    this.audioSource=undefined; this.analyser=undefined; this.graphAudio=undefined;
+  }
+  private startSoundWave() {
+    if (this.waveFrame || !this.demo()) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.drawSoundWave(false); return; }
+    const draw = (time:number) => {
+      if (!this.demo() || !this.audioPlaying()) { this.waveFrame=0; this.drawSoundWave(false); return; }
+      if (time-this.lastWaveFrame>=50) { this.lastWaveFrame=time; this.drawSoundWave(true); }
+      this.waveFrame=requestAnimationFrame(draw);
+    };
+    this.waveFrame=requestAnimationFrame(draw);
+  }
+  private stopSoundWave() { if (this.waveFrame) cancelAnimationFrame(this.waveFrame); this.waveFrame=0; this.drawSoundWave(false); }
+  private drawSoundWave(live:boolean) {
+    const canvas=document.querySelector<HTMLCanvasElement>('.audio-sound-wave');
+    if (!canvas) return;
+    const rect=canvas.getBoundingClientRect(),width=Math.max(1,rect.width),height=Math.max(1,rect.height),ratio=Math.min(devicePixelRatio||1,2);
+    if (canvas.width!==Math.ceil(width*ratio)||canvas.height!==Math.ceil(height*ratio)) { canvas.width=Math.ceil(width*ratio); canvas.height=Math.ceil(height*ratio); }
+    const context=canvas.getContext('2d'); if (!context) return;
+    context.setTransform(ratio,0,0,ratio,0,0); context.clearRect(0,0,width,height);
+    this.soundSamples.fill(128);
+    if (live && this.analyser && this.audioContext?.state==='running') this.analyser.getByteTimeDomainData(this.soundSamples);
+    const bars=Math.max(10,Math.min(44,Math.floor(width/4))),step=Math.floor(this.soundSamples.length/bars);
+    const gradient=context.createLinearGradient(0,0,width,0);gradient.addColorStop(0,'#83a7ff');gradient.addColorStop(.5,'#e2fbff');gradient.addColorStop(1,'#73dded');
+    context.strokeStyle=gradient; context.lineWidth=2;context.lineCap='round';context.globalAlpha=live?1:.4;
+    for(let index=0;index<bars;index++) {
+      let peak=0;for(let sample=index*step;sample<(index+1)*step;sample++)peak=Math.max(peak,Math.abs(this.soundSamples[sample]-128));
+      const amplitude=Math.max(1,Math.min(1,peak/90)*(height/2-2)),x=(index+.5)*width/bars;
+      context.beginPath();context.moveTo(x,height/2-amplitude);context.lineTo(x,height/2+amplitude);context.stroke();
+    }
+  }
   updateAudioState(event: Event) {
     const audio = event.target as HTMLAudioElement;
     this.audioPlaying.set(!audio.paused && !audio.ended);
     this.audioCurrent.set(audio.currentTime || 0);
     this.audioDuration.set(Number.isFinite(audio.duration) ? audio.duration : 0);
+    if (!audio.paused && !audio.ended) this.startSoundWave();
+    else this.stopSoundWave();
   }
   audioTime(value: number) {
     const seconds = Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
     return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   }
   togglePlayback() {
+    this.primeAudioContext();
     const audio = document.querySelector<HTMLAudioElement>('#assistant-audio');
     if (!audio) return;
     if (audio.paused) void audio.play().catch(() => this.audioNotice.set('No se pudo reproducir el audio. Prueba Escuchar respuesta.'));
-    else audio.pause();
-  }
-  seekAudio(event: Event) {
-    const audio = document.querySelector<HTMLAudioElement>('#assistant-audio');
-    const value = Number((event.target as HTMLInputElement).value);
-    if (audio && Number.isFinite(audio.duration) && Number.isFinite(value)) audio.currentTime = Math.max(0, Math.min(value, audio.duration));
+    else { audio.pause(); this.audioPlaying.set(false); }
   }
   toggleMute() {
     const audio = document.querySelector<HTMLAudioElement>('#assistant-audio');
@@ -588,6 +657,8 @@ class App {
     if (!this.voiceEnabled()) this.stopAudio();
   }
   stopAudio() {
+    this.audioPlaying.set(false);
+    this.stopSoundWave();
     this.speechRequest?.abort();
     document.querySelector<HTMLAudioElement>('#assistant-audio')?.pause();
     this.speechBusy.set(false);
@@ -624,7 +695,7 @@ class App {
       setTimeout(() => {
         if (controller.signal.aborted || !this.demo()) return;
         const audio = document.querySelector<HTMLAudioElement>('#assistant-audio');
-        if (audio) { audio.currentTime = 0; void audio.play().catch(() => this.audioNotice.set('Pulsa reproducir en el audio para escuchar.')); }
+        if (audio) { this.prepareAudioGraph(audio); audio.currentTime = 0; void audio.play().catch(() => this.audioNotice.set('Pulsa reproducir en el audio para escuchar.')); }
       });
     } catch (error) {
       if (!controller.signal.aborted) this.audioNotice.set(error instanceof Error ? error.message : 'La voz no está disponible. La respuesta escrita sigue aquí.');

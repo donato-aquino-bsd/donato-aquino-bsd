@@ -19,10 +19,10 @@ La clave propia se lee desde OPENAI_API_KEY en el archivo .env.local de la raíz
 
 Botón flotante con cara de robot, diálogo tecnológico azul/violeta/cian, consulta abierta sobre experiencia y reproductor azul semitransparente. Al abrir, intenta reproducir un saludo que identifica al asistente y la voz como IA. Si el navegador exige interacción adicional, se muestra el botón de reproducción. Controles accesibles: reproducir/pausar, avance por teclado/táctil, tiempo, silenciar, detener, desactivar voz y escuchar cada respuesta. Cerrar detiene audio y cancela solicitudes en curso.
 
-- Configuración independiente: api/appsettings.json, sección PortfolioAi. Comparte la configuración de proveedor/modelo/voz de la integración existente de Leopard sin modificar la otra aplicación ni utilizar sus datos privados.
+- Configuración independiente: api/appsettings.json, sección PortfolioAi. Comparte la configuración de proveedor/modelo/voz de la integración existente del asistente existente sin modificar la otra aplicación ni utilizar sus datos privados.
 - Conocimiento: api/professional-knowledge.json, sólo hechos profesionales aprobados. No se lee la carpeta privada ni se envían los CV completos con datos de contacto al modelo. Actualizar ese archivo al cambiar los hechos verificados.
 - Texto: Responses API, gpt-4.1-mini, store=false, máximo400 tokens de salida. Contexto de seis mensajes del mismo panel; sin base persistente ni historial entre contactos.
-- Voz heredada de Leopard: gpt-4o-mini-tts, cedar, voz cálida y pronunciación según el idioma elegido. Los modelos y voz se pueden cambiar en configuración del servidor.
+- Voz heredada del asistente existente: gpt-4o-mini-tts, cedar, voz cálida y pronunciación según el idioma elegido. Los modelos y voz se pueden cambiar en configuración del servidor.
 - Límites globales del proceso:30 consultas y40 solicitudes de voz por hora, sin cola automática. No equivalen a un límite monetario; los reinicios reinician estas ventanas. Definir un límite de gasto en el proyecto/clave de OpenAI antes de la publicación pública.
 - La API acepta sólo IDs de respuestas emitidas para generar audio, no texto arbitrario de visitantes. Caché de respuestas temporal (20min, máximo100) y saludo de voz en RAM; no guarda archivos de audio, transcripciones ni conversaciones en disco. Cada navegador conserva como máximo cuatro audios en memoria hasta cerrar/recargar.
 - Si hay errores de proveedor, permisos o límite, muestra un aviso concreto y conserva el acceso al CV. No simula respuestas ni reproduce voces locales como si fueran del proveedor.
@@ -53,9 +53,9 @@ El botón se mueve con gestos de puntero/táctiles y mouse, sin confundir arrast
 
 ## Idiomas y presentación animada
 
-Mismos seis idiomas activos comprobados en el selector de Champions Family: Español, English, Português, العربية, Українська y Русский. Automático aparece primero y toma el primer idioma compatible de navigator.languages, sin consultar ubicación ni IP; si no hay uno compatible, usa español. La elección manual se recuerda en el navegador y se comparte entre la página y el asistente. El árabe activa dirección RTL. Los PDF conservan sus idiomas reales Español/English; no se presentan como traducciones adicionales.
+Seis idiomas disponibles en el selector: Español, English, Português, العربية, Українська y Русский. Automático aparece primero y toma el primer idioma compatible de navigator.languages, sin consultar ubicación ni IP; si no hay uno compatible, usa español. La elección manual se recuerda en el navegador y se comparte entre la página y el asistente. El árabe activa dirección RTL. Los PDF conservan sus idiomas reales Español/English; no se presentan como traducciones adicionales.
 
-Los diccionarios locales public/i18n tienen231 entradas por idioma. Se cargan sin solicitar traducción de pago en cada visita. Texto/atributos, metadatos, controles, visor y mensajes fijos se localizan; las respuestas de IA se generan en el idioma elegido aunque la pregunta esté en otro. api/assistant-locales.json contiene los saludos y la configuración regional, derivados del mismo contenido aprobado. npm run verify:locales comprueba claves, política de detección y saludos. Las traducciones se generaron con IA y se revisaron por cobertura, marcas, hechos de muestra y diseño; no equivalen a una revisión lingüística humana completa.
+Los diccionarios locales public/i18n tienen233 entradas por idioma. Se cargan sin solicitar traducción de pago en cada visita. Texto/atributos, metadatos, controles, visor y mensajes fijos se localizan; las respuestas de IA se generan en el idioma elegido aunque la pregunta esté en otro. api/assistant-locales.json contiene los saludos y la configuración regional, derivados del mismo contenido aprobado. npm run verify:locales comprueba claves, política de detección y saludos. Las traducciones se generaron con IA y se revisaron por cobertura, marcas, hechos de muestra y diseño; no equivalen a una revisión lingüística humana completa.
 
 El robot conserva su SVG: parpadeo, boca e inclinación suave; el contorno tiene un aro cálido giratorio blanco/amarillo. El fondo usa una cuadrícula, código en movimiento, destellos suaves y una red decorativa de datos con ocho nodos, anillos y pulsos. Son elementos de presentación, no actividad ni métricas reales de un sistema. No usa videos de fondo, canvas de animación, datos privados ni servicios externos para dibujarlo. La foto profesional conserva su recurso original. Se respetan las preferencias de movimiento reducido, y el diseño mantiene texto estable y controles por encima de la escena.
 
@@ -64,3 +64,26 @@ El icono de la pestaña utiliza la misma fotografía profesional aprobada de los
 El robot tiene32px de margen derecho inicial (o el área segura mayor del dispositivo) y el arrastre conserva al menos24px hasta los bordes, para dejar espacio al halo.
 
 La etiqueta principal destaca TRABAJO REMOTO en lugar de ubicación, con su traducción en los seis idiomas. Los hechos y documentos profesionales conservan su información original.
+
+La ventana del asistente y los mensajes muestran luces de contorno en órbita: tres acentos cian/violeta/blanco cálido en el panel y trazos más suaves en los mensajes. El efecto no captura eventos, no cambia el tamaño ni cubre el texto, y respeta movimiento reducido.
+
+El reproductor sustituye la barra de avance por una forma de onda real calculada localmente con Web Audio API/AnalyserNode y dibujada en Canvas. Se toma la amplitud de las muestras del mismo audio que se está reproduciendo, hasta20 dibujos por segundo; al pausar/detener se muestra una línea tranquila. Conserva tiempo, reproducción y silencio. El contexto de audio se inicia con la interacción, se suspende al cerrar y se libera al destruir la vista. No se envían muestras a servicios externos; con movimiento reducido se usa una vista estática.
+
+El recuadro de audio comparte el gradiente azul verdoso y borde cian del botón Explorar proyectos. La onda reemplaza la línea de avance en el espacio entre tiempo y silencio.
+
+## Tecnología utilizada
+
+| Parte | Tecnología real |
+| --- | --- |
+| Aplicación e interacción | Angular22, TypeScript6, Angular Signals, formularios Angular y HTML |
+| Diseño y efectos | CSS propio, media queries, gradientes, máscaras, propiedades CSS registradas y keyframes |
+| Robot y escena de datos | SVG; eventos Pointer Events, captura de puntero y controles de teclado |
+| Audio y ondas reales | HTMLAudioElement, Web Audio API, MediaElementAudioSourceNode, AnalyserNode, Canvas2D y requestAnimationFrame limitado a20fps |
+| Asistente | C# y ASP.NET Core/.NET10, HttpClient y límites de solicitudes |
+| Modelos configurados | OpenAI Responses API con gpt-4.1-mini; Speech API con gpt-4o-mini-tts y voz Cedar predeterminada |
+| Conocimiento e idiomas | JSON, servicio de internacionalización propio, navigator.languages y preferencias del navegador |
+| Documentos | PDF.js6.4.299, Canvas y visor modal propio |
+| Desarrollo y compilación | Visual Studio Code, Codex, Node.js22 y npm/Angular CLI |
+| Control y recuperación | Git, GitHub, Drive privado, ZIP con manifiesto y verificación de hashes; Python para empaquetado |
+
+Las herramientas que aparecen como habilidades del profesional son parte del CV; esta tabla describe específicamente la implementación del portafolio. Las ondas se calculan en el navegador a partir del audio ya recibido, sin llamadas adicionales al proveedor de IA.
