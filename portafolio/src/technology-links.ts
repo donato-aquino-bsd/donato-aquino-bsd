@@ -1,5 +1,9 @@
 // Centralizo las referencias para mantener los enlaces consistentes.
 export const technologyLinks:Record<string,string> = {
+  'Gmail':'https://support.google.com/mail/',
+  'Outlook':'https://support.microsoft.com/outlook',
+  'Microsoft Graph':'https://learn.microsoft.com/en-us/graph/api/user-sendmail',
+  'MailKit':'https://github.com/jstedfast/MailKit',
   'AngularJS':'https://docs.angularjs.org/guide',
   'Angular 11+':'https://angular.dev/reference/versions',
   '.NET 2.0':'https://dotnet.microsoft.com/en-us/download/dotnet/2.0',

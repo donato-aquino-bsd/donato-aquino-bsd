@@ -247,6 +247,41 @@
           "url": "https://github.com/donato-aquino-bsd/donato-aquino-bsd/blob/main/portafolio/src/main.ts"
         }
       ]
+    },
+    {
+      "id": "email",
+      "name": "Correo e integraciones",
+      "icon": "✉",
+      "concept": "El correo transaccional envía avisos y consultas desde una aplicación mediante un servidor SMTP o una API de correo autorizada.",
+      "applied": "Desarrollo de componentes de correo y notificaciones, plantillas HTML/CSS, configuración de remitentes, manejo de errores y estados de envío. Integración con Gmail mediante SMTP y con Microsoft mediante API como opciones del formulario profesional.",
+      "examples": [
+        "Mensajes estructurados con datos de la consulta, tecnologías de interés, Reply-To y adjuntos; configuración sensible únicamente en el servidor.",
+        "Confirmación después de la aceptación del proveedor, prevención de reenvíos duplicados y tratamiento de resultados inciertos sin prometer recepción o lectura."
+      ],
+      "stack": [
+        "Gmail",
+        "Outlook",
+        "SMTP",
+        "Microsoft Graph",
+        "MailKit",
+        "HTML / CSS"
+      ],
+      "sources": [
+        {
+          "label": "Contraseñas de aplicación · Google",
+          "url": "https://support.google.com/accounts/answer/185833"
+        },
+        {
+          "label": "Envío de correo · Microsoft Graph",
+          "url": "https://learn.microsoft.com/en-us/graph/api/user-sendmail"
+        }
+      ],
+      "code": [
+        {
+          "label": "Integración de correo del portafolio",
+          "url": "https://github.com/donato-aquino-bsd/donato-aquino-bsd/blob/main/portafolio/api/PortfolioContact.cs"
+        }
+      ]
     }
   ],
   "cases": [
@@ -429,6 +464,32 @@
       ],
       "sources": [],
       "code": []
+    },
+    {
+      "id": "contact",
+      "name": "Contacto y notificaciones",
+      "icon": "✉",
+      "concept": "Recibir consultas y propuestas de forma guiada y organizarlas para dar seguimiento.",
+      "applied": "Formulario interactivo con selección de tecnologías, campos opcionales, adjuntos y revisión de la consulta; correo de notificación con diseño HTML/CSS y respuesta dirigida a quien escribió.",
+      "examples": [
+        "Validación en navegador y servidor, límites de archivos y selección opcional de servicios.",
+        "Remitente y destino configurados de forma privada; el formulario informa si el proveedor de correo todavía no está habilitado."
+      ],
+      "stack": [
+        "Angular",
+        "C# / .NET",
+        "Gmail",
+        "MailKit",
+        "SMTP",
+        "HTML / CSS"
+      ],
+      "sources": [],
+      "code": [
+        {
+          "label": "Formulario de contacto",
+          "url": "https://github.com/donato-aquino-bsd/donato-aquino-bsd/blob/main/portafolio/src/contact-form.ts"
+        }
+      ]
     }
   ]
 }

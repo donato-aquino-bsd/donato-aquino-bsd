@@ -10,6 +10,8 @@ var privateKeys = new Dictionary<string,string> {
     ["PORTFOLIO_MAIL_CLIENT_ID"]="PortfolioContact:ClientId",
     ["PORTFOLIO_MAIL_CLIENT_SECRET"]="PortfolioContact:ClientSecret",
     ["PORTFOLIO_MAIL_REFRESH_TOKEN"]="PortfolioContact:RefreshToken"
+    ,["PORTFOLIO_MAIL_USER"]="PortfolioContact:SmtpUser"
+    ,["PORTFOLIO_MAIL_PASSWORD"]="PortfolioContact:SmtpPassword"
 };
 if (File.Exists(envFile)) foreach (var line in File.ReadLines(envFile)) {
     var entry = line.Trim();
@@ -20,10 +22,14 @@ if (File.Exists(envFile)) foreach (var line in File.ReadLines(envFile)) {
 }
 builder.Services.AddHttpClient("openai", client => client.Timeout = TimeSpan.FromSeconds(35));
 builder.Services.AddSingleton<PortfolioAssistant>();
+builder.Services.AddSingleton<PortfolioContact>();
+builder.Services.AddHttpClient("contact",client=>client.Timeout=TimeSpan.FromSeconds(25));
+builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(options=>{options.MultipartBodyLengthLimit=PortfolioContact.FileLimit;options.ValueLengthLimit=6500;options.ValueCountLimit=40;});
 builder.Services.AddRateLimiter(options => {
     options.RejectionStatusCode = 429;
     options.AddFixedWindowLimiter("chat", policy => { policy.PermitLimit = 30; policy.Window = TimeSpan.FromHours(1); policy.QueueLimit = 0; });
     options.AddFixedWindowLimiter("speech", policy => { policy.PermitLimit = 40; policy.Window = TimeSpan.FromHours(1); policy.QueueLimit = 0; });
+    options.AddFixedWindowLimiter("contact", policy=>{policy.PermitLimit=6;policy.Window=TimeSpan.FromMinutes(10);policy.QueueLimit=0;});
 });
 var app = builder.Build();
 app.Use(async (context, next) => {
@@ -33,6 +39,18 @@ app.Use(async (context, next) => {
 });
 app.UseRateLimiter();
 app.MapGet("/api/health", (PortfolioAssistant assistant) => Results.Ok(new { status = "ready", aiConfigured = assistant.IsConfigured, persistentDatabase = false }));
+app.MapGet("/api/contact/options",(PortfolioContact contact)=>Results.Ok(new{ready=contact.Ready,maxFiles=PortfolioContact.FileCount,maxFileBytes=PortfolioContact.FileLimit}));
+app.MapPost("/api/contact",async(HttpRequest request,PortfolioContact contact,IConfiguration config,CancellationToken ct)=>{
+    var origin=request.Headers.Origin.ToString();
+    var allowed=config.GetSection("PortfolioContact:AllowedOrigins").Get<string[]>()??[];
+    if(!allowed.Contains(origin,StringComparer.OrdinalIgnoreCase))return Results.Json(new{error="origin_not_allowed"},statusCode:403);
+    if(!request.HasFormContentType)return Results.Json(new{error="invalid_fields"},statusCode:415);
+    var size=request.HttpContext.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>();
+    if(size is {IsReadOnly:false})size.MaxRequestBodySize=PortfolioContact.RequestLimit;
+    try{return Results.Ok(await contact.Submit(await request.ReadFormAsync(ct),ct));}
+    catch(ContactError error){return Results.Json(new{error=error.Code},statusCode:error.Status);}
+    catch(Exception error)when(error is InvalidDataException or BadHttpRequestException){return Results.Json(new{error="file_size"},statusCode:400);}
+}).RequireRateLimiting("contact");
 app.MapGet("/api/assistant/greeting", (PortfolioAssistant assistant) => Results.Ok(assistant.Greeting()));
 app.MapPost("/api/assistant/chat", async (ChatRequest input, PortfolioAssistant assistant, CancellationToken ct) => {
     if (string.IsNullOrWhiteSpace(input.Question) || input.Question.Length > 500 || input.History?.Length > 6 || !PortfolioAssistant.SupportsLocale(input.Locale)

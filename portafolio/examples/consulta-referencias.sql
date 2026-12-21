@@ -19,6 +19,7 @@ VALUES
     (N'etl', N'Tecnología', N'ETL / SSIS'),
     (N'azure', N'Tecnología', N'Microsoft Azure / Cloud'),
     (N'ai', N'Tecnología', N'Inteligencia artificial aplicada'),
+    (N'email', N'Tecnología', N'Correo e integraciones'),
     (N'commerce', N'Experiencia', N'Comercio electrónico'),
     (N'learning', N'Experiencia', N'Capacitación y gestión'),
     (N'automation', N'Experiencia', N'Automatización de procesos'),
@@ -26,7 +27,8 @@ VALUES
     (N'portfolio', N'Experiencia', N'Asistente y experiencia interactiva'),
     (N'hybrid', N'Experiencia', N'Desarrollo web y móvil híbrido'),
     (N'documents', N'Experiencia', N'Catálogos y documentos interactivos'),
-    (N'recovery', N'Experiencia', N'Sincronización y recuperación de datos');
+    (N'recovery', N'Experiencia', N'Sincronización y recuperación de datos'),
+    (N'contact', N'Experiencia', N'Contacto y notificaciones');
 
 -- Devuelvo únicamente las columnas necesarias y con un orden estable.
 SELECT Id, Tipo, Nombre
