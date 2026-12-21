@@ -91,7 +91,7 @@ Mi enfoque es convertir requisitos en soluciones claras, mantenibles y verificab
 
 ## Portafolio y presentaciones
 
-[Portafolio profesional · código y documentación](portafolio/README.md), con información profesional verificada, visor de CV/foto y el asistente Donato con texto y voz generados por IA. Disponible localmente para revisión; todavía no se ha publicado una URL ni contratado un dominio.
+[Portafolio profesional · código y documentación](https://github.com/donato-aquino-bsd/portafolio-donato), con experiencia, ejemplos interactivos, currículum bilingüe y asistente profesional.
 
 [Full Stack](presentaciones/full-stack.md) · [Angular Senior](presentaciones/angular-senior.md) · [SQL / Data Warehouse](presentaciones/sql-data-warehouse.md) · [Preparación de entrevistas](docs/preparacion-entrevistas.md).
 

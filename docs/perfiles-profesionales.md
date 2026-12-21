@@ -23,3 +23,7 @@ Los cuatro primeros enlaces conducen a mis perfiles individuales. Los demás son
 ## Presentación por especialidad
 
 [Full Stack](../presentaciones/full-stack.md) · [Angular Senior](../presentaciones/angular-senior.md) · [SQL / Data Warehouse](../presentaciones/sql-data-warehouse.md).
+
+## Portafolio profesional
+
+[Código y documentación del portafolio](https://github.com/donato-aquino-bsd/portafolio-donato).

@@ -12,3 +12,6 @@ respaldos/
 **/.env
 **/.env.*
 !**/.env.example
+
+# Copia histórica: el portafolio tiene repositorio independiente.
+/portafolio/
