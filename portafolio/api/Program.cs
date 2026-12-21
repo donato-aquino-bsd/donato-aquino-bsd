@@ -12,8 +12,10 @@ var privateKeys = new Dictionary<string,string> {
     ["PORTFOLIO_MAIL_REFRESH_TOKEN"]="PortfolioContact:RefreshToken"
     ,["PORTFOLIO_MAIL_USER"]="PortfolioContact:SmtpUser"
     ,["PORTFOLIO_MAIL_PASSWORD"]="PortfolioContact:SmtpPassword"
+    ,["PORTFOLIO_MAIL_ENABLED"]="PortfolioContact:Enabled"
 };
-if (File.Exists(envFile)) foreach (var line in File.ReadLines(envFile)) {
+foreach(var privateFile in new[]{envFile,Path.Combine(Path.GetDirectoryName(envFile)!,".env.mail.local")})
+if (File.Exists(privateFile)) foreach (var line in File.ReadLines(privateFile)) {
     var entry = line.Trim();
     var separator=entry.IndexOf('=');
     if(separator<1 || !privateKeys.TryGetValue(entry[..separator],out var setting)) continue;
@@ -39,7 +41,15 @@ app.Use(async (context, next) => {
 });
 app.UseRateLimiter();
 app.MapGet("/api/health", (PortfolioAssistant assistant) => Results.Ok(new { status = "ready", aiConfigured = assistant.IsConfigured, persistentDatabase = false }));
-app.MapGet("/api/contact/options",(PortfolioContact contact)=>Results.Ok(new{ready=contact.Ready,maxFiles=PortfolioContact.FileCount,maxFileBytes=PortfolioContact.FileLimit}));
+app.MapGet("/api/contact/options",(PortfolioContact contact)=>Results.Ok(new{ready=contact.Ready,whatsAppReady=contact.WhatsAppReady,maxFiles=PortfolioContact.FileCount,maxFileBytes=PortfolioContact.FileLimit}));
+app.MapPost("/api/contact/whatsapp",async(HttpRequest request,PortfolioContact contact,IConfiguration config,CancellationToken ct)=>{
+    var allowed=config.GetSection("PortfolioContact:AllowedOrigins").Get<string[]>()??[];
+    if(!allowed.Contains(request.Headers.Origin.ToString(),StringComparer.OrdinalIgnoreCase))return Results.Json(new{error="origin_not_allowed"},statusCode:403);
+    if(!request.HasFormContentType)return Results.Json(new{error="invalid_fields"},statusCode:415);
+    try{return Results.Ok(contact.PrepareWhatsApp(await request.ReadFormAsync(ct)));}
+    catch(ContactError error){return Results.Json(new{error=error.Code},statusCode:error.Status);}
+    catch(Exception error)when(error is InvalidDataException or BadHttpRequestException){return Results.Json(new{error="invalid_fields"},statusCode:400);}
+}).RequireRateLimiting("contact");
 app.MapPost("/api/contact",async(HttpRequest request,PortfolioContact contact,IConfiguration config,CancellationToken ct)=>{
     var origin=request.Headers.Origin.ToString();
     var allowed=config.GetSection("PortfolioContact:AllowedOrigins").Get<string[]>()??[];

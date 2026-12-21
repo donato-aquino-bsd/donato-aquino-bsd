@@ -20,9 +20,32 @@ sealed class PortfolioContact(IConfiguration config, IHttpClientFactory clients)
     private DateTimeOffset tokenExpiry;
     private string? rotatedRefreshToken;
     private bool IsSmtp => !string.Equals(config["PortfolioContact:Transport"],"microsoft",StringComparison.OrdinalIgnoreCase);
-    public bool Ready => (IsSmtp?new[]{"RecipientEmail","SenderEmail","SmtpUser","SmtpPassword"}:new[]{"RecipientEmail","SenderEmail","ClientId","RefreshToken"}).All(key=>!string.IsNullOrWhiteSpace(config["PortfolioContact:"+key]));
+    public bool Ready => config.GetValue<bool>("PortfolioContact:Enabled") && (IsSmtp?new[]{"RecipientEmail","SenderEmail","SmtpUser","SmtpPassword"}:new[]{"RecipientEmail","SenderEmail","ClientId","RefreshToken"}).All(key=>!string.IsNullOrWhiteSpace(config["PortfolioContact:"+key]));
     public static readonly string[] Topics=["question","proposal","opportunity","collaboration"];
     public static readonly string[] Tools=["angular","dotnet","sql","teradata","azure","ai","automation","other"];
+
+    public bool WhatsAppReady => System.Text.RegularExpressions.Regex.IsMatch(Phone(), @"^[1-9]\d{7,14}$");
+    private string Phone() => new((config["PortfolioContact:WhatsApp"]??"").Where(char.IsAsciiDigit).ToArray());
+
+    // El destinatario se resuelve sólo al elegir este canal; nunca se incorpora al catálogo público.
+    public object PrepareWhatsApp(IFormCollection form)
+    {
+        var name=Field(form,"name",100);var email=Field(form,"email",254);
+        var message=Field(form,"message",6000);var topic=Field(form,"topic",30);
+        var company=Field(form,"company",150);var scope=Field(form,"scope",200);
+        var selected=form["tools"].Select(x=>x??"").Distinct().ToArray();
+        if(name.Length<2||message.Length<20||!Topics.Contains(topic)||selected.Any(x=>!Tools.Contains(x))
+            ||form["consent"]!="true"||!string.IsNullOrWhiteSpace(form["website"])
+            ||!MailAddress.TryCreate(email,out var address)||address.Address!=email||email.Contains('\r')||email.Contains('\n'))
+            throw new ContactError("invalid_fields",400);
+        if(!WhatsAppReady)throw new ContactError("not_configured",503);
+        var text=$"Hola Donato, soy {name}.\nMe interesa: {Topic(topic)}.\n";
+        if(company.Length>0)text+=$"Organización: {company}\n";
+        if(selected.Length>0)text+=$"Tecnologías: {string.Join(", ",selected.Select(ToolLabel))}\n";
+        if(scope.Length>0)text+=$"Alcance o plazo: {scope}\n";
+        text+=$"Correo de contacto: {email}\n\n{message}";
+        return new{url="https://wa.me/"+Phone()+"?text="+Uri.EscapeDataString(text)};
+    }
 
     public async Task<object> Submit(IFormCollection form,CancellationToken ct)
     {
@@ -63,13 +86,13 @@ sealed class PortfolioContact(IConfiguration config, IHttpClientFactory clients)
             {
                 using var smtp=new MailKit.Net.Smtp.SmtpClient{Timeout=25_000};
                 await smtp.ConnectAsync(config["PortfolioContact:SmtpHost"]??"smtp.gmail.com",587,MailKit.Security.SecureSocketOptions.StartTls,ct);
-                await smtp.AuthenticateAsync(config["PortfolioContact:SmtpUser"]!,config["PortfolioContact:SmtpPassword"]!,ct);
+                await smtp.AuthenticateAsync(new MailKit.Security.SaslMechanismPlain(config["PortfolioContact:SmtpUser"]!,config["PortfolioContact:SmtpPassword"]!.Replace(" ","")),ct);
                 using var mime=new MimeKit.MimeMessage();
                 mime.From.Add(new MimeKit.MailboxAddress("Donato Aquino · Portafolio",config["PortfolioContact:SenderEmail"]!));
                 mime.To.Add(MimeKit.MailboxAddress.Parse(config["PortfolioContact:RecipientEmail"]!));
                 mime.ReplyTo.Add(new MimeKit.MailboxAddress(name,email));
                 mime.Subject="Portafolio · "+Topic(topic)+" · "+id.ToString("N")[..8];
-                var body=new MimeKit.BodyBuilder{HtmlBody=html,TextBody=$"{Topic(topic)}\nNombre: {name}\nResponder a: {email}\nOrganización: {company}\nTecnologías: {string.Join(", ",selected)}\nAlcance / plazo: {scope}\n\n{message}\n\nReferencia: {id}"};
+                var body=new MimeKit.BodyBuilder{HtmlBody=html,TextBody=$"{Topic(topic)}\nNombre: {name}\nResponder a: {email}\nOrganización: {company}\nTecnologías: {string.Join(", ",selected.Select(ToolLabel))}\nAlcance / plazo: {scope}\n\n{message}\n\nReferencia: {id}"};
                 foreach(var file in files)body.Attachments.Add(file.Name,file.Bytes,MimeKit.ContentType.Parse(file.Type));
                 mime.Body=body.ToMessageBody();
                 sending=true;await smtp.SendAsync(mime,ct);receipt.State="accepted";
@@ -158,6 +181,7 @@ sealed class PortfolioContact(IConfiguration config, IHttpClientFactory clients)
     }
     private static string Mime(string extension)=>extension switch{".pdf"=>"application/pdf",".png"=>"image/png",".jpg" or ".jpeg"=>"image/jpeg",".docx"=>"application/vnd.openxmlformats-officedocument.wordprocessingml.document",_=>"text/plain"};
     private static string Topic(string topic)=>topic switch{"proposal"=>"Propuesta de proyecto","opportunity"=>"Oportunidad profesional","collaboration"=>"Colaboración",_=>"Consulta profesional"};
+    private static string ToolLabel(string tool)=>tool switch{"angular"=>"Angular / Frontend","dotnet"=>".NET / MVC","sql"=>"SQL Server","teradata"=>"Teradata / Data Warehouse","azure"=>"Azure / Cloud","ai"=>"Inteligencia artificial","automation"=>"Automatización",_=>"Otro"};
     private static string E(string value)=>WebUtility.HtmlEncode(value);
     private static string BuildHtml(string name,string email,string topic,string company,string scope,string[] tools,string message,string[] files,Guid id)
     {
@@ -166,7 +190,7 @@ sealed class PortfolioContact(IConfiguration config, IHttpClientFactory clients)
             "<body style='margin:0;background:#081321;color:#eaf4ff;font-family:Arial,sans-serif;line-height:1.7'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr><td style='padding:24px 12px'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='max-width:680px;margin:auto;border:1px solid #365970;border-radius:16px;background:#112338'>"+
             "<tr><td style='padding:28px;background:#173e54;border-bottom:2px solid #5de4dd'><p style='font-size:11px;letter-spacing:2px;color:#86e7df;margin:0'>DONATO AQUINO BARRIOS · PORTAFOLIO</p>"+
             $"<h1 style='font-size:25px;line-height:1.4;margin:12px 0 0'>{E(Topic(topic))}</h1></td></tr><tr><td style='padding:24px'><table width='100%' cellpadding='0' cellspacing='0' style='font-size:14px;border-collapse:collapse'>"+
-            Row("Nombre",name)+Row("Responder a",email)+Row("Organización",company)+Row("Tecnologías de interés",string.Join(", ",tools))+Row("Alcance / plazo",scope)+
+            Row("Nombre",name)+Row("Responder a",email)+Row("Organización",company)+Row("Tecnologías de interés",string.Join(", ",tools.Select(ToolLabel)))+Row("Alcance / plazo",scope)+
             $"</table><h2 style='font-size:17px;color:#86e7df;margin-top:28px'>Mensaje</h2><div style='padding:18px;background:#0b1b2a;border:1px solid #315469;border-radius:10px;overflow-wrap:anywhere'>{E(message).Replace("\n","<br>")}</div>"+
             (files.Length>0?$"<p style='font-size:13px;color:#a9c4d8'><strong>Adjuntos:</strong> {E(string.Join(", ",files))}</p>":"")+
             $"<p style='font-size:11px;color:#90a8bc;margin-top:28px'>Referencia: {id}<br>Fecha UTC: {DateTimeOffset.UtcNow:yyyy-MM-dd HH:mm}<br>Solicitud enviada con autorización de contacto. Puedes usar Responder para contactar a la persona.</p></td></tr></table></td></tr></table></body></html>";

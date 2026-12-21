@@ -8,7 +8,7 @@ using Microsoft.Extensions.Primitives;
 var pass=0;
 void Check(bool condition,string label){if(!condition)throw new Exception(label);Console.WriteLine("PASS "+label);pass++;}
 IConfiguration Config(bool ready=true)=>new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?>{
- ["PortfolioContact:Transport"]="microsoft",["PortfolioContact:RecipientEmail"]="owner@example.test",["PortfolioContact:SenderEmail"]="sender@example.test",["PortfolioContact:ClientId"]=ready?"test-client":"",["PortfolioContact:RefreshToken"]="test-refresh"
+ ["PortfolioContact:WhatsApp"]="+1 202 555 0100",["PortfolioContact:Enabled"]="true",["PortfolioContact:Transport"]="microsoft",["PortfolioContact:RecipientEmail"]="owner@example.test",["PortfolioContact:SenderEmail"]="sender@example.test",["PortfolioContact:ClientId"]=ready?"test-client":"",["PortfolioContact:RefreshToken"]="test-refresh"
 }).Build();
 FormCollection Form(Guid? id=null,string email="visitor@example.test",string message="Consulta técnica de prueba con suficiente detalle.",bool consent=true,IFormFile? file=null)=>new(new Dictionary<string,StringValues>{
  ["requestId"]=(id??Guid.NewGuid()).ToString(),["name"]="Persona de prueba",["email"]=email,["message"]=message,["topic"]="proposal",["consent"]=consent?"true":"false",["tools"]=new StringValues(["angular","sql"])
@@ -52,6 +52,20 @@ using(var body=JsonDocument.Parse(attachmentTransport.LastBody!)){
  Check(attached.GetProperty("name").GetString()=="adjunto-1.txt","attachment gets a server name");
  Check(Convert.FromBase64String(attached.GetProperty("contentBytes").GetString()!).SequenceEqual(attachmentBytes),"attachment bytes preserved");
 }
+var waTransport=new FakeTransport();var wa=new PortfolioContact(Config(),waTransport);
+var waResult=JsonSerializer.SerializeToElement(wa.PrepareWhatsApp(Form(message:"Una propuesta con acentos: integración & datos + APIs.")));
+var waUrl=waResult.GetProperty("url").GetString()!;
+Check(waUrl.StartsWith("https://wa.me/12025550100?text="),"WhatsApp destination uses server configuration");
+var waText=Uri.UnescapeDataString(waUrl.Split("?text=")[1]);
+Check(waText.Contains("Hola Donato, soy Persona de prueba")&&waText.Contains("Propuesta de proyecto"),"WhatsApp greeting and intent");
+Check(waText.Contains("Angular / Frontend, SQL Server")&&waText.Contains("integración & datos + APIs."),"WhatsApp labels and encoding preserve content");
+Check(waTransport.Sends==0,"preparing WhatsApp never sends an email or a chat");
+foreach(var invalid in new[]{Form(email:"bad"),Form(consent:false),Form(message:"breve")}){
+ try{wa.PrepareWhatsApp(invalid);throw new Exception("Invalid WhatsApp form accepted");}catch(ContactError error){Check(error.Code=="invalid_fields","WhatsApp validates required fields");}
+}
+var absent=new PortfolioContact(new ConfigurationBuilder().Build(),waTransport);
+Check(!absent.WhatsAppReady,"missing WhatsApp destination disables channel");
+try{absent.PrepareWhatsApp(Form());throw new Exception("Missing phone accepted");}catch(ContactError error){Check(error.Code=="not_configured","WhatsApp requires configured destination");}
 Console.WriteLine($"{pass} checks passed; no external messages or network calls.");
 
 static class Files{public static FormFileCollection With(this FormFileCollection files,IFormFile? file){if(file!=null)files.Add(file);return files;}}
