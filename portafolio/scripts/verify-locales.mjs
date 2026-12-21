@@ -13,7 +13,15 @@ const master=JSON.parse(fs.readFileSync(path.join(root,'public/i18n/es.json'),'u
 const keys=Object.keys(master).sort();
 for(const {code} of policy.languages){const dictionary=JSON.parse(fs.readFileSync(path.join(root,'public/i18n',code+'.json'),'utf8'));assert.deepEqual(Object.keys(dictionary).sort(),keys);for(const key of keys)assert.ok(typeof dictionary[key]==='string'&&dictionary[key].trim(),code+': '+key);}
 for(const name of ['main.ts','pdf-viewer.ts','i18n.ts']){const code=fs.readFileSync(path.join(root,'src',name),'utf8');for(const [,key] of code.matchAll(/\bt\('([^']+)'\)/g))assert.ok(Object.hasOwn(master,key),'Missing translation key: '+key);}
+const references=JSON.parse(fs.readFileSync(path.join(root,'api/professional-experience.json'),'utf8'));
+const entries=[...references.technologies,...references.cases];
+assert.equal(new Set(entries.map(x=>x.id)).size,entries.length,'Duplicate reference IDs');
+for(const item of entries) {
+  for(const value of [item.name,item.concept,item.applied,...item.examples,...[...item.sources,...item.code].map(x=>x.label),...(item.versions?[item.versions]:[])])assert.ok(Object.hasOwn(master,value),'Missing reference translation: '+value);
+  for(const link of item.code)assert.ok(link.url.startsWith('https://github.com/donato-aquino-bsd/donato-aquino-bsd/'),'Code link outside reviewed public portfolio');
+}
+for(const key of ['¿Qué es?','¿Qué resuelve?'])assert.ok(Object.hasOwn(master,key),'Missing dynamic heading '+key);
 const backend=JSON.parse(fs.readFileSync(path.join(root,'api/assistant-locales.json'),'utf8'));
 const greeting=keys.find(key=>key.startsWith('Hola, soy Donato, el asistente de IA del portafolio'));
 for(const {code,locale} of policy.languages){const dict=JSON.parse(fs.readFileSync(path.join(root,'public/i18n',code+'.json'),'utf8'));assert.equal(backend[locale].greeting,dict[greeting]);}
-console.log(JSON.stringify({languages:policy.languages.map(x=>x.code),dictionaryKeys:keys.length,detectionCases:9,uiKeysComplete:true,backendGreetingsMatch:true}));
+console.log(JSON.stringify({languages:policy.languages.map(x=>x.code),dictionaryKeys:keys.length,detectionCases:9,uiKeysComplete:true,backendGreetingsMatch:true,experienceReferences:entries.length,publicCodeScopeVerified:true}));

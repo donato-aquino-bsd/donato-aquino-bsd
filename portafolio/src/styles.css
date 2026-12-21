@@ -1537,7 +1537,7 @@ body { isolation:isolate; }
 @keyframes robot-mouth { 0%,60%,82%,100% { transform:scaleY(1); } 64%,72% { transform:scaleY(3); } 68%,76% { transform:scaleY(1.5); } }
 [dir=rtl] { font-family:'Segoe UI',Tahoma,sans-serif; }
 [dir=rtl] .hero h1,[dir=rtl] h2,[dir=rtl] .eyebrow,[dir=rtl] .tiny-label { letter-spacing:0; }
-html:not([lang=es]):not([lang=en]) .hero h1 { font-size:clamp(42px,8vw,90px); letter-spacing:-1px; }
+html:not([lang=es]):not([lang=en]) .hero h1 { font-size:clamp(42px,8vw,90px); letter-spacing:normal; }
 .code-atmosphere { direction:ltr; }
 @media(prefers-reduced-motion:reduce) { .assistant-fab svg,.assistant-fab svg circle,.robot-mouth { animation:none !important; } }
 
@@ -1597,3 +1597,61 @@ html:not([lang=es]):not([lang=en]) .hero h1 { font-size:clamp(42px,8vw,90px); le
 @keyframes action-glint { 0%,65% { transform:translateX(-130%); } 90%,100% { transform:translateX(130%); } }
 @media(max-width:760px) { .values-grid { grid-template-columns:1fr; gap:14px; } }
 @media(prefers-reduced-motion:reduce) { .actions :is(.button,.text-link)::after { animation:none; background:none; } }
+
+/* Fichas de experiencia y tecnología: una lectura clara dentro del portal. */
+.experience-examples { padding-top:38px; }
+.experience-examples > h3 { font-size:23px; margin-bottom:12px; }
+.experience-examples > .section-note { max-width:650px; }
+.case-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:24px; }
+.case-button { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:14px; padding:22px; min-width:0; border:1px solid #35546b; border-radius:18px; background:var(--tech-surface); color:#edf7ff; text-align:start; font:inherit; cursor:pointer; box-shadow:0 6px 25px #0002; transition:border-color .2s,box-shadow .2s; }
+.case-button strong { font-size:15px; line-height:1.5; }
+.case-button > span:last-child { color:#8de7df; font:11px/1.5 ui-monospace,monospace; }
+.case-button:hover,.case-button:focus-visible { border-color:#7fece2; box-shadow:0 0 22px #5de4dd22; }
+.case-button:focus-visible,.technology-actions button:focus-visible,.stack-strip button:focus-visible { outline:2px solid #b2fff6; outline-offset:4px; }
+.stack-strip .shell { justify-content:center; gap:12px 18px; }
+.stack-strip button { display:inline-flex; align-items:center; gap:14px; border:1px solid #5de4dd3d; border-radius:9px; padding:10px 12px; background:#10293a88; color:#cce9f3; font:500 11px/1.5 ui-monospace,monospace; letter-spacing:.3px; cursor:pointer; }
+.stack-strip button span { color:#78dfd8; }
+.stack-strip button:hover { background:#1b4355; border-color:#5de4dd; }
+.technology-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.technology-actions button { border:1px solid #5de4dd66; border-radius:9px; padding:8px 10px; background:#16394d; color:#b4f8ed; font:inherit; font-size:11px; line-height:1.5; cursor:pointer; text-align:start; }
+.reference-dialog { width:min(850px,100%); height:auto; max-height:90dvh; }
+.reference-dialog > header { flex-shrink:0; }
+.reference-dialog h2 { font-size:24px; }
+.reference-content { overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:8px 28px 28px; min-height:0; }
+.reference-content > section { margin-top:24px; }
+.reference-content h3 { font-size:15px; color:#a6f1e8; margin:0 0 12px; }
+.reference-content p,.reference-content li { color:#c2cfe0; font-size:14px; line-height:1.9; }
+.reference-content ul { padding-inline-start:22px; margin:14px 0; }
+.reference-content li + li { margin-top:10px; }
+.reference-content .tags { margin:22px 0; }
+.reference-content .reference-caption { font-size:12px; color:#9fb4cd; }
+.reference-version { border-inline-start:2px solid #79ddd5; padding-inline-start:16px; }
+.reference-links { display:flex; flex-wrap:wrap; gap:10px; }
+.reference-links a { color:#b7f8ee; font-size:12px; line-height:1.6; padding:10px 12px; border:1px solid #426b7c; border-radius:10px; background:#16384b; text-decoration:none; overflow-wrap:anywhere; }
+.reference-links a:hover { border-color:#8beee1; }
+.reference-links a:focus-visible,.reference-content:focus-visible { outline:2px solid #b2fff6; outline-offset:3px; }
+.compensation-note { font-size:11px; max-width:640px; margin:18px auto; }
+@media(max-width:900px) { .case-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:540px) { .case-grid { grid-template-columns:1fr; } .reference-backdrop { padding:8px; } .reference-dialog { max-height:calc(var(--assistant-vh,100dvh) - 16px); } .reference-content { padding:4px 18px 22px; } .reference-dialog h2 { font-size:21px; } .stack-strip .shell { gap:9px; } .stack-strip button { font-size:10px; padding:9px; } }
+@media(prefers-reduced-motion:reduce) { .case-button { transition:none; } }
+
+/* Tipografía sin compresión: títulos claros en todos los idiomas. */
+:root body :is(h1,h2,h3,h4) { letter-spacing:normal; line-height:1.35; overflow-wrap:break-word; }
+:root body .hero h1 { font-size:clamp(42px,6.4vw,88px); letter-spacing:-.01em; line-height:1.12; }
+:root body .section h2 { font-size:clamp(28px,3.2vw,42px); line-height:1.3; }
+:root body .contact-section h2 { font-size:clamp(34px,4.5vw,60px); line-height:1.25; }
+:root body .reference-dialog h2 { line-height:1.45; }
+:root body .reference-content h3 { font-size:16px; line-height:1.65; margin-bottom:14px; letter-spacing:.015em; }
+.reference-content > section { margin-top:28px; }
+.reference-content p { margin:0 0 16px; }
+:root body [dir=rtl] :is(h1,h2,h3,h4),:root[dir=rtl] body :is(h1,h2,h3,h4) { letter-spacing:normal; }
+
+.reference-tech-tags a { display:inline-flex; align-items:center; gap:8px; padding:7px 10px; border:1px solid #5de4dd66; border-radius:7px; color:#b7f8ee; background:#15384a; font-size:11px; text-decoration:none; }
+.reference-tech-tags a:hover,.reference-tech-tags a:focus-visible { border-color:#9bf2e7; box-shadow:0 0 14px #5de4dd22; }
+.reference-tech-tags a:focus-visible { outline:2px solid #c1fff6; outline-offset:3px; }
+.reference-tech-tags a > span { padding:0; border:0; background:none; }
+.reference-example { padding:18px; border:1px solid #426b7c; border-radius:12px; background:#102b3c; }
+.reference-example label { display:block; margin-bottom:10px; font-size:12px; color:#b7f8ee; line-height:1.6; }
+.reference-example input { width:100%; min-height:44px; padding:10px 12px; border:1px solid #527b90; border-radius:8px; background:#081c2a; color:#f1f8ff; font:inherit; font-size:14px; }
+.reference-example .example-count { font-size:12px; margin:12px 0 8px; }
+.reference-example ul { margin-bottom:0; }

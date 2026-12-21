@@ -75,9 +75,9 @@ Las herramientas de IA se utilizan para desarrollo asistido e integración de mo
 - Diagnóstico de incidencias, pruebas focalizadas, documentación técnica y cambios trazables en Git.
 - Recuperación de entornos locales, organización de respaldos y verificación de integridad para facilitar la continuidad del desarrollo.
 
-### IA como herramienta de desarrollo
+### Desarrollo e integración con IA
 
-Trabajo con Codex y estoy incorporando Claude a mi flujo de desarrollo para apoyar el análisis de requisitos, la implementación, la revisión de código, el diagnóstico de errores, las pruebas y la documentación.
+Diseño e implemento soluciones de software, desde el análisis de requisitos y las decisiones técnicas hasta las pruebas, la documentación y el seguimiento. Incorporo herramientas como Codex y Claude a este flujo de trabajo.
 
 También desarrollo soluciones basadas en modelos de IA: creación y configuración de asistentes, definición de instrucciones, incorporación de conocimiento, manejo de contexto e integración de capacidades de interpretación de texto, imágenes y audio mediante API.
 

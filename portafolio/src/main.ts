@@ -5,6 +5,10 @@ import { FormsModule } from "@angular/forms";
 import { PdfViewer } from "./pdf-viewer";
 import { DraggableFab } from "./draggable-fab";
 import { PortfolioI18n } from "./i18n";
+import experienceData from '../api/professional-experience.json';
+import { technologyLinks } from './technology-links';
+
+type ExperienceReference = { id:string; name:string; icon:string; concept:string; applied:string; examples:string[]; versions?:string; stack:string[]; sources:{label:string;url:string}[]; code:{label:string;url:string}[] };
 
 type Topic = "Todos" | "Frontend" | "Backend y datos" | "IA";
 type MediaAsset = { title: string; url: string; kind: "pdf" | "image" | "video" };
@@ -92,9 +96,9 @@ const mediaAssets: Record<string, MediaAsset> = {
       </section>
       <div class="stack-strip">
         <div class="shell">
-          <span>{{ t('ANGULAR') }}</span><i>✦</i><span>{{ t('.NET / MVC') }}</span><i>✦</i
-          ><span>{{ t('SQL SERVER') }}</span><i>✦</i><span>{{ t('TERADATA') }}</span><i>✦</i
-          ><span>{{ t('AZURE') }}</span><i>✦</i><span>{{ t('IA APLICADA') }}</span>
+          @for (technology of technologies; track technology.id) {
+            <button type="button" (click)="openReference(technology.id)" aria-haspopup="dialog">{{ t(technology.name) }} <span aria-hidden="true">↗</span></button>
+          }
         </div>
       </div>
       <section id="proyectos" class="section shell">
@@ -132,7 +136,7 @@ const mediaAssets: Record<string, MediaAsset> = {
               <div class="project-body"><span class="project-number">{{ t('01 / FRONTEND') }}</span><h3>{{ t('Del requerimiento') }}<br />{{ t('a la interfaz.') }}</h3>
                 <p>{{ t('Experiencia en sistemas empresariales, comercio electrónico y portales con roles, catálogos, capacitación y reportes.') }}</p>
                 <div class="tags"><span>{{ t('Angular') }}</span><span>{{ t('TypeScript') }}</span><span>{{ t('RxJS') }}</span></div>
-                <button class="project-link" (click)="openMedia('cvEs')">{{ t('Consultar experiencia') }} <span>↗</span></button>
+                <button class="project-link" (click)="openReference('commerce')" aria-haspopup="dialog">{{ t('Consultar experiencia') }} <span>↗</span></button>
               </div>
             </article>
           }
@@ -146,7 +150,7 @@ const mediaAssets: Record<string, MediaAsset> = {
               <div class="project-body"><span class="project-number">{{ t('02 / BACKEND Y DATOS') }}</span><h3>{{ t('Información que') }}<br />{{ t('sí se conecta.') }}</h3>
                 <p>{{ t('Desarrollo de APIs .NET, procesos ETL con SSIS/DTSX y trabajo con SQL Server, Teradata y Data Warehouse.') }}</p>
                 <div class="tags"><span>{{ t('C# / .NET') }}</span><span>{{ t('T-SQL') }}</span><span>{{ t('SSIS') }}</span></div>
-                <button class="project-link" (click)="openMedia('cvEs')">{{ t('Ver trayectoria') }} <span>↗</span></button>
+                <button class="project-link" (click)="openReference('enterprise')" aria-haspopup="dialog">{{ t('Ver trayectoria') }} <span>↗</span></button>
               </div>
             </article>
           }
@@ -215,6 +219,15 @@ const mediaAssets: Record<string, MediaAsset> = {
             </article>
           </div>
         </div>
+        <div class="shell experience-examples">
+          <h3>{{ t('Experiencia aplicada por tipo de solución') }}</h3>
+          <p class="section-note">{{ t('Ejemplos de trabajo descritos de forma general, sin divulgar información de clientes.') }}</p>
+          <div class="case-grid">
+            @for (item of caseStudies; track item.id) {
+              <button type="button" class="case-button" (click)="openReference(item.id)" aria-haspopup="dialog"><span class="profile-emblem" aria-hidden="true">{{ item.icon }}</span><strong>{{ t(item.name) }}</strong><span>{{ t('Explorar experiencia') }} ↗</span></button>
+            }
+          </div>
+        </div>
       </section>
       <section id="herramientas" class="section shell">
         <div class="section-heading">
@@ -233,13 +246,18 @@ const mediaAssets: Record<string, MediaAsset> = {
               <span class="skill-icon">{{ group.icon }}</span>
               <h3>{{ t(group.name) }}</h3>
               <p>{{ t(group.text) }}</p>
+              <div class="technology-actions">
+                @for (id of group.references; track id) {
+                  <button type="button" (click)="openReference(id)" aria-haspopup="dialog">{{ t(referenceName(id)) }} ↗</button>
+                }
+              </div>
             </article>
           }
         </div>
         <div class="method-note">
           <span>✦</span>
           <p>
-            <strong>{{ t('IA como herramienta de desarrollo.') }}</strong> {{ t('Codex e incorporación de Claude para apoyar análisis, implementación, revisión y documentación. Integración de modelos mediante API; sin atribuir entrenamiento de modelos fundacionales ni certificaciones no documentadas.') }}
+            <strong>{{ t('Desarrollo e integración con IA.') }}</strong> {{ t('Análisis, implementación, revisión y documentación con herramientas como Codex e incorporación de Claude. Mi trabajo incluye las decisiones técnicas, la validación y el seguimiento de cada entrega, además de integrar modelos mediante APIs.') }}
           </p>
         </div>
       </section>
@@ -259,6 +277,11 @@ const mediaAssets: Record<string, MediaAsset> = {
         <p>
           {{ t('Desarrollo frontend y backend, integración de APIs, datos y automatización.') }}<br />{{ t('Disponible para conversar sobre oportunidades remotas.') }}
         </p>
+        <p class="compensation-note">{{ t('Compensación a conversar según las responsabilidades y el alcance del puesto.') }}</p>
+        <div class="actions professional-contact">
+          <a class="button secondary" href="mailto:aquino-92@hotmail.com">{{ t('Escribirme por correo') }} ↗</a>
+          <a class="button secondary" href="https://wa.me/522351038720" target="_blank" rel="noopener noreferrer">{{ t('WhatsApp profesional') }} ↗</a>
+        </div>
         <div class="actions">
           <a
             class="button primary"
@@ -292,7 +315,7 @@ const mediaAssets: Record<string, MediaAsset> = {
     </footer>
 
     <span id="robot-move-help" class="visually-hidden">{{ t('Arrastra el robot para moverlo. Con teclado usa las flechas; Inicio restaura su posición.') }}</span>
-    @if (!demo() && !media()) {
+    @if (!demo() && !media() && !reference()) {
       <button class="assistant-fab" draggableFab type="button" (click)="openDemo('assistant')"
         [attr.aria-label]="t('Abrir Donato, asistente de IA')" aria-haspopup="dialog" aria-describedby="robot-move-help">
         <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
@@ -305,6 +328,31 @@ const mediaAssets: Record<string, MediaAsset> = {
         </svg>
         <span>{{ t('Donato') }}<small>{{ t('Asistente de IA') }}</small></span>
       </button>
+    }
+
+    @if (reference(); as entry) {
+      <div class="dialog-backdrop reference-backdrop" (click)="closeReference()">
+        <section class="media-dialog reference-dialog" role="dialog" aria-modal="true" aria-labelledby="reference-title" (click)="$event.stopPropagation()" (keydown)="dialogKeydown($event)">
+          <header><div><span class="tiny-label">{{ t('EXPERIENCIA Y REFERENCIAS') }}</span><h2 id="reference-title">{{ t(entry.name) }}</h2></div><button type="button" class="close" (click)="closeReference()" [attr.aria-label]="t('Cerrar referencia')">×</button></header>
+          <div class="reference-content" tabindex="0" [attr.aria-label]="t('Contenido de la referencia')">
+            <section><h3>{{ t(isTechnology(entry.id) ? '¿Qué es?' : '¿Qué resuelve?') }}</h3><p>{{ t(entry.concept) }}</p></section>
+            <section><h3>{{ t('Cómo lo he trabajado') }}</h3><p>{{ t(entry.applied) }}</p><ul>@for (example of entry.examples; track example) { <li>{{ t(example) }}</li> }</ul></section>
+            @if (entry.versions) { <section class="reference-version"><h3>{{ t('Versiones verificadas') }}</h3><p>{{ t(entry.versions) }}</p></section> }
+            <section class="reference-example" aria-labelledby="example-title">
+              <h3 id="example-title">{{ t('Ejemplo interactivo') }}</h3>
+              <p>{{ t('Explora las referencias públicas de este portafolio. El filtro se ejecuta en tu navegador.') }}</p>
+              <label for="example-search">{{ t('Buscar tecnología o experiencia') }}</label>
+              <input id="example-search" type="search" maxlength="100" [ngModel]="exampleQuery()" (ngModelChange)="exampleQuery.set($event)" autocomplete="off" />
+              <p class="example-count" aria-live="polite">{{ t('Coincidencias') }}: {{ exampleResults().length }}</p>
+              <ul>@for (result of exampleResults().slice(0,4); track result.id) { <li><strong>{{ t(result.name) }}</strong></li> }</ul>
+              @if (!exampleResults().length) { <p>{{ t('Prueba con Angular, SQL, datos o automatización.') }}</p> }
+            </section>
+            <div class="tags reference-tech-tags">@for (tag of entry.stack; track tag) { @if (officialLink(tag); as url) { <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.title]="t('Documentación oficial') + ' · ' + tag">{{ tag }} <span aria-hidden="true">↗</span></a> } @else { <span>{{ tag }}</span> } }</div>
+            @if (entry.code.length) { <section><h3>{{ t('Código público relacionado') }}</h3><p class="reference-caption">{{ t('Estos enlaces muestran código de este portafolio; no exponen repositorios de clientes.') }}</p><div class="reference-links">@for (link of entry.code; track link.url) { <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{ t(link.label) }} ↗</a> }</div></section> }
+            @if (entry.sources.length) { <section><h3>{{ t('Referencias oficiales') }}</h3><div class="reference-links">@for (link of entry.sources; track link.url) { <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{ t(link.label) }} ↗</a> }</div></section> }
+          </div>
+        </section>
+      </div>
     }
 
     @if (media(); as asset) {
@@ -403,6 +451,17 @@ class App {
   readonly i18n = inject(PortfolioI18n);
   t(text:string) { return this.i18n.t(text); }
   readonly media = signal<MediaAsset | null>(null);
+  readonly technologies:ExperienceReference[] = experienceData.technologies;
+  readonly caseStudies:ExperienceReference[] = experienceData.cases;
+  readonly reference = signal<ExperienceReference|null>(null);
+  readonly exampleQuery = signal('');
+  // Mantengo el ejemplo sobre información pública y lo recalculo al cambiar el filtro.
+  readonly exampleResults = computed(() => {
+    const normalize=(text:string)=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase(this.i18n.locale());
+    const query=normalize(this.exampleQuery().trim());
+    return [...this.technologies,...this.caseStudies].filter(item=>normalize(this.t(item.name)+' '+this.t(item.applied)).includes(query));
+  });
+  officialLink(tag:string) { return technologyLinks[tag] ?? null; }
   readonly mediaNotice = signal("");
   readonly year = new Date().getFullYear();
   readonly topics: Topic[] = ["Todos", "Frontend", "Backend y datos", "IA"];
@@ -454,31 +513,37 @@ class App {
   readonly skillGroups = [
     {
       name: "Frontend",
+      references: ['angular'],
       icon: "⌘",
       text: "Angular · TypeScript · RxJS · Angular Material · PrimeNG · Tailwind CSS · HTML / CSS / SCSS",
     },
     {
       name: "Backend",
+      references: ['dotnet','mvc'],
       icon: "{ }",
       text: "C# · .NET / ASP.NET MVC · Entity Framework Core · APIs REST · Node.js · PHP",
     },
     {
       name: "Datos & DWH",
+      references: ['sql','teradata','etl'],
       icon: "▥",
       text: "SQL Server · Teradata · T-SQL · PostgreSQL · MySQL · SSIS / DTSX · SQL Server Agent",
     },
     {
       name: "Nube & entrega",
+      references: ['azure'],
       icon: "↗",
       text: "Azure · máquinas virtuales · Docker · Git / GitHub · CI/CD · Windows / Linux · Postman",
     },
     {
       name: "IA & automatización",
+      references: ['ai','automation'],
       icon: "✦",
       text: "OpenAI API · Codex · incorporación de Claude · contexto · conocimiento · Python · PowerShell",
     },
     {
       name: "Colaboración",
+      references: ['documents','recovery'],
       icon: "◎",
       text: "Slack · Linear · Visual Studio / VS Code · documentación · Excel · respaldos y recuperación",
     },
@@ -524,6 +589,22 @@ class App {
     this.media.set(mediaAssets[id]);
     document.body.style.overflow = "hidden";
     setTimeout(() => document.querySelector<HTMLButtonElement>('.media-dialog .close')?.focus());
+  }
+  referenceName(id:string) { return [...this.technologies,...this.caseStudies].find(item=>item.id===id)?.name ?? ''; }
+  isTechnology(id:string) { return this.technologies.some(item=>item.id===id); }
+  openReference(id:string) {
+    const entry=[...this.technologies,...this.caseStudies].find(item=>item.id===id);
+    if(!entry) return;
+    this.lastTrigger=document.activeElement as HTMLElement;
+    this.exampleQuery.set(this.t(entry.name));
+    this.reference.set(entry);
+    document.body.style.overflow='hidden';
+    setTimeout(()=>document.querySelector<HTMLButtonElement>('.reference-dialog .close')?.focus());
+  }
+  closeReference() {
+    this.reference.set(null);
+    document.body.style.overflow='';
+    setTimeout(()=>{ if(this.lastTrigger?.isConnected) this.lastTrigger.focus(); });
   }
   changeCvLanguage(language:string) {
     if (this.media()?.kind !== 'pdf' || !['es','en'].includes(language)) return;
@@ -577,13 +658,14 @@ class App {
       event.preventDefault();
       if (this.assistantPanel()) { this.assistantPanel.set(null); return; }
       if (this.media()) this.closeMedia();
+      else if (this.reference()) this.closeReference();
       else this.closeDemo();
       return;
     }
     if (event.key !== "Tab") return;
     const controls = Array.from(
       (event.currentTarget as HTMLElement).querySelectorAll<HTMLElement>(
-        "button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),audio[controls]",
+        "button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),audio[controls],[tabindex='0']",
       ),
     );
     const first = controls[0],

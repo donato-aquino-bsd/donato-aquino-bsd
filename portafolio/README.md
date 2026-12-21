@@ -94,3 +94,19 @@ Las tarjetas de perfiles muestran nombres/usuarios públicos verificados; las di
 El acceso principal al CV elige Español para idioma español y English para los demás. En modo automático usa el idioma del dispositivo; una selección explícita del idioma de página prevalece. El visor permite cambiar entre ambos documentos y recrea el renderizador para no mantener páginas del archivo anterior. La fotografía sólo ofrece visualización y pantalla completa; los documentos conservan apertura y descarga.
 
 La interfaz pública no muestra etiquetas del entorno. Circuitos, contornos y destellos usan CSS y respetan movimiento reducido. La documentación conserva los datos técnicos necesarios para recuperación.
+
+### Referencias de experiencia y tecnología
+`api/professional-experience.json` es el contenido compartido por las fichas Angular y la base del asistente. Incluye ocho tecnologías y ocho tipos de solución, con conceptos, experiencia aplicada, ejemplos, versiones verificadas y fuentes oficiales. Angular22 y .NET10 se comprobaron en los manifiestos de los proyectos recientes; el historial de AngularJS, Angular desde 11, .NET desde 2.0, .NET Framework desde 4 y .NET Core fue confirmado posteriormente por el titular; no se infieren años adicionales. Las fichas no contienen nombres de aplicaciones privadas.
+
+Las referencias de código apuntan exclusivamente al repositorio público de este portafolio: interfaz, internacionalización, visor PDF e integración del asistente. No equivalen a publicar código de clientes ni a afirmar que el código público implementa todo un comercio electrónico, Data Warehouse o servicio externo. Cuando no hay un ejemplo público adecuado, la ficha ofrece texto y documentación oficial.
+
+La franja de tecnologías, los botones de consulta y las tarjetas de experiencia abren un único visor accesible, con cierre por Escape, retorno del foco y desplazamiento dentro del modal. `npm run verify:locales` comprueba también el contenido dinámico y el alcance de enlaces de código. El nuevo JSON se incluye en build/publish de .NET y se importa en la compilación Angular. La compensación pública queda sin cifra.
+
+### Ejemplos y enlaces oficiales
+Las etiquetas de herramientas abren documentación oficial desde `src/technology-links.ts`. Las versiones históricas representan experiencia declarada; las guías de instalación actuales se mantienen separadas de esos enlaces. Los botones principales de tecnología abren primero la experiencia profesional.
+
+El filtro de cada ficha es un ejemplo ejecutable de Angular Signals y `computed`, sobre la información pública del mismo catálogo. El programa `examples/ConsultaExperiencia` compila y consulta ese JSON con C#/.NET10. `examples/consulta-referencias.sql` se genera con `node scripts/generate-sql-example.mjs`, trabaja con una variable de tabla y no escribe objetos persistentes. Se verificó su ejecución con SQL Server y la del programa .NET; no usan servicios externos ni credenciales de clientes.
+
+La tipografía elimina el espaciado negativo fijo de títulos; las fichas permiten desplazamiento táctil y lectura RTL. Los textos nuevos se incluyen en los seis idiomas y se comprueba su cobertura y puntuación básica. Una validación automática no equivale a revisión lingüística nativa completa.
+
+El correo aquino-92@hotmail.com y WhatsApp +52 235 103 8720 son contactos profesionales públicos autorizados. Se muestran con enlaces `mailto:` / `wa.me` y el asistente puede compartirlos desde `publicContact`; esta excepción no habilita divulgar otros datos privados, salarios o secretos.
