@@ -651,3 +651,22 @@
     padding: 18px;
   }
 }
+/* Tamaños legibles en campos y ayudas; el zoom del dispositivo permanece disponible. */
+.contact-form :is(input, textarea) {
+  font-size: 16px;
+}
+.contact-form button {
+  font-size: 14px;
+  min-height: 44px;
+}
+.contact-form .contact-hint,
+.contact-form .required-note {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.contact-form .contact-fields label {
+  font-size: 14px;
+}
+.contact-form .scope-input input {
+  font-size: 16px;
+}

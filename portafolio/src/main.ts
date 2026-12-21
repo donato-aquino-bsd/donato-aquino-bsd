@@ -15,6 +15,7 @@ import { PortfolioI18n } from "./i18n";
 import experienceData from "../api/professional-experience.json";
 import { technologyLinks } from "./technology-links";
 import { ContactForm } from "./contact-form";
+import { TechSelect } from "./tech-select";
 
 type ExperienceReference = {
   id: string;
@@ -57,7 +58,14 @@ const mediaAssets: Record<string, MediaAsset> = {
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [CommonModule, FormsModule, PdfViewer, DraggableFab, ContactForm],
+  imports: [
+    CommonModule,
+    FormsModule,
+    PdfViewer,
+    DraggableFab,
+    ContactForm,
+    TechSelect,
+  ],
   template: `
     <a class="skip" href="#contenido">{{ t("Saltar al contenido") }}</a>
     <div class="code-atmosphere" aria-hidden="true">
@@ -206,26 +214,16 @@ const mediaAssets: Record<string, MediaAsset> = {
           <span class="nav-arrow" aria-hidden="true">↗</span></a
         >
       </nav>
-      <label
-        class="global-language"
-        title="Selecciona el idioma / Choose your language"
-        ><span class="language-caption" aria-hidden="true"
-          >Idioma / Language</span
-        ><span class="language-current" aria-hidden="true">{{
-          currentLanguageName()
-        }}</span
-        ><span class="language-chevron" aria-hidden="true"></span
-        ><select
-          [value]="i18n.preference()"
-          (change)="setLanguage($any($event.target).value)"
-          aria-label="Idioma / Language"
-        >
-          <option value="auto">{{ t("Automático · dispositivo") }}</option>
-          @for (language of i18n.options; track language.code) {
-            <option [value]="language.code">{{ language.name }}</option>
-          }
-        </select></label
-      >
+      <portfolio-select
+        class="language-control"
+        label="Idioma / Language"
+        caption="Idioma / Language"
+        [compact]="true"
+        [options]="languageOptions()"
+        [value]="i18n.preference()"
+        [displayValue]="currentLanguageName()"
+        (valueChange)="setLanguage($event)"
+      />
       <button
         class="menu-toggle"
         type="button"
@@ -1062,16 +1060,15 @@ const mediaAssets: Record<string, MediaAsset> = {
             [attr.aria-label]="t('Controles del visor')"
           >
             @if (asset.kind === "pdf") {
-              <label class="cv-language"
-                >{{ t("Idioma del CV") }}
-                <select
+              <div class="cv-language">
+                <span>{{ t("Idioma del CV") }}</span
+                ><portfolio-select
+                  [label]="t('Idioma del CV')"
+                  [options]="cvLanguageOptions"
                   [value]="asset.url === cvSpanishUrl ? 'es' : 'en'"
-                  (change)="changeCvLanguage($any($event.target).value)"
-                >
-                  <option value="es">Español</option>
-                  <option value="en">English</option>
-                </select></label
-              >
+                  (valueChange)="changeCvLanguage($event)"
+                />
+              </div>
             }
             <button type="button" (click)="toggleMediaFullscreen()">
               {{ t("Pantalla completa") }}
@@ -1207,45 +1204,33 @@ const mediaAssets: Record<string, MediaAsset> = {
                     ×
                   </button>
                 </div>
-                <label
-                  >{{ t("Idioma de página y asistente")
-                  }}<select
-                    [ngModel]="i18n.preference()"
-                    (ngModelChange)="setLanguage($event)"
-                  >
-                    <option value="auto">
-                      {{ t("Automático · dispositivo") }}
-                    </option>
-                    @for (language of i18n.options; track language.code) {
-                      <option [value]="language.code">
-                        {{ language.name }}
-                      </option>
-                    }
-                  </select></label
-                >
-                <label
-                  >{{ t("Voz")
-                  }}<select
-                    [ngModel]="voice()"
-                    (ngModelChange)="setVoice($event)"
-                  >
-                    <option value="cedar">
-                      {{ t("Cedar · Predeterminada") }}
-                    </option>
-                    <option value="coral">{{ t("Coral") }}</option>
-                  </select></label
-                >
-                <label
-                  >{{ t("Velocidad")
-                  }}<select
-                    [ngModel]="speechRate()"
-                    (ngModelChange)="setSpeechRate($event)"
-                  >
-                    <option [ngValue]="0.75">{{ t("Pausada · 0.75×") }}</option>
-                    <option [ngValue]="1">{{ t("Normal · 1×") }}</option>
-                    <option [ngValue]="1.25">{{ t("Ágil · 1.25×") }}</option>
-                  </select></label
-                >
+                <div class="preference-field">
+                  <span>{{ t("Idioma de página y asistente") }}</span
+                  ><portfolio-select
+                    [label]="t('Idioma de página y asistente')"
+                    [options]="languageOptions()"
+                    [value]="i18n.preference()"
+                    (valueChange)="setLanguage($event)"
+                  />
+                </div>
+                <div class="preference-field">
+                  <span>{{ t("Voz") }}</span
+                  ><portfolio-select
+                    [label]="t('Voz')"
+                    [options]="voiceOptions()"
+                    [value]="voice()"
+                    (valueChange)="setVoice($event)"
+                  />
+                </div>
+                <div class="preference-field">
+                  <span>{{ t("Velocidad") }}</span
+                  ><portfolio-select
+                    [label]="t('Velocidad')"
+                    [options]="rateOptions()"
+                    [value]="'' + speechRate()"
+                    (valueChange)="setSpeechRate(+$event)"
+                  />
+                </div>
                 <button
                   type="button"
                   class="reset-preferences"
@@ -1436,6 +1421,32 @@ class App {
     return this.i18n.t(text);
   }
   readonly media = signal<MediaAsset | null>(null);
+  readonly cvLanguageOptions = [
+    { value: "es", label: "Español" },
+    { value: "en", label: "English" },
+  ];
+  languageOptions() {
+    return [
+      { value: "auto", label: this.t("Automático · dispositivo") },
+      ...this.i18n.options.map((option) => ({
+        value: option.code,
+        label: option.name,
+      })),
+    ];
+  }
+  voiceOptions() {
+    return [
+      { value: "cedar", label: this.t("Cedar · Predeterminada") },
+      { value: "coral", label: this.t("Coral") },
+    ];
+  }
+  rateOptions() {
+    return [
+      { value: "0.75", label: this.t("Pausada · 0.75×") },
+      { value: "1", label: this.t("Normal · 1×") },
+      { value: "1.25", label: this.t("Ágil · 1.25×") },
+    ];
+  }
   currentLanguageName() {
     return (
       this.i18n.options.find((option) => option.code === this.i18n.language())
