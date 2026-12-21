@@ -52,5 +52,10 @@
       "kind": "portal_de_empleo",
       "note": "CV en la plataforma; no se ha localizado una URL pública individual compartible."
     }
-  ]
+  ],
+  "portfolio": {
+    "name": "Portafolio",
+    "url": "https://portafolio.donato-aquino-barrios.com",
+    "primary": true
+  }
 }
