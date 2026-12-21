@@ -91,7 +91,7 @@ Mi enfoque es convertir requisitos en soluciones claras, mantenibles y verificab
 
 ## Portafolio y presentaciones
 
-[Portafolio local en Angular y .NET](portafolio/README.md), con información profesional verificada, visor de CV/foto y el asistente Donato con texto y voz generados por IA. Disponible localmente para revisión; todavía no se ha publicado una URL ni contratado un dominio.
+[Portafolio profesional · código y documentación](portafolio/README.md), con información profesional verificada, visor de CV/foto y el asistente Donato con texto y voz generados por IA. Disponible localmente para revisión; todavía no se ha publicado una URL ni contratado un dominio.
 
 [Full Stack](presentaciones/full-stack.md) · [Angular Senior](presentaciones/angular-senior.md) · [SQL / Data Warehouse](presentaciones/sql-data-warehouse.md) · [Preparación de entrevistas](docs/preparacion-entrevistas.md).
 
@@ -100,4 +100,18 @@ Los casos reales sólo se enlazarán cuando estén publicados y se autorice su d
 
 ## Perfiles profesionales
 
-[LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/) · [Guía de portales y actualización](docs/portales-profesionales.md)
+| Plataforma | Tipo de acceso |
+| --- | --- |
+| [GitHub](https://github.com/donato-aquino-bsd) | Perfil profesional |
+| [LinkedIn](https://www.linkedin.com/in/donato-aquino-barrios-82096a58/) | Perfil profesional |
+| [Torre AI](https://torre.ai/donatoaquinobarrios) | Perfil profesional |
+| [Workana](https://www.workana.com/freelancer/5fcfcebb6b9312049c8748bb80bacdef) | Perfil profesional |
+| [Indeed](https://mx.indeed.com/) | Portal de empleo; consulta del CV según acceso para empresas |
+| [OCC](https://www.occ.com.mx/) | Portal de empleo; consulta del CV según acceso para empresas |
+| [Computrabajo](https://mx.computrabajo.com/) | Portal de empleo; consulta del CV según acceso para empresas |
+| [Hireline](https://hireline.io/mx) | Portal de empleo; consulta del CV según acceso para empresas |
+| [Get on Board](https://www.getonbrd.com/) | Portal de empleo; consulta del CV según acceso para empresas |
+
+Los cuatro primeros enlaces conducen a mis perfiles individuales. Los demás son los accesos oficiales de las plataformas donde está registrado mi CV; no son una ficha pública individual. No se publican enlaces privados de edición.
+
+[Directorio y documentos profesionales](docs/perfiles-profesionales.md)
