@@ -307,8 +307,10 @@ const mediaAssets: Record<string, MediaAsset> = {
           </header>
           <nav class="media-toolbar" [attr.aria-label]="t('Controles del visor')">
             <button type="button" (click)="toggleMediaFullscreen()">{{ t('Pantalla completa') }}</button>
-            <a [href]="asset.url" target="_blank" rel="noopener noreferrer">{{ t('Abrir aparte ↗') }}</a>
-            <a [href]="asset.url" download>{{ t('Descargar ↓') }}</a>
+            @if (asset.kind !== 'image') {
+              <a [href]="asset.url" target="_blank" rel="noopener noreferrer">{{ t('Abrir aparte ↗') }}</a>
+              <a [href]="asset.url" download>{{ t('Descargar ↓') }}</a>
+            }
           </nav>
           <div class="media-stage">
             @switch (asset.kind) {
@@ -317,7 +319,9 @@ const mediaAssets: Record<string, MediaAsset> = {
               @case ('video') { <video [src]="asset.url" controls playsinline preload="metadata" [attr.aria-label]="asset.title"></video> }
             }
           </div>
-          <p class="media-help">{{ mediaNotice() || t('Si tu navegador no muestra el archivo, puedes abrirlo aparte o descargarlo. En documentos PDF, utiliza las flechas y el zoom; puedes desplazar la página con el dedo.') }}</p>
+          @if (asset.kind !== 'image' || mediaNotice()) {
+            <p class="media-help">{{ mediaNotice() || t('Si tu navegador no muestra el archivo, puedes abrirlo aparte o descargarlo. En documentos PDF, utiliza las flechas y el zoom; puedes desplazar la página con el dedo.') }}</p>
+          }
         </section>
       </div>
     }

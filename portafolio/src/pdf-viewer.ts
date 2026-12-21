@@ -26,7 +26,8 @@ import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from 'pdfjs
   styles: [`
     :host { display:flex; flex-direction:column; width:100%; height:100%; min-height:0; }
     .pdf-controls { display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:8px; padding:10px; flex-shrink:0; background:#10243b; color:#e7eefc; border-bottom:1px solid #35536c; font:11px/1.5 system-ui; }
-    .pdf-controls button { min-width:32px; min-height:34px; padding:6px 10px; border:1px solid #4b6590; border-radius:6px; background:#1e365b; color:#eff6ff; cursor:pointer; }
+    .pdf-controls button { min-width:32px; min-height:34px; padding:6px 10px; border:1px solid #5de4dd66; border-radius:10px; background:linear-gradient(135deg,#175069,#173348); color:#eff6ff; cursor:pointer; box-shadow:inset 0 1px #b5ffff14; }
+    .pdf-controls button:hover:not(:disabled) { border-color:#76f2e6; box-shadow:0 0 14px #5de4dd22; }
     .pdf-controls button:disabled { opacity:.4; cursor:default; }
     .pdf-controls button:focus-visible,.pdf-scroll:focus-visible { outline:2px solid #9badff; outline-offset:-2px; }
     .pdf-controls output { min-width:40px; text-align:center; }
