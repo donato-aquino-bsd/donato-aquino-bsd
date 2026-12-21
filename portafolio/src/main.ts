@@ -55,10 +55,10 @@ const mediaAssets: Record<string, MediaAsset> = {
               >{{ t('Explorar proyectos') }} <span>↘</span></a
             ><a
               class="text-link"
-              href="/cv/CV_2027_Donato_Aquino_Barrios.pdf"
-              (click)="openMedia('cvEs', $event)"
+              [href]="primaryCv().url"
+              (click)="openMedia(primaryCvLanguage() === 'es' ? 'cvEs' : 'cvEn', $event)"
               aria-haspopup="dialog"
-              >{{ t('Ver CV · Español ↗') }}</a
+              >{{ primaryCvLanguage() === 'es' ? t('Ver CV · Español ↗') : t('CV · English ↗') }}</a
             >
           </div>
           <div class="hero-meta">
@@ -243,6 +243,16 @@ const mediaAssets: Record<string, MediaAsset> = {
           </p>
         </div>
       </section>
+      <section class="section shell values-section" aria-labelledby="values-title">
+        <p class="eyebrow">{{ t('VALORES Y FORMA DE TRABAJO') }}</p>
+        <h2 id="values-title">{{ t('Compromiso que acompaña al código.') }}</h2>
+        <div class="values-grid">
+          <article class="skill-group"><span class="skill-icon" aria-hidden="true">◎</span><h3>{{ t('Disciplina y constancia') }}</h3><p>{{ t('Avanzar con orden, dar seguimiento a los pendientes y mantener el esfuerzo hasta cerrar cada entrega.') }}</p></article>
+          <article class="skill-group"><span class="skill-icon" aria-hidden="true">↗</span><h3>{{ t('Compromiso y mejora continua') }}</h3><p>{{ t('Revisar lo realizado, aprender de los errores y buscar soluciones útiles, claras y mantenibles.') }}</p></article>
+          <article class="skill-group"><span class="skill-icon" aria-hidden="true">◇</span><h3>{{ t('Respeto y colaboración') }}</h3><p>{{ t('Escuchar las necesidades, comunicar avances y limitaciones con claridad y trabajar en equipo.') }}</p></article>
+        </div>
+        <div class="method-note"><span aria-hidden="true">⌘</span><p><strong>{{ t('Código de conducta profesional') }}</strong> {{ t('Tratar a las personas con respeto, proteger la información confidencial, respetar la autoría y comunicar con honestidad lo que está verificado y lo que falta por resolver. Utilizar la IA como apoyo, revisando sus resultados y asumiendo la responsabilidad del trabajo entregado.') }}</p></div>
+      </section>
       <section id="contacto" class="section contact-section shell">
         <p class="eyebrow">{{ t('04 / SIGUIENTE CONVERSACIÓN') }}</p>
         <h2>{{ t('¿Construimos') }}<br /><span class="gradient">{{ t('algo útil?') }}</span></h2>
@@ -306,6 +316,9 @@ const mediaAssets: Record<string, MediaAsset> = {
             <button type="button" class="close" (click)="closeMedia()" [attr.aria-label]="t('Cerrar visor')">×</button>
           </header>
           <nav class="media-toolbar" [attr.aria-label]="t('Controles del visor')">
+            @if (asset.kind === 'pdf') {
+              <label class="cv-language">{{ t('Idioma del CV') }} <select [value]="asset.url === cvSpanishUrl ? 'es' : 'en'" (change)="changeCvLanguage($any($event.target).value)"><option value="es">Español</option><option value="en">English</option></select></label>
+            }
             <button type="button" (click)="toggleMediaFullscreen()">{{ t('Pantalla completa') }}</button>
             @if (asset.kind !== 'image') {
               <a [href]="asset.url" target="_blank" rel="noopener noreferrer">{{ t('Abrir aparte ↗') }}</a>
@@ -314,7 +327,7 @@ const mediaAssets: Record<string, MediaAsset> = {
           </nav>
           <div class="media-stage">
             @switch (asset.kind) {
-              @case ('pdf') { <portfolio-pdf [url]="asset.url" /> }
+              @case ('pdf') { @for (pdfUrl of [asset.url]; track pdfUrl) { <portfolio-pdf [url]="pdfUrl" /> } }
               @case ('image') { <img [src]="asset.url" [alt]="t(asset.title)" class="media-image" /> }
               @case ('video') { <video [src]="asset.url" controls playsinline preload="metadata" [attr.aria-label]="asset.title"></video> }
             }
@@ -398,6 +411,13 @@ class App {
   readonly voiceEnabled = signal(true);
   readonly assistantPanel = signal<'settings' | 'terms' | null>(null);
   readonly locale = computed(() => this.i18n.locale());
+  readonly cvSpanishUrl = mediaAssets['cvEs'].url;
+  readonly primaryCvLanguage = computed(() => {
+    const preference = this.i18n.preference();
+    const language = preference === 'auto' ? navigator.language : preference;
+    return language.toLowerCase().split(/[-_]/)[0] === 'es' ? 'es' : 'en';
+  });
+  readonly primaryCv = computed(() => mediaAssets[this.primaryCvLanguage() === 'es' ? 'cvEs' : 'cvEn']);
   readonly voice = signal('cedar');
   readonly speechRate = signal(1);
   private readonly syncViewport = () => document.documentElement.style.setProperty('--assistant-vh', (window.visualViewport?.height ?? window.innerHeight) + 'px');
@@ -504,6 +524,11 @@ class App {
     this.media.set(mediaAssets[id]);
     document.body.style.overflow = "hidden";
     setTimeout(() => document.querySelector<HTMLButtonElement>('.media-dialog .close')?.focus());
+  }
+  changeCvLanguage(language:string) {
+    if (this.media()?.kind !== 'pdf' || !['es','en'].includes(language)) return;
+    this.mediaNotice.set('');
+    this.media.set(mediaAssets[language === 'es' ? 'cvEs' : 'cvEn']);
   }
   closeMedia() {
     this.media.set(null);

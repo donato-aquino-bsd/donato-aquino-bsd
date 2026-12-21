@@ -87,3 +87,10 @@ El recuadro de audio comparte el gradiente azul verdoso y borde cian del botón 
 | Control y recuperación | Git, GitHub, Drive privado, ZIP con manifiesto y verificación de hashes; Python para empaquetado |
 
 Las herramientas que aparecen como habilidades del profesional son parte del CV; esta tabla describe específicamente la implementación del portafolio. Las ondas se calculan en el navegador a partir del audio ya recibido, sin llamadas adicionales al proveedor de IA.
+
+### Presentación, valores y CV bilingüe
+Las tarjetas de perfiles muestran nombres/usuarios públicos verificados; las direcciones de edición de cuentas no se presentan como perfiles públicos. Los valores y el código de conducta son principios profesionales expresados por el titular, sin certificaciones ni evaluaciones externas implícitas. La misma información se incorpora a la base del asistente.
+
+El acceso principal al CV elige Español para idioma español y English para los demás. En modo automático usa el idioma del dispositivo; una selección explícita del idioma de página prevalece. El visor permite cambiar entre ambos documentos y recrea el renderizador para no mantener páginas del archivo anterior. La fotografía sólo ofrece visualización y pantalla completa; los documentos conservan apertura y descarga.
+
+La interfaz pública no muestra etiquetas del entorno. Circuitos, contornos y destellos usan CSS y respetan movimiento reducido. La documentación conserva los datos técnicos necesarios para recuperación.
